@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Votre avis — BELARDI Golf House</title>
-<meta name="description" content="Quinze questions pour imaginer avec nous le séjour de golf idéal au Pays Basque.">
+<meta name="description" content="Dix-huit questions pour imaginer avec nous le séjour de golf idéal au Pays Basque.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://belardi-golfhouse.fr/etude/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BELARDI Golf House">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Votre avis compte — BELARDI Golf House">
-<meta property="og:description" content="Quatre minutes pour imaginer avec nous le séjour de golf idéal au Pays Basque.">
+<meta property="og:description" content="Six minutes pour imaginer avec nous le séjour de golf idéal au Pays Basque.">
 <meta property="og:url" content="https://belardi-golfhouse.fr/etude/">
 <meta property="og:image" content="https://belardi-golfhouse.fr/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -25,28 +25,29 @@
 <link rel="preload" href="/assets/images/accueil/golf-couchant-ocean.webp" as="image" type="image/webp">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <style>
-/* VOICE   un hôte attentionné qui demande votre avis : calme, précis, haut de gamme
-   IDEA    la carte de score : chaque question est un trou, la progression se lit comme une carte
-   PICTURE l'accueil plein cadre sur le couchant du site, puis une seule question à la fois, en grand
+/* VOICE   un hôte attentionné : calme, précis, haut de gamme, une seule question à la fois
+   IDEA    un parcours de 18 trous : la progression est un fil à 18 repères où avance un drapeau, la fin se joue au 19e trou
+   PICTURE l'accueil plein cadre sur le couchant du site (zoom lent), puis la question, grande, qui glisse d'un trou à l'autre
    COLOUR  greige, encre et vert basque du site, terre en accent, nuit #141A16 · TYPE Italiana + Jost
-   LAYOUT  en-tête du site, colonne de 760 px (1120 px pour le concept et les formules), navigation collée en bas */
+   LAYOUT  en-tête du site, colonne de 760 px (1120 px pour les cartes), navigation basse, transitions latérales */
 :root{
   color-scheme:light dark;
-  --fond:#ECE7DF;--entete:#FFFFFF;--encre:#1F2A23;--doux:#38423B;--filet:rgba(31,42,35,.16);
-  --surface:#FFFFFF;--terre:#A0573A;--choix:#233A2E;--sur-choix:#FBF8EE;--alerte:#9B3B2A;
+  --fond:#ECE7DF;--entete:#FFFFFF;--encre:#1F2A23;--doux:#4A544D;--filet:rgba(31,42,35,.14);--filet-fort:rgba(31,42,35,.28);
+  --surface:#FFFFFF;--terre:#A0573A;--choix:#233A2E;--sur-choix:#FBF8EE;--alerte:#9B3B2A;--ombre:0 1px 2px rgba(31,42,35,.05),0 8px 24px rgba(31,42,35,.06);
   --titre:'Italiana','Cormorant Garamond',Georgia,serif;--texte:'Jost',Helvetica,Arial,sans-serif;
+  --doux-ease:cubic-bezier(.22,1,.36,1);
 }
 @media (prefers-color-scheme:dark){
-  :root{--fond:#141A16;--entete:#0F1411;--encre:#EEE8DA;--doux:#B9BCAF;--filet:rgba(238,232,218,.16);
-  --surface:#1A211C;--terre:#D9A487;--choix:#EEE8DA;--sur-choix:#141A16;--alerte:#E59A84}
+  :root{--fond:#141A16;--entete:#0F1411;--encre:#EEE8DA;--doux:#B9BCAF;--filet:rgba(238,232,218,.14);--filet-fort:rgba(238,232,218,.3);
+  --surface:#1A211C;--terre:#D9A487;--choix:#EEE8DA;--sur-choix:#141A16;--alerte:#E59A84;--ombre:0 8px 24px rgba(0,0,0,.25)}
 }
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+html{-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--fond);color:var(--encre);font:300 16px/1.65 var(--texte);letter-spacing:.02em;overflow-x:clip}
+main{flex:1;display:flex;flex-direction:column}
 a{color:inherit;text-underline-offset:3px}
 button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 [hidden]{display:none!important}
-main{flex:1;display:flex;flex-direction:column}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .evitement{position:absolute;left:12px;top:-80px;z-index:40;padding:10px 16px;background:var(--encre);color:var(--fond)}
 .evitement:focus{top:12px}
@@ -63,127 +64,206 @@ main{flex:1;display:flex;flex-direction:column}
 .entete-info{margin:0;font-size:12px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--doux);white-space:nowrap}
 
 /* Boutons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:14px 30px;white-space:nowrap;border:1px solid transparent;border-radius:999px;font-size:12.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:14px 30px;border:1px solid transparent;border-radius:999px;font-size:12.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .25s,color .25s,border-color .25s,transform .25s var(--doux-ease),box-shadow .25s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
 .btn-clair{background:#FBF8EE;color:#1F2A23}
-.btn-clair:hover{background:#FFFFFF}
+.btn-clair:hover{background:#FFFFFF;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .btn-plein{background:var(--choix);color:var(--sur-choix)}
 .btn-plein:hover{background:var(--terre)}
 .btn-ligne{background:transparent;border-color:currentColor;color:var(--encre)}
 .btn-ligne:hover{background:var(--encre);color:var(--fond)}
-.btn[disabled]{opacity:.65;cursor:progress}
-.fleche{font-size:16px;line-height:1;letter-spacing:0}
+.btn[disabled]{opacity:.6;cursor:progress;transform:none}
+.fleche{display:inline-block;font-size:16px;line-height:1;letter-spacing:0;transition:transform .3s var(--doux-ease)}
+.btn:hover .fleche{transform:translateX(4px)}
+.lien{padding:0;background:none;border:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .lien-discret{min-height:44px;padding:10px 0;background:none;border:0;font-size:12.5px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
 
 /* Accueil */
-.accueil{position:relative;isolation:isolate;display:grid;align-items:end;min-height:calc(100svh - 73px);background:#1F2A23;color:#FBF8EE}
-.accueil-fond{position:absolute;inset:0;z-index:-2;background:url("/assets/images/accueil/golf-couchant-ocean.webp") 60% 42%/cover no-repeat}
-.accueil::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,20,17,.08) 0%,rgba(15,20,17,.42) 45%,rgba(15,20,17,.86) 100%)}
+.accueil{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:end;min-height:calc(100svh - 73px);background:#1F2A23;color:#FBF8EE}
+.accueil-fond{position:absolute;inset:0;z-index:-2;background:url("/assets/images/accueil/golf-couchant-ocean.webp") 60% 42%/cover no-repeat;animation:zoom 20s var(--doux-ease) both}
+.accueil::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,20,17,.06) 0%,rgba(15,20,17,.4) 45%,rgba(15,20,17,.86) 100%)}
 .accueil-texte{width:min(100%,1240px);margin:0 auto;padding:clamp(40px,7vw,96px) max(5vw,20px)}
+.accueil-texte>*{animation:monte 1s var(--doux-ease) both}
+.accueil-texte>:nth-child(2){animation-delay:.08s}.accueil-texte>:nth-child(3){animation-delay:.16s}.accueil-texte>:nth-child(4){animation-delay:.24s}.accueil-texte>:nth-child(5){animation-delay:.32s}.accueil-texte>:nth-child(6){animation-delay:.4s}
 .surtitre{margin:0 0 18px;font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;opacity:.85}
 .accueil h1{max-width:12.5em;margin:0 0 22px;font:400 clamp(42px,6.4vw,78px)/1.04 var(--titre);letter-spacing:.012em;text-wrap:balance}
 .chapo{max-width:34em;margin:0 0 26px;font-size:17.5px;opacity:.92}
 .faits{display:flex;flex-wrap:wrap;gap:8px 0;margin:0 0 32px;padding:0;list-style:none;font-size:12.5px;font-weight:400;letter-spacing:.14em;text-transform:uppercase}
 .faits li+li::before{content:"·";padding:0 14px;opacity:.7}
 .depart{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px}
-.mention{margin:18px 0 0;font-size:14px;opacity:.8}
+.mention{margin:18px 0 0;font-size:14px;opacity:.82}
 
-/* Questions */
+/* Parcours */
 .parcours{flex:1;display:flex;flex-direction:column;width:min(100%,800px);margin:0 auto;padding:26px 20px 0}
 .repere{display:flex;justify-content:space-between;gap:12px;margin:0;font-size:12px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--doux)}
-.carte{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px;margin:24px 0 34px;padding:0;list-style:none}
-.trou{position:relative;display:grid;place-items:center;height:clamp(20px,5vw,36px);border:1px solid var(--filet);font-size:11px;font-weight:500;letter-spacing:0;color:var(--doux);font-variant-numeric:tabular-nums;transition:background-color .3s,color .3s,border-color .3s}
-.trou.fait{background:var(--choix);border-color:var(--choix);color:var(--sur-choix)}
-.trou.ici{border-color:var(--terre);color:var(--terre);box-shadow:inset 0 0 0 1px var(--terre)}
-.trou.ici::before,.trou.drapeau::before{content:"";position:absolute;left:50%;bottom:calc(100% + 1px);width:1px;height:15px;background:var(--terre)}
-.trou.ici::after,.trou.drapeau::after{content:"";position:absolute;left:calc(50% + 1px);bottom:calc(100% + 8px);border-left:9px solid var(--terre);border-top:4px solid transparent;border-bottom:4px solid transparent}
+.repere b{font-weight:500;color:var(--encre)}
+.fil{position:relative;height:30px;margin:14px 0 34px;--f:0}
+.fil::before{content:"";position:absolute;left:3px;right:3px;top:19px;height:1px;background:var(--filet-fort)}
+.fil-rempli{position:absolute;left:3px;top:18px;height:3px;width:calc((100% - 7px) * var(--f));background:var(--choix);transition:width .8s var(--doux-ease)}
+.fil-points{position:absolute;left:0;right:0;top:16px;display:flex;justify-content:space-between;margin:0;padding:0;list-style:none}
+.fil-points li{width:7px;height:7px;border-radius:50%;background:var(--fond);border:1px solid var(--filet-fort);transition:background-color .5s,border-color .5s,transform .5s var(--doux-ease)}
+.fil-points li.fait{background:var(--choix);border-color:var(--choix)}
+.fil-points li.ici{background:var(--terre);border-color:var(--terre);transform:scale(1.4)}
+.fil-drapeau{position:absolute;top:0;left:calc(3px + (100% - 7px) * var(--f));width:1px;height:19px;background:var(--terre);transition:left .8s var(--doux-ease)}
+.fil-drapeau::after{content:"";position:absolute;left:1px;top:0;border-left:11px solid var(--terre);border-top:5px solid transparent;border-bottom:5px solid transparent;transform-origin:left center;animation:flotte 2.6s ease-in-out infinite}
 form{flex:1;display:flex;flex-direction:column}
-.etape{padding-bottom:30px}
+.etape{padding-bottom:34px;will-change:transform,opacity}
 .q-titre{margin:0 0 24px;font:400 clamp(30px,4.6vw,46px)/1.1 var(--titre);letter-spacing:.012em;text-wrap:balance;outline:none}
-.q-aide{margin:-14px 0 24px;color:var(--doux);font-size:15.5px}
-.choix{display:grid;gap:10px;margin:0;padding:0;border:0}
-.opt{position:relative;display:flex;align-items:center;gap:16px;min-height:58px;padding:15px 18px;background:var(--surface);border:1px solid var(--filet);font-size:16.5px;font-weight:400;line-height:1.35;cursor:pointer;transition:background-color .18s,color .18s,border-color .18s}
-.opt:hover{border-color:var(--encre)}
-.opt input,.f-carte input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.opt:has(input:focus-visible),.f-carte:has(input:focus-visible){outline:2px solid var(--terre);outline-offset:2px}
-.marque{flex:none;display:grid;place-items:center;width:20px;height:20px;border:1px solid currentColor;opacity:.7}
+.q-aide{margin:-14px 0 26px;color:var(--doux);font-size:15.5px}
+.choix,.groupe{display:grid;gap:10px;margin:0;padding:0;border:0}
+.groupe+.groupe{margin-top:26px}
+.groupe-titre{margin:0 0 2px;padding:0;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--doux)}
+
+/* Réponses à cocher */
+.opt{position:relative;display:flex;align-items:center;gap:16px;min-height:58px;padding:15px 18px;background:var(--surface);border:1px solid var(--filet);box-shadow:0 1px 0 rgba(31,42,35,.02);font-size:16.5px;font-weight:400;line-height:1.35;cursor:pointer;transition:background-color .3s,color .3s,border-color .3s,transform .3s var(--doux-ease),box-shadow .3s}
+.opt:hover{border-color:var(--filet-fort);transform:translateX(3px);box-shadow:var(--ombre)}
+.opt input,.f-carte input,.puce input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opt:has(input:focus-visible),.f-carte:has(input:focus-visible),.puce:has(input:focus-visible){outline:2px solid var(--terre);outline-offset:2px}
+.marque{flex:none;display:grid;place-items:center;width:22px;height:22px;border:1px solid var(--filet-fort);transition:border-color .3s,background-color .3s}
 .rond{border-radius:50%}
-.on .marque{opacity:1}
-.on .rond::after{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
-.on .carre::after{content:"";width:10px;height:5px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-1px) rotate(-45deg)}
-.opt.on,.f-carte.on{background:var(--choix);border-color:var(--choix);color:var(--sur-choix)}
-.opt.off{opacity:.42;cursor:not-allowed}
-.opt.off input{cursor:not-allowed}
+.marque svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:16;stroke-dashoffset:16;transition:stroke-dashoffset .35s var(--doux-ease) .05s}
+.on .marque{border-color:currentColor}
+.on .marque svg{stroke-dashoffset:0}
+.opt.on,.f-carte.on,.puce.on{background:var(--choix);border-color:var(--choix);color:var(--sur-choix)}
+.opt.on:hover{transform:none}
 .compteur{margin:14px 0 0;font-size:14px;color:var(--doux)}
 .msg{min-height:24px;margin:14px 0 0;font-size:14.5px;font-weight:400;color:var(--alerte)}
 
+/* Puces (deux questions sur un écran) */
+.duo{display:grid;gap:28px}
+.duo legend{margin:0 0 12px;padding:0;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--doux)}
+.puces{display:flex;flex-wrap:wrap;gap:8px}
+.puce{position:relative;display:inline-flex;align-items:center;min-height:48px;padding:11px 20px;background:var(--surface);border:1px solid var(--filet);border-radius:999px;font-size:15.5px;font-weight:400;cursor:pointer;transition:background-color .3s,color .3s,border-color .3s,transform .3s var(--doux-ease)}
+.puce:hover{border-color:var(--filet-fort);transform:translateY(-1px)}
+
+/* Curseurs */
+.curseurs{display:grid;gap:22px}
+.curseur{padding:22px 24px 16px;background:var(--surface);border:1px solid var(--filet);transition:border-color .3s,box-shadow .3s}
+.curseur.touche{border-color:var(--filet-fort)}
+.c-poles{display:flex;justify-content:space-between;gap:24px;font-size:15.5px;font-weight:400;line-height:1.3}
+.c-poles span:last-child{text-align:right}
+.c-piste{position:relative;padding:6px 0 0}
+.c-piste::after{content:"";position:absolute;left:50%;top:22px;width:1px;height:12px;margin-left:-.5px;background:var(--filet-fort);pointer-events:none}
+.curseur input[type=range]{--a:.5;--b:.5;-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
+.curseur input[type=range]:focus{outline:none}
+.curseur input[type=range]:focus-visible{outline:2px solid var(--terre);outline-offset:4px}
+.curseur input[type=range]::-webkit-slider-runnable-track{height:3px;background:linear-gradient(to right,var(--filet-fort) 0 calc(15px + (100% - 30px) * var(--a)),var(--choix) calc(15px + (100% - 30px) * var(--a)) calc(15px + (100% - 30px) * var(--b)),var(--filet-fort) calc(15px + (100% - 30px) * var(--b)) 100%)}
+.curseur input[type=range]::-moz-range-track{height:3px;background:linear-gradient(to right,var(--filet-fort) 0 calc(15px + (100% - 30px) * var(--a)),var(--choix) calc(15px + (100% - 30px) * var(--a)) calc(15px + (100% - 30px) * var(--b)),var(--filet-fort) calc(15px + (100% - 30px) * var(--b)) 100%)}
+.curseur input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-13.5px;border-radius:50%;background:var(--surface);border:2px solid var(--choix);box-shadow:0 2px 10px rgba(31,42,35,.2);transition:transform .25s var(--doux-ease),box-shadow .25s}
+.curseur input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--surface);border:2px solid var(--choix);box-shadow:0 2px 10px rgba(31,42,35,.2)}
+.curseur input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15);box-shadow:0 0 0 10px rgba(35,58,46,.12)}
+.curseur:not(.touche) input[type=range]::-webkit-slider-thumb{border-color:var(--terre);animation:appel 2s ease-in-out infinite}
+.curseur:not(.touche) input[type=range]::-moz-range-thumb{border-color:var(--terre)}
+.c-lecture{margin:2px 0 0;min-height:22px;font-size:13.5px;font-weight:500;letter-spacing:.06em;text-align:center;color:var(--terre);transition:color .3s}
+.curseur.touche .c-lecture{color:var(--encre)}
+
+/* Cartes (hébergement, formules) */
+.choix-cartes{margin:0;padding:0;border:0}
+.cartes{display:grid;gap:12px;margin:0 0 12px}
+.f-carte{position:relative;display:flex;flex-direction:column;padding:26px 24px 20px;background:var(--surface);border:1px solid var(--filet);cursor:pointer;transition:background-color .35s,color .35s,border-color .35s,transform .35s var(--doux-ease),box-shadow .35s}
+.f-carte:hover{transform:translateY(-3px);box-shadow:var(--ombre);border-color:var(--filet-fort)}
+.f-carte.on:hover{transform:translateY(-3px)}
+.f-carte .marque{position:absolute;top:20px;right:20px}
+.f-nom{padding-right:36px;font:400 34px/1.08 var(--titre);letter-spacing:.012em}
+.f-sous{margin-top:8px;font-size:14.5px;opacity:.85}
+.f-prix{margin-top:10px;font-size:22px;font-weight:500;white-space:nowrap}
+.f-saison{font-size:13.5px;opacity:.78}
+.f-liste{display:block;margin-top:16px}
+.f-liste span{display:block;padding:8px 0;border-top:1px solid var(--filet);border-top-color:color-mix(in srgb,currentColor 16%,transparent);font-size:14.5px}
+.pourquoi{margin-top:24px}
+.pourquoi label,.champ label{display:block;margin:0 0 6px;font-size:13.5px;font-weight:500}
+@media (min-width:860px){
+  .etape.large{width:min(1120px,calc(100vw - 64px));margin-left:calc((100% - min(1120px,calc(100vw - 64px))) / 2)}
+  .cartes{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
 /* Le concept */
 .concept{display:grid;gap:clamp(24px,4vw,56px);align-items:start}
-.concept figure{margin:0}
-.concept img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 40%;background:var(--filet)}
+.concept figure{margin:0;overflow:hidden}
+.concept img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 40%;background:var(--filet);animation:zoom 14s var(--doux-ease) both}
 .points{margin:0 0 30px;padding:0;list-style:none;border-top:1px solid var(--filet)}
 .points li{padding:12px 0;border-bottom:1px solid var(--filet);font-size:16.5px;font-weight:400}
 .concept h3{margin:0 0 10px;font:400 27px/1.2 var(--titre);letter-spacing:.012em}
 .journee{margin:0;padding:0;list-style:none}
 .journee li{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:16px;align-items:baseline;padding:6px 0}
 .journee .h{font-weight:500;color:var(--terre);white-space:nowrap;font-variant-numeric:tabular-nums}
-@media (min-width:860px){
-  .etape.large{width:min(1120px,calc(100vw - 64px));margin-left:calc((100% - min(1120px,calc(100vw - 64px))) / 2)}
-  .concept{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.concept img{aspect-ratio:4/5}
-}
+@media (min-width:860px){.concept{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.concept img{aspect-ratio:4/5}}
 
-/* Formules */
-.choix-formules{margin:0;padding:0;border:0}
-.formules{display:grid;gap:12px;margin:0 0 12px}
-.f-carte{position:relative;display:flex;flex-direction:column;padding:26px 24px 20px;background:var(--surface);border:1px solid var(--filet);cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
-.f-carte:hover{border-color:var(--encre)}
-.f-carte .marque{position:absolute;top:20px;right:20px}
-.f-nom{font:400 38px/1.05 var(--titre);letter-spacing:.012em}
-.f-prix{margin-top:10px;font-size:22px;font-weight:500;white-space:nowrap}
-.f-saison{font-size:13.5px;opacity:.78}
-.f-liste{display:block;margin-top:16px}
-.f-liste span{display:block;padding:8px 0;border-top:1px solid var(--filet);border-top-color:color-mix(in srgb,currentColor 18%,transparent);font-size:14.5px}
-@media (min-width:860px){.formules{grid-template-columns:repeat(3,minmax(0,1fr))}}
-
-/* Réponse libre et contact */
-.zone{display:block;width:100%;min-height:150px;padding:14px 16px;background:var(--surface);border:1px solid var(--filet);font-size:16px;font-weight:400;line-height:1.55;resize:vertical}
-.zone:focus,.champ input:focus{outline:2px solid var(--terre);outline-offset:2px}
-.champs{display:grid;gap:14px;margin:0 0 18px}
-.champ label{display:block;margin:0 0 6px;font-size:13.5px;font-weight:500}
-.champ input{width:100%;min-height:52px;padding:13px 16px;background:var(--surface);border:1px solid var(--filet);font-size:16px;font-weight:400}
+/* Champs */
+.zone,.champ input{display:block;width:100%;background:var(--surface);border:1px solid var(--filet);font-size:16px;font-weight:400;transition:border-color .3s,box-shadow .3s}
+.zone{min-height:110px;padding:14px 16px;line-height:1.55;resize:vertical}
+.champ input{min-height:54px;padding:13px 16px}
+.zone:focus,.champ input:focus{outline:none;border-color:var(--choix);box-shadow:0 0 0 3px color-mix(in srgb,var(--choix) 14%,transparent)}
+.champ input[aria-invalid=true]{border-color:var(--alerte)}
+.champs{display:grid;gap:14px;margin:0 0 16px}
+.requis{color:var(--terre)}
 .facultatif{font-weight:300;color:var(--doux)}
+.confidentiel{display:flex;gap:12px;align-items:flex-start;margin:0 0 22px;padding:14px 16px;background:color-mix(in srgb,var(--choix) 7%,transparent);border-left:2px solid var(--choix);font-size:14px;line-height:1.55}
+.confidentiel svg{flex:none;width:18px;height:18px;margin-top:2px;fill:none;stroke:currentColor;stroke-width:1.6}
+.compact{margin-top:18px}
 .compact .opt{min-height:52px;font-size:15.5px}
-.rgpd{margin:18px 0 0;font-size:13.5px;line-height:1.6;color:var(--doux)}
-@media (min-width:600px){.champs{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
+.consentement{margin-top:18px}
+.consentement .opt{align-items:flex-start;font-size:14.5px;line-height:1.5}
+.consentement .opt .marque{margin-top:1px}
+.lire-politique{margin:10px 0 0;font-size:14px;color:var(--doux)}
+@media (min-width:600px){.champs.deux{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
 /* Navigation */
 .pied-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding:16px 0 calc(16px + env(safe-area-inset-bottom));background:var(--fond);border-top:1px solid var(--filet)}
-.retour{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 6px;background:none;border:0;color:var(--doux);font-size:12.5px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.retour{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 6px;background:none;border:0;color:var(--doux);font-size:12.5px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:color .25s}
 .retour:hover{color:var(--encre)}
+.retour span{display:inline-block;transition:transform .3s var(--doux-ease)}
+.retour:hover span{transform:translateX(-4px)}
 
 /* Fin */
-.fin{flex:1;width:min(100%,760px);margin:0 auto;padding:clamp(48px,8vw,96px) max(5vw,20px)}
-.fin .carte{margin-top:0}
+.fin{flex:1;width:min(100%,800px);margin:0 auto;padding:clamp(48px,8vw,96px) 20px}
+.fin .fil{margin-top:0}
 .fin h2{margin:0 0 16px;font:400 clamp(36px,5.4vw,60px)/1.05 var(--titre);letter-spacing:.012em;text-wrap:balance;outline:none}
 .fin p{max-width:36em;margin:0 0 12px}
 .fin-actions{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 14px}
 .copie{min-height:24px;font-size:14.5px;color:var(--doux)}
 
+/* Politique de confidentialité */
+.feuille{width:min(680px,100%);max-height:min(86vh,860px);margin:auto;padding:0;border:0;background:var(--surface);color:var(--encre);box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.feuille[open]{animation:feuille .5s var(--doux-ease) both}
+.feuille::backdrop{background:rgba(15,20,17,.5);backdrop-filter:blur(4px);animation:voile .4s ease both}
+.feuille-tete{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 28px;background:var(--surface);border-bottom:1px solid var(--filet)}
+.feuille-tete h2{margin:0;font:400 28px/1.15 var(--titre);letter-spacing:.012em}
+.fermer{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;background:none;border:1px solid var(--filet);border-radius:50%;cursor:pointer;transition:border-color .25s,transform .3s var(--doux-ease)}
+.fermer:hover{border-color:var(--encre);transform:rotate(90deg)}
+.fermer svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.feuille-corps{padding:8px 28px 28px;font-size:15px;line-height:1.65}
+.feuille-corps h3{margin:22px 0 6px;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--terre)}
+.feuille-corps p,.feuille-corps ul{margin:0 0 8px}
+.feuille-corps ul{padding-left:18px}
+.feuille-corps .date{margin-top:22px;font-size:13px;color:var(--doux)}
+@media (max-width:600px){.feuille{width:100%;max-width:100%;max-height:90vh;margin:auto 0 0}.feuille[open]{animation-name:feuille-bas}}
+
 /* Pied de page */
 .pied{padding:24px max(5vw,20px) calc(28px + env(safe-area-inset-bottom));border-top:1px solid var(--filet);text-align:center;font-size:13px;color:var(--doux)}
 .pied p{margin:4px 0}
 
-.entre{animation:entre .34s cubic-bezier(.2,.7,.2,1) both}
-.vibre{animation:vibre .3s}
-@keyframes entre{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@keyframes vibre{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes monte{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes zoom{from{transform:scale(1.09)}to{transform:scale(1)}}
+@keyframes flotte{50%{transform:scaleX(.8)}}
+@keyframes appel{50%{box-shadow:0 0 0 9px rgba(160,87,58,.16)}}
+@keyframes feuille{from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes feuille-bas{from{transform:translateY(100%)}to{transform:none}}
+@keyframes voile{from{opacity:0}to{opacity:1}}
+@keyframes vibre{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.vibre{animation:vibre .32s}
+@media (hover:none){.btn:hover,.opt:hover,.puce:hover,.f-carte:hover,.f-carte.on:hover{transform:none;box-shadow:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (max-width:520px){
   .entete{padding:12px 20px}.entete-info{display:none}.logo .symbole{height:38px}.logo .nom b{font-size:19px}
   .accueil{min-height:calc(100svh - 63px)}.chapo{font-size:16.5px}
-  .carte{gap:3px;margin:20px 0 28px}.opt{padding:14px 16px;font-size:16px}
+  .opt{padding:14px 16px;font-size:16px}
+  .curseur{padding:18px 16px 12px}.c-poles{font-size:14.5px;gap:16px}
   .btn{padding:14px 24px}
-  .pied-nav{position:sticky;bottom:0;z-index:5}.pied-nav .btn{flex:1;padding:14px 16px;letter-spacing:.1em}
+  form:not(.saisie) .pied-nav{position:sticky;bottom:0;z-index:5}
+  .pied-nav .btn{flex:1;padding:14px 16px;letter-spacing:.1em}
 }
 </style>
 </head>
@@ -194,7 +274,7 @@ form{flex:1;display:flex;flex-direction:column}
     <picture><source srcset="/assets/logo/symbole-b-clair.png" media="(prefers-color-scheme: dark)"><img class="symbole" src="/assets/logo/symbole-b.png" alt="" width="311" height="239"></picture>
     <span class="nom"><b>BELARDI</b> <span>GOLF HOUSE</span></span>
   </a>
-  <p class="entete-info">Étude 2027 · 4 minutes</p>
+  <p class="entete-info">Étude 2027 · 6 minutes</p>
 </header>
 
 <main id="contenu">
@@ -203,19 +283,19 @@ form{flex:1;display:flex;flex-direction:column}
     <div class="accueil-texte">
       <p class="surtitre">Étude BELARDI · saison 2027</p>
       <h1 id="titre-accueil">Votre avis façonne nos premiers séjours.</h1>
-      <p class="chapo">BELARDI Golf House prépare ses semaines de golf coachées sur la côte basque. Quinze questions pour régler l’essentiel avec vous&nbsp;: durée, formules, tarifs et programme.</p>
-      <ul class="faits"><li>15 questions</li><li>4 minutes environ</li><li>Sans compte, anonyme</li></ul>
+      <p class="chapo">BELARDI Golf House prépare ses semaines de golf coachées sur la côte basque. Un parcours de dix-huit questions pour construire l’offre avec vous&nbsp;: hébergement, format, tarifs et programme.</p>
+      <ul class="faits"><li>18 trous, 18 questions</li><li>6 minutes environ</li><li>Réponses confidentielles</li></ul>
       <div class="depart">
         <button type="button" class="btn btn-clair" id="commencer">Commencer <span class="fleche" aria-hidden="true">→</span></button>
         <button type="button" class="lien-discret" id="recommencer" hidden>Recommencer à zéro</button>
       </div>
-      <p class="mention">Aucune inscription. L’e-mail, proposé à la fin, est facultatif.</p>
+      <p class="mention">Aucune inscription. Vos réponses restent confidentielles · <button type="button" class="lien" data-confidentialite>Politique de confidentialité</button></p>
     </div>
   </section>
 
   <section class="parcours" id="ecran-questions" aria-labelledby="repere" hidden>
-    <p class="repere"><span id="repere">Question 1 sur 15</span><span id="repere-section">Votre golf</span></p>
-    <ol class="carte" id="carte" aria-hidden="true"></ol>
+    <p class="repere"><span id="repere">Trou 1 / 18</span><span id="repere-section">Vous</span></p>
+    <div class="fil" id="fil" aria-hidden="true"><div class="fil-rempli"></div><ol class="fil-points" id="fil-points"></ol><span class="fil-drapeau"></span></div>
     <p class="sr" id="annonce" aria-live="polite"></p>
     <form id="etude" novalidate>
       <div class="etape" id="etape"></div>
@@ -228,7 +308,7 @@ form{flex:1;display:flex;flex-direction:column}
   </section>
 
   <section class="fin" id="ecran-fin" aria-labelledby="titre-fin" hidden>
-    <ol class="carte" id="carte-fin" aria-hidden="true"></ol>
+    <div class="fil" id="fil-fin" aria-hidden="true"><div class="fil-rempli"></div><ol class="fil-points" id="fil-points-fin"></ol><span class="fil-drapeau"></span></div>
     <h2 id="titre-fin" tabindex="-1">Merci, votre carte est rendue.</h2>
     <p>Vos réponses sont bien enregistrées. Elles servent à régler chaque détail des premiers séjours BELARDI.</p>
     <p id="fin-alerte" hidden>Nous vous écrirons dès l’ouverture des réservations.</p>
@@ -244,26 +324,58 @@ form{flex:1;display:flex;flex-direction:column}
 
 <footer class="pied">
   <p>BELARDI Golf House · Côte basque · <a href="mailto:contact@belardi-golfhouse.fr">contact@belardi-golfhouse.fr</a></p>
-  <p><a href="/confidentialite/">Confidentialité</a> · <a href="/mentions-legales/">Mentions légales</a></p>
+  <p><button type="button" class="lien" data-confidentialite>Politique de confidentialité de l’étude</button> · <a href="/mentions-legales/">Mentions légales</a></p>
 </footer>
+
+<dialog class="feuille" id="confidentialite" aria-labelledby="conf-titre">
+  <div class="feuille-tete">
+    <h2 id="conf-titre">Politique de confidentialité de l’étude</h2>
+    <button type="button" class="fermer" id="conf-fermer" aria-label="Fermer"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"/></svg></button>
+  </div>
+  <div class="feuille-corps">
+    <h3>Qui collecte vos données</h3>
+    <p>Antoine Suire, porteur du projet BELARDI Golf House (société en cours de création). Contact&nbsp;: <a href="mailto:contact@belardi-golfhouse.fr">contact@belardi-golfhouse.fr</a>.</p>
+    <h3>Pourquoi</h3>
+    <p>Réaliser une étude de marché pour construire l’offre de séjours BELARDI&nbsp;: hébergement, format, tarifs et programme. Si vous le demandez, vous prévenir de l’ouverture des réservations ou vous proposer un échange de 15 minutes.</p>
+    <h3>Sur quelle base</h3>
+    <p>Votre consentement, donné en cochant la case à la fin du questionnaire. Vous pouvez le retirer à tout moment.</p>
+    <h3>Quelles données</h3>
+    <ul>
+      <li>Vos réponses au questionnaire.</li>
+      <li>Vos nom et prénom, obligatoires pour valider votre participation.</li>
+      <li>Si vous le souhaitez&nbsp;: votre e-mail et vos commentaires libres.</li>
+      <li>La provenance du lien et le type d’appareil, sans cookie ni adresse IP.</li>
+    </ul>
+    <p>Votre progression est gardée uniquement dans votre navigateur pour vous permettre de reprendre plus tard. Rien n’est transmis avant que vous envoyiez vos réponses.</p>
+    <h3>Qui y a accès</h3>
+    <p>Uniquement Antoine Suire. Les réponses sont stockées dans un tableur Google Sheets (Google), utilisé comme outil d’hébergement. Google peut traiter ces données hors de l’Union européenne, notamment aux États-Unis, dans le cadre du Data Privacy Framework UE–États-Unis. Vos données ne sont jamais vendues, cédées ni publiées. Les résultats de l’étude ne sont exploités que de façon globale et anonyme.</p>
+    <h3>Combien de temps</h3>
+    <p>Vos réponses nominatives sont conservées jusqu’à la fin de l’étude, au plus tard le 31 décembre 2027, puis anonymisées. Si vous demandez à être recontacté, votre e-mail est conservé au plus trois ans après notre dernier échange.</p>
+    <h3>Vos droits</h3>
+    <p>Vous pouvez accéder à vos données, les rectifier, les effacer, en limiter l’usage, vous y opposer, les récupérer ou retirer votre consentement&nbsp;: écrivez à <a href="mailto:contact@belardi-golfhouse.fr">contact@belardi-golfhouse.fr</a>. Réponse sous un mois. Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la CNIL (<a href="https://www.cnil.fr/">cnil.fr</a>).</p>
+    <p class="date">Version du 2 décembre 2026.</p>
+  </div>
+</dialog>
 
 <script>
 {
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwaqboWh6QZdglTtMMFqY0p9TCMPu0df0SVp7pGd6fx2mYMmhtrw6d8DNcelQPOkRRx/exec';
-const CLE = 'belardi-etude-2027';
+const CLE = 'belardi-etude-2027-v2';
 const LIEN_PARTAGE = 'https://belardi-golfhouse.fr/etude/?src=partage';
-const ETAPES = [{"k":"niveau","n":1,"s":"Votre golf","type":"one","t":"Où en est votre jeu aujourd’hui ?","o":["Je débute, pas encore d’index","Index supérieur à 36","Index entre 25 et 36","Index entre 15 et 24","Index entre 5 et 14","Index inférieur à 5"],"syn":"Q1 · Niveau de jeu","dec":"→ Niveaux à réunir dans un même groupe de six."},{"k":"sejours","n":2,"s":"Votre golf","type":"one","t":"Ces trois dernières années, combien de séjours avez-vous faits avec le golf pour motif principal ?","o":["Aucun","Un","Deux ou trois","Quatre ou plus"],"syn":"Q2 · Séjours golf sur 3 ans","dec":"→ Part de voyageurs golf déjà convaincus : la cible prioritaire."},{"k":"attentes","n":3,"s":"Votre golf","type":"multi","max":3,"t":"Qu’attendez-vous d’abord d’un séjour golf ?","aide":"Jusqu’à trois réponses.","o":["Progresser avec un pro","Jouer des parcours que je ne connais pas","Profiter du cadre : océan, montagne, Pays Basque","Partager la semaine en couple ou entre amis","Rencontrer d’autres passionnés","Être pris en charge : bien dormir, bien manger","Couper avec le quotidien"],"syn":"Q3 · Attentes prioritaires (3 max)","dec":"→ Promesse à mettre en avant sur le site et Instagram."},{"k":"concept","s":"Le séjour","type":"concept","t":"Le séjour BELARDI, en bref.","aide":"Voici le principe, avant les questions suivantes.","img":"/assets/images/accueil/coach-parcours-ocean-900.webp","alt":"Un golfeur frappe son drive face à l’océan, observé par son coach.","points":["7 jours et 6 nuits sur la côte basque","Six golfeurs au plus, réunis dans une même maison","Un pro à vos côtés du premier au dernier jour","Hébergement, repas, green fees et transferts compris"],"journee":[["8 h 30","Petit-déjeuner"],["9 h 30","Séance technique"],["12 h 30","Déjeuner au club-house"],["14 h 00","18 trous coachés"],["20 h 00","Dîner basque"]]},{"k":"intention","n":4,"s":"Le séjour","type":"one","t":"Si ce séjour avait lieu à des dates qui vous conviennent, le réserveriez-vous ?","o":["Oui, certainement","Oui, probablement","Peut-être","Probablement pas","Certainement pas"],"syn":"Q4 · Intention de réserver","dec":"→ Niveau de demande : seuls les « certainement » valent quasi-réservation."},{"k":"duree","n":5,"s":"Le séjour","type":"one","t":"Quelle durée vous conviendrait le mieux ?","o":["Un long week-end (3 jours)","4 à 5 jours","Une semaine (7 jours)","Plus d’une semaine"],"syn":"Q5 · Durée idéale","dec":"→ Garder le format 7 jours ou ajouter un format court."},{"k":"compagnie","n":6,"s":"Le séjour","type":"one","t":"Avec qui partiriez-vous ?","aide":"La réponse la plus probable.","o":["Seul(e)","En couple, tous deux golfeurs","En couple, avec un(e) partenaire non golfeur","Entre amis golfeurs","Avec mon club ou mon entreprise"],"syn":"Q6 · Avec qui","dec":"→ Offres couple, accompagnant, groupe d’amis ou entreprise."},{"k":"periodes","n":7,"s":"Le séjour","type":"multi","t":"Quelles périodes vous conviendraient ?","aide":"Plusieurs réponses possibles.","o":["D’avril à juin","En juillet-août","En septembre-octobre","De novembre à mars"],"syn":"Q7 · Périodes possibles","dec":"→ Calendrier des semaines et saisons tarifaires."},{"k":"budget","n":8,"s":"Tarifs et formules","type":"one","t":"Pour une semaine de golf tout compris, hors trajet, quel budget par personne vous paraît juste ?","o":["Moins de 1 500 €","De 1 500 à 2 500 €","De 2 500 à 3 500 €","De 3 500 à 4 500 €","Plus de 4 500 €"],"syn":"Q8 · Budget spontané par personne","dec":"→ Prix jugé juste avant d’avoir vu nos tarifs."},{"k":"formule","n":9,"s":"Tarifs et formules","type":"formule","t":"Avec nos tarifs 2027, quelle formule choisiriez-vous ?","aide":"Prix indicatifs par personne, 7 jours et 6 nuits, transferts compris. Haute saison : d’avril à septembre.","cartes":[{"v":"Essentiel","prix":"2 490 €","haute":"2 890 €","l":["Chambre partagée","Petits-déjeuners et 4 dîners","4 green fees","16 h de coaching en groupe"]},{"v":"Signature","prix":"3 290 €","haute":"3 790 €","l":["Chambre individuelle","Pension complète, vins compris","5 green fees","20 h de coaching, dont 2 h en individuel","Analyse vidéo et plan de progression","Journée découverte guidée"]},{"v":"Prestige","prix":"4 290 €","haute":"4 890 €","l":["Suite avec vue","Pension complète, vins compris","6 green fees","24 h de coaching, dont 6 h en individuel","Analyse vidéo, plan de progression et journée découverte","Club fitting et suivi à distance pendant 3 mois"]}],"aucune":"Aucune à ces tarifs","syn":"Q9 · Formule choisie, tarifs affichés","dec":"→ Formule à pousser ; si « Aucune » est élevé, revoir les prix."},{"k":"criteres","n":10,"s":"Vos critères","type":"multi","max":3,"t":"Qu’est-ce qui pèserait le plus dans votre choix ?","aide":"Jusqu’à trois réponses.","o":["Des heures de cours individuels","L’analyse vidéo de mon swing","Un plan de progression écrit","Un club fitting","Un suivi à distance après le séjour","Une journée découverte du Pays Basque","Un programme pour un accompagnant non golfeur","Des moments bien-être : spa, yoga, océan"],"syn":"Q10 · Ce qui pèse dans le choix (3 max)","dec":"→ Services à inclure, à proposer en option ou à retirer."},{"k":"freins","n":11,"s":"Vos critères","type":"multi","max":3,"t":"Qu’est-ce qui pourrait vous retenir ?","aide":"Jusqu’à trois réponses.","o":["Le prix","Bloquer une semaine entière","Partager le séjour avec des inconnus","Des niveaux de jeu trop différents","Partager une chambre","Le trajet jusqu’au Pays Basque","La météo","Rien, je suis partant(e)"],"seul":"Rien, je suis partant(e)","syn":"Q11 · Freins (3 max)","dec":"→ Objections à lever : FAQ, garanties, chambre individuelle…"},{"k":"canaux","n":12,"s":"Vous","type":"multi","t":"Où trouvez-vous vos idées de séjours golf ?","aide":"Plusieurs réponses possibles.","o":["Le bouche-à-oreille","Mon club de golf","Instagram","Facebook","Google","Les agences et sites spécialisés","La presse golf"],"syn":"Q12 · Où ils cherchent leurs séjours","dec":"→ Canaux d’acquisition à prioriser."},{"k":"age","n":13,"s":"Vous","type":"one","t":"Quelle est votre tranche d’âge ?","o":["Moins de 35 ans","35 à 44 ans","45 à 54 ans","55 à 64 ans","65 ans et plus"],"syn":"Q13 · Âge","dec":"→ Âge réel de la clientèle intéressée."},{"k":"lieu","n":14,"s":"Vous","type":"one","t":"Où vivez-vous ?","o":["Au Pays Basque ou dans les Landes","Ailleurs en Nouvelle-Aquitaine","En Île-de-France","Dans une autre région de France","À l’étranger"],"syn":"Q14 · Lieu de vie","dec":"→ Zones où communiquer et logistique des arrivées."},{"k":"libre","n":15,"s":"Vous","type":"texte","t":"Pour finir : qu’est-ce qui rendrait ce séjour inoubliable pour vous ?","aide":"Facultatif. Quelques mots suffisent."},{"k":"contact","s":"Restons en contact","type":"contact","t":"Restons en contact.","aide":"Facultatif. Laissez votre e-mail pour connaître les premières dates."}];
+const ETAPES = [{"k":"profil","n":1,"s":"Vous","type":"duo","t":"Faisons connaissance.","parts":[{"k":"age","t":"Votre tranche d’âge","o":["Moins de 35 ans","35 à 44 ans","45 à 54 ans","55 à 64 ans","65 ans et plus"],"syn":"Âge","dec":"→ Âge réel de la clientèle intéressée."},{"k":"lieu","t":"Vous habitez","o":["Au Pays Basque ou dans les Landes","Ailleurs en Nouvelle-Aquitaine","En Île-de-France","Dans une autre région de France","À l’étranger"],"syn":"Lieu de vie","dec":"→ Zones où communiquer, logistique des arrivées."}]},{"k":"niveau","n":2,"s":"Vous","type":"one","t":"Où en est votre jeu aujourd’hui ?","o":["Je débute, pas encore d’index","Index supérieur à 36","Index entre 25 et 36","Index entre 15 et 24","Index entre 5 et 14","Index inférieur à 5"],"syn":"Niveau de jeu","dec":"→ Niveaux à réunir dans un même groupe de six."},{"k":"sejours","n":3,"s":"Vous","type":"one","t":"Ces trois dernières années, combien de séjours avez-vous faits avec le golf pour motif principal ?","o":["Aucun","Un","Deux ou trois","Quatre ou plus"],"syn":"Séjours golf sur 3 ans","dec":"→ Voyageurs golf déjà convaincus : la cible prioritaire."},{"k":"compagnie","n":4,"s":"Vous","type":"one","t":"Avec qui partiriez-vous ?","aide":"La réponse la plus probable.","o":["Seul(e)","En couple, tous deux golfeurs","En couple, avec un(e) partenaire non golfeur","Entre amis golfeurs","Avec mon club ou mon entreprise"],"syn":"Avec qui","dec":"→ Offres couple, accompagnant, amis ou entreprise."},{"k":"attentes","n":5,"s":"Vos envies","type":"multi","t":"Qu’attendez-vous d’un séjour golf ?","aide":"Autant de réponses que vous le souhaitez.","o":["Progresser avec un pro","Jouer des parcours que je ne connais pas","Profiter du cadre : océan, montagne, Pays Basque","Partager la semaine en couple ou entre amis","Rencontrer d’autres passionnés","Être pris en charge : bien dormir, bien manger","Couper avec le quotidien"],"syn":"Attentes","dec":"→ Promesse à mettre en avant sur le site et Instagram."},{"k":"semaine","n":6,"s":"Vos envies","type":"curseurs","t":"Votre semaine idéale, plutôt…","aide":"Faites glisser chaque curseur vers ce qui vous ressemble.","items":[{"k":"s_progres","g":"Progresser techniquement","d":"Profiter et décompresser","gc":"progresser","dc":"profiter","syn":"Progresser ↔ Profiter","dec":"→ Dosage du coaching dans la journée."},{"k":"s_cadre","g":"Un programme cadré par le coach","d":"De la liberté chaque jour","gc":"un programme cadré","dc":"la liberté","syn":"Programme cadré ↔ Liberté","dec":"→ Part de temps libre à laisser dans le planning."}]},{"k":"concept","s":"Le séjour","type":"concept","t":"Le séjour BELARDI, en bref.","aide":"Voici le principe, avant la suite du parcours.","img":"/assets/images/accueil/coach-parcours-ocean-900.webp","alt":"Un golfeur frappe son drive face à l’océan, observé par son coach.","points":["7 jours et 6 nuits sur la côte basque","Six golfeurs au plus, en petit groupe","Un pro à vos côtés du premier au dernier jour","Hébergement, repas, green fees et transferts compris"],"journee":[["8 h 30","Petit-déjeuner"],["9 h 30","Séance technique"],["12 h 30","Déjeuner au club-house"],["14 h 00","18 trous coachés"],["20 h 00","Dîner basque"]]},{"k":"intention","n":7,"s":"Le séjour","type":"one","t":"Si ce séjour avait lieu à des dates qui vous conviennent, le réserveriez-vous ?","o":["Oui, certainement","Oui, probablement","Peut-être","Probablement pas","Certainement pas"],"syn":"Intention de réserver","dec":"→ Niveau de demande : seuls les « certainement » valent quasi-réservation."},{"k":"vie","n":8,"s":"L’hébergement","type":"curseurs","t":"Pendant la semaine, vous vous voyez plutôt…","aide":"Il n’y a pas de bonne réponse : placez chaque curseur là où vous êtes à l’aise.","items":[{"k":"s_logement","g":"Dans une villa partagée avec le groupe","d":"À l’hôtel, chacun chez soi","gc":"la villa partagée","dc":"l’hôtel","syn":"Villa partagée ↔ Hôtel","dec":"→ La question centrale de l’étude."},{"k":"s_diners","g":"Dîner tous ensemble chaque soir","d":"Garder des soirées libres","gc":"les dîners ensemble","dc":"les soirées libres","syn":"Dîners ensemble ↔ Soirées libres","dec":"→ Nombre de dîners de groupe à inclure."},{"k":"s_intimite","g":"Partager, rencontrer, échanger","d":"Le calme et l’intimité","gc":"le partage","dc":"le calme","syn":"Partage ↔ Intimité","dec":"→ Place des espaces communs et privés."}]},{"k":"hebergement","n":9,"s":"L’hébergement","type":"cartes","t":"À prix équivalent, quel hébergement choisiriez-vous ?","aide":"Trois façons de vivre la semaine. Choisissez celle qui vous ressemble.","cartes":[{"v":"La villa BELARDI","sous":"Une grande maison basque privatisée pour le groupe","l":["Chambre individuelle","Salon, terrasse et piscine en commun","Un chef pour les dîners partagés","L’esprit d’une maison entre amis"]},{"v":"L’hôtel partenaire","sous":"Un hôtel 4★ à proximité des golfs","l":["Chambre privée, services hôteliers","Ménage quotidien, spa, réception","Petit-déjeuner à l’hôtel","Dîners de groupe certains soirs seulement"]},{"v":"La maison d’hôtes privatisée","sous":"Une maison de charme réservée à votre groupe","l":["Chambre avec salle de bains privative","Ménage chaque jour, hôte sur place","Dîners ensemble à la table d’hôtes","Entre la villa et l’hôtel"]}],"autre":"Sans préférence","pourquoi":{"k":"hebergement_pourquoi","label":"En quelques mots, pourquoi ce choix ?"},"syn":"Hébergement préféré, à prix équivalent","dec":"→ Le modèle d’hébergement à retenir."},{"k":"supplement","n":10,"s":"L’hébergement","type":"one","t":"Pour obtenir l’hébergement que vous préférez, quel supplément accepteriez-vous ?","aide":"Par personne, pour la semaine.","o":["Aucun supplément","Jusqu’à 200 €","Jusqu’à 500 €","Plus de 500 €"],"syn":"Supplément accepté pour l’hébergement préféré","dec":"→ Marge de prix entre les modèles d’hébergement."},{"k":"chambre","n":11,"s":"L’hébergement","type":"one","t":"Partager une chambre (deux lits) avec un autre participant serait…","o":["Exclu","Envisageable si le prix baisse nettement","Possible avec un proche uniquement","Sans problème"],"syn":"Chambre partagée","dec":"→ Avenir de la formule Essentiel en chambre partagée."},{"k":"indispensables","n":12,"s":"L’hébergement","type":"multi","t":"Qu’est-ce qui est indispensable pour vous ?","aide":"Cochez seulement l’indispensable, autant que vous le souhaitez.","groupes":[{"t":"Le logement","o":["Une chambre individuelle","Une salle de bains privative","Le ménage chaque jour","Une piscine","Un spa ou un hammam","La vue sur l’océan","Être à moins de 15 min des golfs"]},{"t":"Le golf","o":["Des cours individuels","L’analyse vidéo de mon swing","Un plan de progression écrit","Un club fitting","Un suivi à distance après le séjour"]},{"t":"Le séjour","o":["Un chef pour les dîners","Une journée découverte du Pays Basque","Un programme pour un accompagnant non golfeur","Des moments bien-être : yoga, océan"]}],"syn":"Indispensables","dec":"→ Ce qui doit être inclus dans toutes les formules."},{"k":"duree","n":13,"s":"Le format","type":"one","t":"Quelle durée vous conviendrait le mieux ?","o":["Un long week-end (3 jours)","4 à 5 jours","Une semaine (7 jours)","Plus d’une semaine"],"syn":"Durée idéale","dec":"→ Garder 7 jours ou ajouter un format court."},{"k":"periodes","n":14,"s":"Le format","type":"multi","t":"Quelles périodes vous conviendraient ?","aide":"Autant de réponses que vous le souhaitez.","o":["D’avril à juin","En juillet-août","En septembre-octobre","De novembre à mars"],"syn":"Périodes possibles","dec":"→ Calendrier des semaines et saisons tarifaires."},{"k":"budget","n":15,"s":"Les tarifs","type":"one","t":"Pour une semaine de golf tout compris, hors trajet, quel budget par personne vous paraît juste ?","o":["Moins de 1 500 €","De 1 500 à 2 500 €","De 2 500 à 3 500 €","De 3 500 à 4 500 €","Plus de 4 500 €"],"syn":"Budget spontané par personne","dec":"→ Prix jugé juste avant d’avoir vu nos tarifs."},{"k":"formule","n":16,"s":"Les tarifs","type":"formule","t":"Avec nos tarifs 2027, quelle formule choisiriez-vous ?","aide":"Prix indicatifs par personne, 7 jours et 6 nuits, transferts compris. Haute saison : d’avril à septembre.","cartes":[{"v":"Essentiel","prix":"2 490 €","haute":"2 890 €","l":["Chambre partagée","Petits-déjeuners et 4 dîners","4 green fees","16 h de coaching en groupe"]},{"v":"Signature","prix":"3 290 €","haute":"3 790 €","l":["Chambre individuelle","Pension complète, vins compris","5 green fees","20 h de coaching, dont 2 h en individuel","Analyse vidéo et plan de progression","Journée découverte guidée"]},{"v":"Prestige","prix":"4 290 €","haute":"4 890 €","l":["Suite avec vue","Pension complète, vins compris","6 green fees","24 h de coaching, dont 6 h en individuel","Analyse vidéo, plan de progression et journée découverte","Club fitting et suivi à distance pendant 3 mois"]}],"aucune":"Aucune à ces tarifs","syn":"Formule choisie, tarifs affichés","dec":"→ Formule à pousser ; si « Aucune » est élevé, revoir les prix."},{"k":"freins","n":17,"s":"Pour finir","type":"multi","t":"Qu’est-ce qui pourrait vous retenir ?","aide":"Autant de réponses que vous le souhaitez.","o":["Le prix","Bloquer une semaine entière","Partager le séjour avec des inconnus","Des niveaux de jeu trop différents","Le type d’hébergement","Le trajet jusqu’au Pays Basque","La météo","Rien, je suis partant(e)"],"seul":"Rien, je suis partant(e)","syn":"Freins","dec":"→ Objections à lever : FAQ, garanties, hébergement."},{"k":"canaux","n":18,"s":"Pour finir","type":"multi","t":"Où trouvez-vous vos idées de séjours golf ?","aide":"Autant de réponses que vous le souhaitez.","o":["Le bouche-à-oreille","Mon club de golf","Instagram","Facebook","Google","Les agences et sites spécialisés","La presse golf"],"syn":"Canaux","dec":"→ Canaux d’acquisition à prioriser."},{"k":"contact","s":"Club-house","type":"contact","t":"Le 19e trou.","aide":"Dernière étape, au club-house : dites-nous qui vous êtes."}];
 const NUMEROTEES = ETAPES.filter(e => e.n);
 const TOTAL = NUMEROTEES.length;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-const fr = s => String(s).replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« ').replace(/(\d) (\d{3})/g, '$1 $2').replace(/ €/g, ' €').replace(/(\d) h (\d)/g, '$1 h $2').replace(/(\d) h\b/g, '$1 h');
+const fr = s => String(s).replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« ').replace(/(\d) (\d{3})/g, '$1 $2').replace(/ €/g, ' €').replace(/(\d) h (\d)/g, '$1 h $2').replace(/(\d) h\b/g, '$1 h').replace(/(\d) min\b/g, '$1 min');
 const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COCHE = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg>';
+const CADENAS = '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="1"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg>';
 const ui = {
   accueil: $('#ecran-accueil'), questions: $('#ecran-questions'), fin: $('#ecran-fin'), pied: $('.pied'),
   form: $('#etude'), etape: $('#etape'), suivant: $('#suivant'), retour: $('#retour'),
-  repere: $('#repere'), section: $('#repere-section'), carte: $('#carte'), annonce: $('#annonce'),
-  commencer: $('#commencer'), recommencer: $('#recommencer')
+  repere: $('#repere'), section: $('#repere-section'), annonce: $('#annonce'),
+  commencer: $('#commencer'), recommencer: $('#recommencer'), dialogue: $('#confidentialite')
 };
 
 function nouvelId() {
@@ -286,168 +398,274 @@ function appareil() {
   const ua = navigator.userAgent;
   return /iPad|Tablet/i.test(ua) ? 'Tablette' : /Mobi|Android|iPhone/i.test(ua) ? 'Mobile' : 'Ordinateur';
 }
-function neuf() { return {v: 1, id: nouvelId(), debut: Date.now(), etape: 0, r: {}, src: provenance(), envoye: false}; }
+function neuf() { return {v: 2, id: nouvelId(), debut: Date.now(), etape: 0, r: {}, src: provenance(), envoye: false}; }
 function charger() {
-  try { const x = JSON.parse(localStorage.getItem(CLE)); if (x && x.v === 1 && x.r && typeof x.etape === 'number') return x; } catch (e) {}
+  try { const x = JSON.parse(localStorage.getItem(CLE)); if (x && x.v === 2 && x.r && typeof x.etape === 'number') return x; } catch (e) {}
   return null;
 }
 function garder() { try { localStorage.setItem(CLE, JSON.stringify(S)); } catch (e) {} }
 let S = charger() || neuf();
-if (S.etape >= ETAPES.length) S.etape = 0;
+if (S.etape >= ETAPES.length || S.etape < 0) S.etape = 0;
 
+/* ---------- Lecture des réponses ---------- */
+function contact() { return S.r.contact || {}; }
+function erreurContact() {
+  const c = contact();
+  if (!c.prenom || !c.prenom.trim()) return {champ: 'prenom', t: 'Indiquez votre prénom pour valider votre participation.'};
+  if (!c.nom || !c.nom.trim()) return {champ: 'nom', t: 'Indiquez votre nom pour valider votre participation.'};
+  if (c.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.email.trim())) return {champ: 'email', t: 'Cette adresse e-mail semble incomplète.'};
+  if ((c.alerte || c.echange) && !(c.email && c.email.trim())) return {champ: 'email', t: 'Indiquez votre e-mail pour que nous puissions vous recontacter.'};
+  if (!c.consentement) return {champ: 'consentement', t: 'Cochez la case de consentement pour envoyer vos réponses.'};
+  return null;
+}
 function repondu(e) {
-  const v = S.r[e.k];
-  if (e.type === 'multi') return Array.isArray(v) && v.length > 0;
-  if (e.type === 'texte') return !!(v && String(v).trim());
-  return !!v;
+  if (e.type === 'multi') return Array.isArray(S.r[e.k]) && S.r[e.k].length > 0;
+  if (e.type === 'duo') return e.parts.every(p => !!S.r[p.k]);
+  if (e.type === 'curseurs') return e.items.every(it => typeof S.r[it.k] === 'number');
+  if (e.type === 'contact') return !erreurContact();
+  if (e.type === 'concept') return true;
+  return !!S.r[e.k];
+}
+function valide(e) {
+  if (repondu(e)) return true;
+  if (e.type === 'multi') return 'Choisissez au moins une réponse pour continuer.';
+  if (e.type === 'duo') return 'Répondez aux deux questions pour continuer.';
+  if (e.type === 'curseurs') return 'Placez chaque curseur pour continuer, au centre si vous n’avez pas de préférence.';
+  if (e.type === 'contact') return erreurContact().t;
+  return 'Choisissez une réponse pour continuer.';
 }
 
-function rendreCarte(cible, ici, complete) {
-  let h = '';
-  NUMEROTEES.forEach((q, i) => {
-    const n = i + 1;
-    const fait = complete || (n !== ici && repondu(q));
-    const cls = (fait ? ' fait' : '') + (!complete && n === ici ? ' ici' : '') + (complete && n === TOTAL ? ' drapeau' : '');
-    h += '<li class="trou' + cls + '">' + n + '</li>';
-  });
-  cible.innerHTML = h;
+/* ---------- Gabarits ---------- */
+function option(nom, valeur, multi, seul) {
+  return '<label class="opt anim"><input type="' + (multi ? 'checkbox' : 'radio') + '" name="' + nom + '" value="' + esc(valeur) + '"' + (seul ? ' data-seul="1"' : '') + '>' +
+    '<span class="marque' + (multi ? '' : ' rond') + '" aria-hidden="true">' + COCHE + '</span><span>' + esc(fr(valeur)) + '</span></label>';
 }
-
-function option(e, o, multi) {
-  return '<label class="opt"><input type="' + (multi ? 'checkbox' : 'radio') + '" name="' + e.k + '" value="' + esc(o) + '"' +
-    (e.seul === o ? ' data-seul="1"' : '') + '><span class="marque ' + (multi ? 'carre' : 'rond') + '" aria-hidden="true"></span><span>' + esc(fr(o)) + '</span></label>';
+function carte(nom, c) {
+  return '<label class="f-carte anim"><input type="radio" name="' + nom + '" value="' + esc(c.v) + '">' +
+    '<span class="marque rond" aria-hidden="true">' + COCHE + '</span><span class="f-nom">' + esc(fr(c.v)) + '</span>' +
+    (c.sous ? '<span class="f-sous">' + esc(fr(c.sous)) + '</span>' : '') +
+    (c.prix ? '<span class="f-prix">' + esc(fr(c.prix)) + '</span><span class="f-saison">' + esc(fr('Haute saison : ' + c.haute)) + '</span>' : '') +
+    '<span class="f-liste">' + c.l.map(x => '<span>' + esc(fr(x)) + '</span>').join('') + '</span></label>';
 }
-
+function lecture(it, v) {
+  if (typeof v !== 'number') return 'Faites glisser le curseur';
+  if (v <= 20) return 'Clairement ' + it.gc;
+  if (v <= 40) return 'Plutôt ' + it.gc;
+  if (v < 60) return 'Entre les deux';
+  if (v < 80) return 'Plutôt ' + it.dc;
+  return 'Clairement ' + it.dc;
+}
 function gabarit(e) {
-  const titre = '<h2 class="q-titre" id="q-titre" tabindex="-1">' + esc(fr(e.t)) + '</h2>';
-  const aide = e.aide ? '<p class="q-aide" id="q-aide">' + esc(fr(e.aide)) + '</p>' : '';
+  const titre = '<h2 class="q-titre anim" id="q-titre" tabindex="-1">' + esc(fr(e.t)) + '</h2>';
+  const aide = e.aide ? '<p class="q-aide anim" id="q-aide">' + esc(fr(e.aide)) + '</p>' : '';
   const decrit = e.aide ? ' aria-describedby="q-aide"' : '';
   const msg = '<p class="msg" id="msg" role="alert"></p>';
-  if (e.type === 'one' || e.type === 'multi') {
-    const multi = e.type === 'multi';
-    return titre + aide + '<fieldset class="choix" aria-labelledby="q-titre"' + decrit + '>' + e.o.map(o => option(e, o, multi)).join('') + '</fieldset>' +
-      (multi && e.max ? '<p class="compteur" id="compteur" aria-live="polite"></p>' : '') + msg;
+  if (e.type === 'one') {
+    return titre + aide + '<fieldset class="choix" aria-labelledby="q-titre"' + decrit + '>' + e.o.map(o => option(e.k, o, false)).join('') + '</fieldset>' + msg;
   }
-  if (e.type === 'formule') {
-    const cartes = e.cartes.map(c => '<label class="f-carte"><input type="radio" name="' + e.k + '" value="' + esc(c.v) + '">' +
-      '<span class="marque rond" aria-hidden="true"></span><span class="f-nom">' + esc(c.v) + '</span>' +
-      '<span class="f-prix">' + esc(fr(c.prix)) + '</span><span class="f-saison">' + esc(fr('Haute saison : ' + c.haute)) + '</span>' +
-      '<span class="f-liste">' + c.l.map(x => '<span>' + esc(fr(x)) + '</span>').join('') + '</span></label>').join('');
-    return titre + aide + '<fieldset class="choix-formules" aria-labelledby="q-titre"' + decrit + '><div class="formules">' + cartes + '</div>' + option(e, e.aucune, false) + '</fieldset>' + msg;
+  if (e.type === 'multi') {
+    const corps = e.groupes
+      ? e.groupes.map((g, i) => '<fieldset class="groupe"><legend class="groupe-titre anim">' + esc(g.t) + '</legend>' + g.o.map(o => option(e.k, o, true)).join('') + '</fieldset>').join('')
+      : '<fieldset class="choix" aria-labelledby="q-titre"' + decrit + '>' + e.o.map(o => option(e.k, o, true, o === e.seul)).join('') + '</fieldset>';
+    return titre + aide + corps + '<p class="compteur" id="compteur" aria-live="polite"></p>' + msg;
+  }
+  if (e.type === 'duo') {
+    return titre + aide + '<div class="duo">' + e.parts.map(p =>
+      '<fieldset class="choix anim"><legend>' + esc(fr(p.t)) + '</legend><div class="puces">' +
+      p.o.map(o => '<label class="puce"><input type="radio" name="' + p.k + '" value="' + esc(o) + '"><span>' + esc(fr(o)) + '</span></label>').join('') +
+      '</div></fieldset>').join('') + '</div>' + msg;
+  }
+  if (e.type === 'curseurs') {
+    return titre + aide + '<div class="curseurs">' + e.items.map(it =>
+      '<div class="curseur anim" data-k="' + it.k + '"><div class="c-poles" aria-hidden="true"><span>' + esc(fr(it.g)) + '</span><span>' + esc(fr(it.d)) + '</span></div>' +
+      '<div class="c-piste"><input type="range" min="0" max="100" step="1" value="50" id="c-' + it.k + '" data-k="' + it.k + '" aria-label="' + esc(it.g + ' ou ' + it.d) + '"></div>' +
+      '<p class="c-lecture" id="l-' + it.k + '">Faites glisser le curseur</p></div>').join('') + '</div>' + msg;
+  }
+  if (e.type === 'cartes' || e.type === 'formule') {
+    const autre = e.autre || e.aucune;
+    return titre + aide + '<fieldset class="choix-cartes" aria-labelledby="q-titre"' + decrit + '><div class="cartes">' + e.cartes.map(c => carte(e.k, c)).join('') + '</div>' +
+      option(e.k, autre, false) + '</fieldset>' +
+      (e.pourquoi ? '<div class="pourquoi anim"><label for="pourquoi">' + esc(fr(e.pourquoi.label)) + ' <span class="facultatif">(facultatif)</span></label><textarea class="zone" id="pourquoi" name="pourquoi" rows="3" maxlength="800" placeholder="Votre réponse"></textarea></div>' : '') + msg;
   }
   if (e.type === 'concept') {
-    return '<div class="concept"><figure><img src="' + esc(e.img) + '" alt="' + esc(e.alt) + '" width="900" height="1125" decoding="async"></figure><div>' +
-      titre + aide + '<ul class="points">' + e.points.map(p => '<li>' + esc(fr(p)) + '</li>').join('') + '</ul>' +
-      '<h3>Une journée type</h3><ol class="journee">' + e.journee.map(j => '<li><span class="h">' + esc(fr(j[0])) + '</span><span>' + esc(fr(j[1])) + '</span></li>').join('') + '</ol></div></div>';
+    return '<div class="concept"><figure class="anim"><img src="' + esc(e.img) + '" alt="' + esc(e.alt) + '" width="900" height="1125" decoding="async"></figure><div>' +
+      titre + aide + '<ul class="points">' + e.points.map(p => '<li class="anim">' + esc(fr(p)) + '</li>').join('') + '</ul>' +
+      '<h3 class="anim">Une journée type</h3><ol class="journee">' + e.journee.map(j => '<li class="anim"><span class="h">' + esc(fr(j[0])) + '</span><span>' + esc(fr(j[1])) + '</span></li>').join('') + '</ol></div></div>';
   }
-  if (e.type === 'texte') {
-    return titre + aide + '<label class="sr" for="libre">' + esc(fr(e.t)) + '</label><textarea class="zone" id="libre" name="libre" rows="5" maxlength="1500" placeholder="Votre réponse"></textarea>' + msg;
-  }
-  const coche = (id, texte) => '<label class="opt"><input type="checkbox" id="' + id + '" name="' + id + '"><span class="marque carre" aria-hidden="true"></span><span>' + esc(fr(texte)) + '</span></label>';
-  return titre + aide + '<div class="champs"><div class="champ"><label for="prenom">Prénom <span class="facultatif">(facultatif)</span></label>' +
-    '<input id="prenom" name="prenom" type="text" autocomplete="given-name" maxlength="60"></div>' +
-    '<div class="champ"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" spellcheck="false"></div></div>' +
-    '<fieldset class="choix compact"><legend class="sr">Vos préférences de contact</legend>' + coche('alerte', 'Prévenez-moi de l’ouverture des réservations') + coche('echange', 'J’accepte un échange de 15 minutes pour aller plus loin') + '</fieldset>' + msg +
-    '<p class="rgpd">' + esc(fr('Sans e-mail, vos réponses restent anonymes. Si vous le laissez, il sert uniquement à vous recontacter au sujet de BELARDI Golf House : il n’est jamais cédé et il est conservé trois ans au plus. Pour le faire effacer, écrivez à contact@belardi-golfhouse.fr.')) + ' <a href="/confidentialite/">Politique de confidentialité</a>.</p>';
+  const coche = (id, texte, requis) => '<label class="opt anim"><input type="checkbox" id="' + id + '" name="' + id + '"' + (requis ? ' required' : '') + '><span class="marque" aria-hidden="true">' + COCHE + '</span><span>' + texte + '</span></label>';
+  return titre + aide +
+    '<p class="confidentiel anim">' + CADENAS + '<span>' + esc(fr('Vos nom et prénom restent strictement confidentiels : ils ne servent qu’à l’étude et n’en sortiront jamais.')) + '</span></p>' +
+    '<div class="champs deux anim">' +
+      '<div class="champ"><label for="prenom">Prénom <span class="requis" aria-hidden="true">*</span></label><input id="prenom" name="prenom" type="text" autocomplete="given-name" maxlength="60" required></div>' +
+      '<div class="champ"><label for="nom">Nom <span class="requis" aria-hidden="true">*</span></label><input id="nom" name="nom" type="text" autocomplete="family-name" maxlength="80" required></div>' +
+    '</div>' +
+    '<div class="champs anim"><div class="champ"><label for="email">E-mail <span class="facultatif">(facultatif)</span></label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" spellcheck="false"></div></div>' +
+    '<fieldset class="choix compact"><legend class="sr">Vos préférences de contact</legend>' +
+      coche('alerte', esc(fr('Prévenez-moi de l’ouverture des réservations')), false) +
+      coche('echange', esc(fr('J’accepte un échange de 15 minutes pour aller plus loin')), false) +
+    '</fieldset>' +
+    '<div class="pourquoi anim"><label for="mot">Un dernier mot&nbsp;? <span class="facultatif">(facultatif)</span></label><textarea class="zone" id="mot" name="mot" rows="3" maxlength="1500" placeholder="Une idée, une envie, une remarque"></textarea></div>' +
+    '<fieldset class="choix consentement"><legend class="sr">Consentement</legend>' +
+      coche('consentement', esc(fr('J’accepte que mes réponses soient utilisées pour l’étude BELARDI.')) + ' <span class="requis" aria-hidden="true">*</span>', true) +
+    '</fieldset>' +
+    '<p class="lire-politique anim"><button type="button" class="lien" data-confidentialite>Lire la politique de confidentialité de l’étude</button></p>' + msg;
 }
 
+/* ---------- Affichage ---------- */
 function peindre() {
-  ui.etape.querySelectorAll('.opt, .f-carte').forEach(l => {
+  ui.etape.querySelectorAll('.opt, .f-carte, .puce').forEach(l => {
     const i = l.querySelector('input');
     l.classList.toggle('on', i.checked);
-    l.classList.toggle('off', i.disabled);
   });
 }
 function majCompteur(e) {
   const c = $('#compteur');
-  if (!c || !e.max) return;
-  const boites = [...ui.etape.querySelectorAll('input[name="' + e.k + '"]')];
-  const n = boites.filter(b => b.checked).length;
-  boites.forEach(b => { b.disabled = !b.checked && n >= e.max && !b.dataset.seul; });
-  c.textContent = fr(n === 0 ? 'Trois choix au maximum.' : n >= e.max ? 'C’est complet : décochez une réponse pour en changer.' : n + ' sur ' + e.max + '.');
-  peindre();
+  if (!c) return;
+  const n = (S.r[e.k] || []).length;
+  c.textContent = n === 0 ? '' : n === 1 ? '1 réponse choisie' : n + ' réponses choisies';
+}
+function majCurseur(input, touche) {
+  const k = input.dataset.k;
+  const v = Number(input.value);
+  const a = Math.min(50, v) / 100, b = Math.max(50, v) / 100;
+  input.style.setProperty('--a', a);
+  input.style.setProperty('--b', b);
+  const e = ETAPES[S.etape];
+  const it = e.items.find(x => x.k === k);
+  const bloc = input.closest('.curseur');
+  if (touche) { S.r[k] = v; bloc.classList.add('touche'); }
+  const texte = lecture(it, typeof S.r[k] === 'number' ? v : undefined);
+  $('#l-' + k).textContent = texte;
+  input.setAttribute('aria-valuetext', texte);
 }
 function restaurer(e) {
-  const v = S.r[e.k];
-  if (e.type === 'one' || e.type === 'formule') {
-    ui.etape.querySelectorAll('input[name="' + e.k + '"]').forEach(i => { i.checked = i.value === v; });
+  if (e.type === 'one' || e.type === 'formule' || e.type === 'cartes') {
+    ui.etape.querySelectorAll('input[name="' + e.k + '"]').forEach(i => { i.checked = i.value === S.r[e.k]; });
+    if (e.pourquoi) $('#pourquoi').value = S.r[e.pourquoi.k] || '';
   } else if (e.type === 'multi') {
-    const choisis = new Set(Array.isArray(v) ? v : []);
+    const choisis = new Set(Array.isArray(S.r[e.k]) ? S.r[e.k] : []);
     ui.etape.querySelectorAll('input[name="' + e.k + '"]').forEach(i => { i.checked = choisis.has(i.value); });
-  } else if (e.type === 'texte') {
-    $('#libre').value = v || '';
+    majCompteur(e);
+  } else if (e.type === 'duo') {
+    e.parts.forEach(p => ui.etape.querySelectorAll('input[name="' + p.k + '"]').forEach(i => { i.checked = i.value === S.r[p.k]; }));
+  } else if (e.type === 'curseurs') {
+    ui.etape.querySelectorAll('input[type=range]').forEach(i => {
+      const v = S.r[i.dataset.k];
+      i.value = typeof v === 'number' ? v : 50;
+      if (typeof v === 'number') i.closest('.curseur').classList.add('touche');
+      majCurseur(i, false);
+    });
   } else if (e.type === 'contact') {
-    const c = S.r.contact || {};
+    const c = contact();
     $('#prenom').value = c.prenom || '';
+    $('#nom').value = c.nom || '';
     $('#email').value = c.email || '';
+    $('#mot').value = c.mot || '';
     $('#alerte').checked = !!c.alerte;
     $('#echange').checked = !!c.echange;
+    $('#consentement').checked = !!c.consentement;
   }
   peindre();
-  majCompteur(e);
 }
-
+function fil(cible, n, complet) {
+  const pts = cible.querySelector('.fil-points');
+  if (pts.childElementCount !== TOTAL) pts.innerHTML = '<li></li>'.repeat(TOTAL);
+  const f = complet ? 1 : Math.max(0, n - 1) / (TOTAL - 1);
+  cible.style.setProperty('--f', f);
+  [...pts.children].forEach((li, i) => {
+    const q = NUMEROTEES[i];
+    li.classList.toggle('fait', complet || (i + 1 < n) || (i + 1 !== n && repondu(q)));
+    li.classList.toggle('ici', !complet && i + 1 === n);
+  });
+}
+function numeroAffiche(index) {
+  for (let i = index; i >= 0; i--) if (ETAPES[i].n) return ETAPES[i].n;
+  return 1;
+}
 function rendreEtape() {
   const e = ETAPES[S.etape];
-  ui.etape.classList.toggle('large', e.type === 'concept' || e.type === 'formule');
-  ui.repere.textContent = e.n ? 'Question ' + e.n + ' sur ' + TOTAL : (e.type === 'concept' ? 'Avant la suite' : 'Dernière étape');
+  ui.etape.classList.toggle('large', e.type === 'concept' || e.type === 'formule' || e.type === 'cartes');
+  ui.form.classList.toggle('saisie', e.type === 'contact' || e.type === 'cartes');
+  if (e.n) ui.repere.innerHTML = 'Trou <b>' + e.n + '</b> / ' + TOTAL;
+  else ui.repere.textContent = e.type === 'concept' ? 'Avant la suite' : '19e trou';
   ui.section.textContent = e.s || '';
-  rendreCarte(ui.carte, e.n || 0, false);
+  fil($('#fil'), e.n || numeroAffiche(S.etape), e.type === 'contact');
   ui.etape.innerHTML = gabarit(e);
-  ui.etape.classList.remove('entre');
-  void ui.etape.offsetWidth;
-  ui.etape.classList.add('entre');
   restaurer(e);
   ui.suivant.innerHTML = e.type === 'contact' ? 'Envoyer mes réponses' : 'Continuer <span class="fleche" aria-hidden="true">→</span>';
-  ui.annonce.textContent = ui.repere.textContent;
-  window.scrollTo({top: 0, behavior: reduit ? 'auto' : 'smooth'});
+  ui.annonce.textContent = e.n ? 'Question ' + e.n + ' sur ' + TOTAL : ui.repere.textContent;
+  window.scrollTo(0, 0);
   const t = $('#q-titre');
   if (t) t.focus({preventScroll: true});
 }
 
-function message(t) { const m = $('#msg'); if (m) m.textContent = t ? fr(t) : ''; }
-function valide(e) {
-  if (e.type === 'one' || e.type === 'formule') return repondu(e) || 'Choisissez une réponse pour continuer.';
-  if (e.type === 'multi') return repondu(e) || 'Choisissez au moins une réponse pour continuer.';
-  if (e.type === 'contact') {
-    const c = S.r.contact || {};
-    if (c.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.email)) return 'Cette adresse e-mail semble incomplète.';
-    if ((c.alerte || c.echange) && !c.email) return 'Indiquez votre e-mail pour que nous puissions vous recontacter.';
-  }
-  return true;
-}
-
+/* ---------- Navigation fluide ---------- */
+let verrou = false;
 let minuterie = 0;
 let pointeur = 0;
 let envoiEnCours = false;
+async function aller(index, sens) {
+  if (verrou) return;
+  verrou = true;
+  clearTimeout(minuterie);
+  const el = ui.etape;
+  el.inert = true;
+  if (!reduit && el.childElementCount) {
+    try { await el.animate([{opacity: 1, transform: 'translateX(0)'}, {opacity: 0, transform: 'translateX(' + (-26 * sens) + 'px)'}], {duration: 190, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards'}).finished; } catch (err) {}
+  }
+  S.etape = index;
+  garder();
+  el.inert = false;
+  rendreEtape();
+  clearTimeout(minuterie);
+  el.getAnimations().forEach(a => a.cancel());
+  if (!reduit) {
+    el.animate([{opacity: 0, transform: 'translateX(' + (34 * sens) + 'px)'}, {opacity: 1, transform: 'translateX(0)'}], {duration: 520, easing: 'cubic-bezier(.22,1,.36,1)'});
+    el.querySelectorAll('.anim').forEach((x, i) => x.animate([{opacity: 0, transform: 'translateY(14px)'}, {opacity: 1, transform: 'none'}], {duration: 560, delay: 70 + Math.min(i, 12) * 45, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards'}));
+  }
+  setTimeout(() => { verrou = false; }, reduit ? 60 : 380);
+}
+function message(t) { const m = $('#msg'); if (m) m.textContent = t ? fr(t) : ''; }
+function secouer() {
+  if (reduit) return;
+  const bloc = ui.etape.querySelector('.choix, .choix-cartes, .curseurs, .duo, .champs, .groupe');
+  if (bloc) bloc.animate([{transform: 'none'}, {transform: 'translateX(-6px)'}, {transform: 'translateX(6px)'}, {transform: 'none'}], {duration: 320, easing: 'ease-out'});
+}
 function suivant() {
+  if (verrou || envoiEnCours) return;
   clearTimeout(minuterie);
   const e = ETAPES[S.etape];
   const ok = valide(e);
   if (ok !== true) {
     message(ok);
-    const bloc = ui.etape.querySelector('.choix, .choix-formules, .champs');
-    if (bloc && !reduit) { bloc.classList.remove('vibre'); void bloc.offsetWidth; bloc.classList.add('vibre'); }
+    secouer();
+    if (e.type === 'contact') {
+      const err = erreurContact();
+      const champ = err && $('#' + err.champ);
+      if (champ) { if (champ.type !== 'checkbox') champ.setAttribute('aria-invalid', 'true'); champ.focus(); }
+    }
     return;
   }
   if (e.type === 'contact') { envoyer(); return; }
-  S.etape = Math.min(S.etape + 1, ETAPES.length - 1);
-  garder();
-  rendreEtape();
+  aller(Math.min(S.etape + 1, ETAPES.length - 1), 1);
 }
 function precedent() {
+  if (verrou || envoiEnCours) return;
   clearTimeout(minuterie);
-  if (envoiEnCours) return;
   if (S.etape === 0) { montrer('accueil'); return; }
-  S.etape -= 1;
-  garder();
-  rendreEtape();
+  aller(S.etape - 1, -1);
+}
+function avancerBientot() {
+  clearTimeout(minuterie);
+  minuterie = setTimeout(suivant, reduit ? 150 : 430);
 }
 function majContact() {
-  S.r.contact = {prenom: $('#prenom').value.trim(), email: $('#email').value.trim(), alerte: $('#alerte').checked, echange: $('#echange').checked};
+  S.r.contact = {
+    prenom: $('#prenom').value, nom: $('#nom').value, email: $('#email').value, mot: $('#mot').value,
+    alerte: $('#alerte').checked, echange: $('#echange').checked, consentement: $('#consentement').checked
+  };
   garder();
   peindre();
-  message('');
 }
 
 ui.form.addEventListener('pointerdown', () => { pointeur = Date.now(); });
@@ -455,28 +673,52 @@ ui.form.addEventListener('change', ev => {
   const e = ETAPES[S.etape];
   const i = ev.target;
   if (!e || !i || i.id === 'site-web') return;
-  if ((e.type === 'one' || e.type === 'formule') && i.name === e.k) {
+  if ((e.type === 'one' || e.type === 'formule' || e.type === 'cartes') && i.name === e.k) {
     S.r[e.k] = i.value;
     garder(); peindre(); message('');
-    if (e.type === 'one' && Date.now() - pointeur < 900) { clearTimeout(minuterie); minuterie = setTimeout(suivant, reduit ? 150 : 380); }
+    if (e.type === 'one' && Date.now() - pointeur < 900) avancerBientot();
+  } else if (e.type === 'duo') {
+    S.r[i.name] = i.value;
+    garder(); peindre(); message('');
+    if (repondu(e) && Date.now() - pointeur < 900) avancerBientot();
   } else if (e.type === 'multi' && i.name === e.k) {
     const boites = [...ui.etape.querySelectorAll('input[name="' + e.k + '"]')];
     if (i.checked) boites.forEach(b => { if (b !== i && (i.dataset.seul || b.dataset.seul)) b.checked = false; });
     S.r[e.k] = boites.filter(b => b.checked).map(b => b.value);
-    garder(); message(''); majCompteur(e);
+    garder(); peindre(); message(''); majCompteur(e);
   } else if (e.type === 'contact') {
     majContact();
+    message('');
   }
 });
 ui.form.addEventListener('input', ev => {
   const e = ETAPES[S.etape];
-  if (!e || ev.target.id === 'site-web') return;
-  if (e.type === 'texte') { S.r[e.k] = ev.target.value; garder(); }
-  else if (e.type === 'contact') majContact();
+  const t = ev.target;
+  if (!e || t.id === 'site-web') return;
+  if (t.type === 'range') { majCurseur(t, true); garder(); message(''); return; }
+  if (t.id === 'pourquoi' && e.pourquoi) { S.r[e.pourquoi.k] = t.value; garder(); return; }
+  if (e.type === 'contact') { t.removeAttribute('aria-invalid'); majContact(); }
+});
+ui.form.addEventListener('pointerup', ev => {
+  const t = ev.target;
+  if (t && t.type === 'range') { majCurseur(t, true); garder(); message(''); }
+});
+ui.form.addEventListener('keydown', ev => {
+  const t = ev.target;
+  if (t && t.type === 'range' && /^(Arrow|Home|End|Page)/.test(ev.key)) { setTimeout(() => { majCurseur(t, true); garder(); }, 0); return; }
+  if (ev.key !== 'Enter' || ev.isComposing) return;
+  if (t.tagName === 'TEXTAREA') return;
+  if (t.matches('input[type=text], input[type=email]')) {
+    ev.preventDefault();
+    const champs = [...ui.etape.querySelectorAll('input[type=text], input[type=email]')];
+    const i = champs.indexOf(t);
+    if (i > -1 && i < champs.length - 1) champs[i + 1].focus(); else t.blur();
+  }
 });
 ui.form.addEventListener('submit', ev => { ev.preventDefault(); suivant(); });
 ui.retour.addEventListener('click', precedent);
 
+/* ---------- Envoi ---------- */
 async function poster(p) {
   if (!/^https:\/\/script\.google\.com\//.test(ENDPOINT)) throw new Error('Adresse de collecte non configurée');
   const corps = () => new URLSearchParams({payload: JSON.stringify(p)});
@@ -496,25 +738,32 @@ async function poster(p) {
     clearTimeout(t);
   }
 }
-
 async function envoyer() {
   if (envoiEnCours) return;
   envoiEnCours = true;
   ui.suivant.disabled = true;
   ui.retour.disabled = true;
   ui.suivant.textContent = 'Envoi en cours…';
-  const c = S.r.contact || {};
-  const net = x => Array.isArray(x) ? x.map(net) : String(x == null ? '' : x).replace(/[  ]/g, ' ').trim();
+  const c = contact();
+  const net = x => Array.isArray(x) ? x.map(net) : (typeof x === 'number' ? x : String(x == null ? '' : x).replace(/[  ]/g, ' ').trim());
   const p = {id: S.id, source: S.src, appareil: appareil(), duree_s: Math.round((Date.now() - S.debut) / 1000), hp: $('#site-web').value};
-  NUMEROTEES.forEach(e => { p[e.k] = net(S.r[e.k] || (e.type === 'multi' ? [] : '')); });
-  p.prenom = net(c.prenom || '');
-  p.email = net(c.email || '').toLowerCase();
+  ETAPES.forEach(e => {
+    if (e.type === 'duo') e.parts.forEach(x => { p[x.k] = net(S.r[x.k] || ''); });
+    else if (e.type === 'curseurs') e.items.forEach(x => { p[x.k] = typeof S.r[x.k] === 'number' ? S.r[x.k] : ''; });
+    else if (e.n) p[e.k] = net(S.r[e.k] || (e.type === 'multi' ? [] : ''));
+    if (e.pourquoi) p[e.pourquoi.k] = net(S.r[e.pourquoi.k] || '');
+  });
+  p.prenom = net(c.prenom);
+  p.nom = net(c.nom);
+  p.email = net(c.email).toLowerCase();
+  p.dernier_mot = net(c.mot);
   p.alerte = c.alerte ? 'Oui' : 'Non';
   p.echange = c.echange ? 'Oui' : 'Non';
+  p.consentement = c.consentement ? 'Oui' : 'Non';
   try {
     await poster(p);
     S.envoye = true;
-    S.r = {contact: {prenom: c.prenom || '', alerte: !!(c.alerte && c.email)}};
+    S.r = {contact: {prenom: (c.prenom || '').trim(), alerte: !!(c.alerte && c.email)}};
     garder();
     montrer('fin');
   } catch (err) {
@@ -527,6 +776,11 @@ async function envoyer() {
   }
 }
 
+/* ---------- Écrans ---------- */
+function entree(el) {
+  if (reduit || !el) return;
+  el.animate([{opacity: 0, transform: 'translateY(16px)'}, {opacity: 1, transform: 'none'}], {duration: 620, easing: 'cubic-bezier(.22,1,.36,1)'});
+}
 function montrer(ecran) {
   ui.accueil.hidden = ecran !== 'accueil';
   ui.questions.hidden = ecran !== 'questions';
@@ -534,17 +788,19 @@ function montrer(ecran) {
   ui.pied.hidden = ecran === 'questions';
   if (ecran === 'accueil') {
     const enCours = !S.envoye && (S.etape > 0 || Object.keys(S.r).length > 0);
-    ui.commencer.innerHTML = (enCours ? 'Reprendre' : 'Commencer') + ' <span class="fleche" aria-hidden="true">→</span>';
+    ui.commencer.innerHTML = (enCours ? 'Reprendre au trou ' + numeroAffiche(S.etape) : 'Commencer') + ' <span class="fleche" aria-hidden="true">→</span>';
     ui.recommencer.hidden = !enCours;
     window.scrollTo(0, 0);
   } else if (ecran === 'questions') {
     rendreEtape();
+    entree(ui.questions);
   } else {
     const c = (S.r && S.r.contact) || {};
-    rendreCarte($('#carte-fin'), 0, true);
+    fil($('#fil-fin'), TOTAL, true);
     $('#titre-fin').textContent = 'Merci' + (c.prenom ? ' ' + c.prenom : '') + ', votre carte est rendue.';
     $('#fin-alerte').hidden = !c.alerte;
     window.scrollTo(0, 0);
+    entree(ui.fin);
     $('#titre-fin').focus({preventScroll: true});
   }
 }
@@ -554,11 +810,22 @@ ui.recommencer.addEventListener('click', () => { const src = S.src; S = neuf(); 
 $('#autre').addEventListener('click', () => { S = neuf(); garder(); $('#copie-ok').textContent = ''; montrer('accueil'); });
 $('#partager').addEventListener('click', async () => {
   const sortie = $('#copie-ok');
-  const d = {title: 'BELARDI Golf House', text: 'Quatre minutes pour imaginer le séjour de golf idéal au Pays Basque.', url: LIEN_PARTAGE};
+  const d = {title: 'BELARDI Golf House', text: 'Six minutes pour imaginer le séjour de golf idéal au Pays Basque.', url: LIEN_PARTAGE};
   try { if (navigator.share) { await navigator.share(d); return; } } catch (err) { if (err && err.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(LIEN_PARTAGE); sortie.textContent = fr('Lien copié : collez-le dans un message.'); }
   catch (err) { sortie.textContent = fr('Lien à partager : ' + LIEN_PARTAGE); }
 });
+
+/* ---------- Politique de confidentialité ---------- */
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-confidentialite]');
+  if (!b) return;
+  ev.preventDefault();
+  ev.stopPropagation();
+  if (ui.dialogue.showModal) ui.dialogue.showModal(); else ui.dialogue.setAttribute('open', '');
+});
+$('#conf-fermer').addEventListener('click', () => ui.dialogue.close());
+ui.dialogue.addEventListener('click', ev => { if (ev.target === ui.dialogue) ui.dialogue.close(); });
 
 montrer(S.envoye ? 'fin' : 'accueil');
 }
