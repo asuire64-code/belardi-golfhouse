@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Votre avis — BELARDI Golf House</title>
+<meta name="description" content="Quinze questions pour imaginer avec nous le séjour de golf idéal au Pays Basque.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://belardi-golfhouse.fr/etude/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BELARDI Golf House">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Votre avis compte — BELARDI Golf House">
+<meta property="og:description" content="Quatre minutes pour imaginer avec nous le séjour de golf idéal au Pays Basque.">
+<meta property="og:url" content="https://belardi-golfhouse.fr/etude/">
+<meta property="og:image" content="https://belardi-golfhouse.fr/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1411" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/images/accueil/golf-couchant-ocean.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+/* VOICE   un hôte attentionné qui demande votre avis : calme, précis, haut de gamme
+   IDEA    la carte de score : chaque question est un trou, la progression se lit comme une carte
+   PICTURE l'accueil plein cadre sur le couchant du site, puis une seule question à la fois, en grand
+   COLOUR  greige, encre et vert basque du site, terre en accent, nuit #141A16 · TYPE Italiana + Jost
+   LAYOUT  en-tête du site, colonne de 760 px (1120 px pour le concept et les formules), navigation collée en bas */
+:root{
+  color-scheme:light dark;
+  --fond:#ECE7DF;--entete:#FFFFFF;--encre:#1F2A23;--doux:#38423B;--filet:rgba(31,42,35,.16);
+  --surface:#FFFFFF;--terre:#A0573A;--choix:#233A2E;--sur-choix:#FBF8EE;--alerte:#9B3B2A;
+  --titre:'Italiana','Cormorant Garamond',Georgia,serif;--texte:'Jost',Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--fond:#141A16;--entete:#0F1411;--encre:#EEE8DA;--doux:#B9BCAF;--filet:rgba(238,232,218,.16);
+  --surface:#1A211C;--terre:#D9A487;--choix:#EEE8DA;--sur-choix:#141A16;--alerte:#E59A84}
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--fond);color:var(--encre);font:300 16px/1.65 var(--texte);letter-spacing:.02em;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+[hidden]{display:none!important}
+main{flex:1;display:flex;flex-direction:column}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.evitement{position:absolute;left:12px;top:-80px;z-index:40;padding:10px 16px;background:var(--encre);color:var(--fond)}
+.evitement:focus{top:12px}
+:focus-visible{outline:2px solid var(--terre);outline-offset:3px}
+
+/* En-tête, repris du site */
+.entete{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,20px);background:var(--entete);border-bottom:1px solid var(--filet)}
+.logo{display:flex;align-items:center;gap:12px;color:var(--encre);text-decoration:none}
+.logo .symbole{display:block;height:44px;width:auto}
+.logo .nom{display:flex;flex-direction:column;gap:4px}
+.logo .nom b{font:600 21px/1 'Playfair Display',Georgia,serif;letter-spacing:.06em;white-space:nowrap}
+.logo .nom span{display:flex;align-items:center;gap:6px;font:700 8.5px/1 var(--texte);letter-spacing:.4em;white-space:nowrap;opacity:.85}
+.logo .nom span::before,.logo .nom span::after{content:"";flex:1 1 0;height:1px;background:currentColor;opacity:.55}
+.entete-info{margin:0;font-size:12px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--doux);white-space:nowrap}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:14px 30px;white-space:nowrap;border:1px solid transparent;border-radius:999px;font-size:12.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.btn-clair{background:#FBF8EE;color:#1F2A23}
+.btn-clair:hover{background:#FFFFFF}
+.btn-plein{background:var(--choix);color:var(--sur-choix)}
+.btn-plein:hover{background:var(--terre)}
+.btn-ligne{background:transparent;border-color:currentColor;color:var(--encre)}
+.btn-ligne:hover{background:var(--encre);color:var(--fond)}
+.btn[disabled]{opacity:.65;cursor:progress}
+.fleche{font-size:16px;line-height:1;letter-spacing:0}
+.lien-discret{min-height:44px;padding:10px 0;background:none;border:0;font-size:12.5px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+
+/* Accueil */
+.accueil{position:relative;isolation:isolate;display:grid;align-items:end;min-height:calc(100svh - 73px);background:#1F2A23;color:#FBF8EE}
+.accueil-fond{position:absolute;inset:0;z-index:-2;background:url("/assets/images/accueil/golf-couchant-ocean.webp") 60% 42%/cover no-repeat}
+.accueil::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,20,17,.08) 0%,rgba(15,20,17,.42) 45%,rgba(15,20,17,.86) 100%)}
+.accueil-texte{width:min(100%,1240px);margin:0 auto;padding:clamp(40px,7vw,96px) max(5vw,20px)}
+.surtitre{margin:0 0 18px;font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;opacity:.85}
+.accueil h1{max-width:12.5em;margin:0 0 22px;font:400 clamp(42px,6.4vw,78px)/1.04 var(--titre);letter-spacing:.012em;text-wrap:balance}
+.chapo{max-width:34em;margin:0 0 26px;font-size:17.5px;opacity:.92}
+.faits{display:flex;flex-wrap:wrap;gap:8px 0;margin:0 0 32px;padding:0;list-style:none;font-size:12.5px;font-weight:400;letter-spacing:.14em;text-transform:uppercase}
+.faits li+li::before{content:"·";padding:0 14px;opacity:.7}
+.depart{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px}
+.mention{margin:18px 0 0;font-size:14px;opacity:.8}
+
+/* Questions */
+.parcours{flex:1;display:flex;flex-direction:column;width:min(100%,800px);margin:0 auto;padding:26px 20px 0}
+.repere{display:flex;justify-content:space-between;gap:12px;margin:0;font-size:12px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--doux)}
+.carte{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px;margin:24px 0 34px;padding:0;list-style:none}
+.trou{position:relative;display:grid;place-items:center;height:clamp(20px,5vw,36px);border:1px solid var(--filet);font-size:11px;font-weight:500;letter-spacing:0;color:var(--doux);font-variant-numeric:tabular-nums;transition:background-color .3s,color .3s,border-color .3s}
+.trou.fait{background:var(--choix);border-color:var(--choix);color:var(--sur-choix)}
+.trou.ici{border-color:var(--terre);color:var(--terre);box-shadow:inset 0 0 0 1px var(--terre)}
+.trou.ici::before,.trou.drapeau::before{content:"";position:absolute;left:50%;bottom:calc(100% + 1px);width:1px;height:15px;background:var(--terre)}
+.trou.ici::after,.trou.drapeau::after{content:"";position:absolute;left:calc(50% + 1px);bottom:calc(100% + 8px);border-left:9px solid var(--terre);border-top:4px solid transparent;border-bottom:4px solid transparent}
+form{flex:1;display:flex;flex-direction:column}
+.etape{padding-bottom:30px}
+.q-titre{margin:0 0 24px;font:400 clamp(30px,4.6vw,46px)/1.1 var(--titre);letter-spacing:.012em;text-wrap:balance;outline:none}
+.q-aide{margin:-14px 0 24px;color:var(--doux);font-size:15.5px}
+.choix{display:grid;gap:10px;margin:0;padding:0;border:0}
+.opt{position:relative;display:flex;align-items:center;gap:16px;min-height:58px;padding:15px 18px;background:var(--surface);border:1px solid var(--filet);font-size:16.5px;font-weight:400;line-height:1.35;cursor:pointer;transition:background-color .18s,color .18s,border-color .18s}
+.opt:hover{border-color:var(--encre)}
+.opt input,.f-carte input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opt:has(input:focus-visible),.f-carte:has(input:focus-visible){outline:2px solid var(--terre);outline-offset:2px}
+.marque{flex:none;display:grid;place-items:center;width:20px;height:20px;border:1px solid currentColor;opacity:.7}
+.rond{border-radius:50%}
+.on .marque{opacity:1}
+.on .rond::after{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.on .carre::after{content:"";width:10px;height:5px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-1px) rotate(-45deg)}
+.opt.on,.f-carte.on{background:var(--choix);border-color:var(--choix);color:var(--sur-choix)}
+.opt.off{opacity:.42;cursor:not-allowed}
+.opt.off input{cursor:not-allowed}
+.compteur{margin:14px 0 0;font-size:14px;color:var(--doux)}
+.msg{min-height:24px;margin:14px 0 0;font-size:14.5px;font-weight:400;color:var(--alerte)}
+
+/* Le concept */
+.concept{display:grid;gap:clamp(24px,4vw,56px);align-items:start}
+.concept figure{margin:0}
+.concept img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 40%;background:var(--filet)}
+.points{margin:0 0 30px;padding:0;list-style:none;border-top:1px solid var(--filet)}
+.points li{padding:12px 0;border-bottom:1px solid var(--filet);font-size:16.5px;font-weight:400}
+.concept h3{margin:0 0 10px;font:400 27px/1.2 var(--titre);letter-spacing:.012em}
+.journee{margin:0;padding:0;list-style:none}
+.journee li{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:16px;align-items:baseline;padding:6px 0}
+.journee .h{font-weight:500;color:var(--terre);white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (min-width:860px){
+  .etape.large{width:min(1120px,calc(100vw - 64px));margin-left:calc((100% - min(1120px,calc(100vw - 64px))) / 2)}
+  .concept{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.concept img{aspect-ratio:4/5}
+}
+
+/* Formules */
+.choix-formules{margin:0;padding:0;border:0}
+.formules{display:grid;gap:12px;margin:0 0 12px}
+.f-carte{position:relative;display:flex;flex-direction:column;padding:26px 24px 20px;background:var(--surface);border:1px solid var(--filet);cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.f-carte:hover{border-color:var(--encre)}
+.f-carte .marque{position:absolute;top:20px;right:20px}
+.f-nom{font:400 38px/1.05 var(--titre);letter-spacing:.012em}
+.f-prix{margin-top:10px;font-size:22px;font-weight:500;white-space:nowrap}
+.f-saison{font-size:13.5px;opacity:.78}
+.f-liste{display:block;margin-top:16px}
+.f-liste span{display:block;padding:8px 0;border-top:1px solid var(--filet);border-top-color:color-mix(in srgb,currentColor 18%,transparent);font-size:14.5px}
+@media (min-width:860px){.formules{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Réponse libre et contact */
+.zone{display:block;width:100%;min-height:150px;padding:14px 16px;background:var(--surface);border:1px solid var(--filet);font-size:16px;font-weight:400;line-height:1.55;resize:vertical}
+.zone:focus,.champ input:focus{outline:2px solid var(--terre);outline-offset:2px}
+.champs{display:grid;gap:14px;margin:0 0 18px}
+.champ label{display:block;margin:0 0 6px;font-size:13.5px;font-weight:500}
+.champ input{width:100%;min-height:52px;padding:13px 16px;background:var(--surface);border:1px solid var(--filet);font-size:16px;font-weight:400}
+.facultatif{font-weight:300;color:var(--doux)}
+.compact .opt{min-height:52px;font-size:15.5px}
+.rgpd{margin:18px 0 0;font-size:13.5px;line-height:1.6;color:var(--doux)}
+@media (min-width:600px){.champs{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* Navigation */
+.pied-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding:16px 0 calc(16px + env(safe-area-inset-bottom));background:var(--fond);border-top:1px solid var(--filet)}
+.retour{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 6px;background:none;border:0;color:var(--doux);font-size:12.5px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.retour:hover{color:var(--encre)}
+
+/* Fin */
+.fin{flex:1;width:min(100%,760px);margin:0 auto;padding:clamp(48px,8vw,96px) max(5vw,20px)}
+.fin .carte{margin-top:0}
+.fin h2{margin:0 0 16px;font:400 clamp(36px,5.4vw,60px)/1.05 var(--titre);letter-spacing:.012em;text-wrap:balance;outline:none}
+.fin p{max-width:36em;margin:0 0 12px}
+.fin-actions{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 14px}
+.copie{min-height:24px;font-size:14.5px;color:var(--doux)}
+
+/* Pied de page */
+.pied{padding:24px max(5vw,20px) calc(28px + env(safe-area-inset-bottom));border-top:1px solid var(--filet);text-align:center;font-size:13px;color:var(--doux)}
+.pied p{margin:4px 0}
+
+.entre{animation:entre .34s cubic-bezier(.2,.7,.2,1) both}
+.vibre{animation:vibre .3s}
+@keyframes entre{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes vibre{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:520px){
+  .entete{padding:12px 20px}.entete-info{display:none}.logo .symbole{height:38px}.logo .nom b{font-size:19px}
+  .accueil{min-height:calc(100svh - 63px)}.chapo{font-size:16.5px}
+  .carte{gap:3px;margin:20px 0 28px}.opt{padding:14px 16px;font-size:16px}
+  .btn{padding:14px 24px}
+  .pied-nav{position:sticky;bottom:0;z-index:5}.pied-nav .btn{flex:1;padding:14px 16px;letter-spacing:.1em}
+}
+</style>
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au questionnaire</a>
+<header class="entete">
+  <a class="logo" href="/" aria-label="BELARDI Golf House, accueil du site">
+    <picture><source srcset="/assets/logo/symbole-b-clair.png" media="(prefers-color-scheme: dark)"><img class="symbole" src="/assets/logo/symbole-b.png" alt="" width="311" height="239"></picture>
+    <span class="nom"><b>BELARDI</b> <span>GOLF HOUSE</span></span>
+  </a>
+  <p class="entete-info">Étude 2027 · 4 minutes</p>
+</header>
+
+<main id="contenu">
+  <section class="accueil" id="ecran-accueil" aria-labelledby="titre-accueil">
+    <div class="accueil-fond" aria-hidden="true"></div>
+    <div class="accueil-texte">
+      <p class="surtitre">Étude BELARDI · saison 2027</p>
+      <h1 id="titre-accueil">Votre avis façonne nos premiers séjours.</h1>
+      <p class="chapo">BELARDI Golf House prépare ses semaines de golf coachées sur la côte basque. Quinze questions pour régler l’essentiel avec vous&nbsp;: durée, formules, tarifs et programme.</p>
+      <ul class="faits"><li>15 questions</li><li>4 minutes environ</li><li>Sans compte, anonyme</li></ul>
+      <div class="depart">
+        <button type="button" class="btn btn-clair" id="commencer">Commencer <span class="fleche" aria-hidden="true">→</span></button>
+        <button type="button" class="lien-discret" id="recommencer" hidden>Recommencer à zéro</button>
+      </div>
+      <p class="mention">Aucune inscription. L’e-mail, proposé à la fin, est facultatif.</p>
+    </div>
+  </section>
+
+  <section class="parcours" id="ecran-questions" aria-labelledby="repere" hidden>
+    <p class="repere"><span id="repere">Question 1 sur 15</span><span id="repere-section">Votre golf</span></p>
+    <ol class="carte" id="carte" aria-hidden="true"></ol>
+    <p class="sr" id="annonce" aria-live="polite"></p>
+    <form id="etude" novalidate>
+      <div class="etape" id="etape"></div>
+      <div class="hp" aria-hidden="true"><label for="site-web">Ne pas remplir ce champ</label><input id="site-web" name="site_web" type="text" tabindex="-1" autocomplete="off"></div>
+      <nav class="pied-nav" aria-label="Navigation du questionnaire">
+        <button type="button" class="retour" id="retour"><span aria-hidden="true">←</span> Retour</button>
+        <button type="submit" class="btn btn-plein" id="suivant">Continuer</button>
+      </nav>
+    </form>
+  </section>
+
+  <section class="fin" id="ecran-fin" aria-labelledby="titre-fin" hidden>
+    <ol class="carte" id="carte-fin" aria-hidden="true"></ol>
+    <h2 id="titre-fin" tabindex="-1">Merci, votre carte est rendue.</h2>
+    <p>Vos réponses sont bien enregistrées. Elles servent à régler chaque détail des premiers séjours BELARDI.</p>
+    <p id="fin-alerte" hidden>Nous vous écrirons dès l’ouverture des réservations.</p>
+    <div class="fin-actions">
+      <button type="button" class="btn btn-plein" id="partager">Partager l’étude à un golfeur</button>
+      <a class="btn btn-ligne" href="/">Découvrir le séjour</a>
+    </div>
+    <p class="copie" id="copie-ok" aria-live="polite"></p>
+    <p>Suivez la préparation sur Instagram&nbsp;: <a href="https://www.instagram.com/belardi.golf/">@belardi.golf</a></p>
+    <button type="button" class="lien-discret" id="autre">Répondre pour une autre personne</button>
+  </section>
+</main>
+
+<footer class="pied">
+  <p>BELARDI Golf House · Côte basque · <a href="mailto:contact@belardi-golfhouse.fr">contact@belardi-golfhouse.fr</a></p>
+  <p><a href="/confidentialite/">Confidentialité</a> · <a href="/mentions-legales/">Mentions légales</a></p>
+</footer>
+
+<script>
+{
+const ENDPOINT = '';
+const CLE = 'belardi-etude-2027';
+const LIEN_PARTAGE = 'https://belardi-golfhouse.fr/etude/?src=partage';
+const ETAPES = [{"k":"niveau","n":1,"s":"Votre golf","type":"one","t":"Où en est votre jeu aujourd’hui ?","o":["Je débute, pas encore d’index","Index supérieur à 36","Index entre 25 et 36","Index entre 15 et 24","Index entre 5 et 14","Index inférieur à 5"],"syn":"Q1 · Niveau de jeu","dec":"→ Niveaux à réunir dans un même groupe de six."},{"k":"sejours","n":2,"s":"Votre golf","type":"one","t":"Ces trois dernières années, combien de séjours avez-vous faits avec le golf pour motif principal ?","o":["Aucun","Un","Deux ou trois","Quatre ou plus"],"syn":"Q2 · Séjours golf sur 3 ans","dec":"→ Part de voyageurs golf déjà convaincus : la cible prioritaire."},{"k":"attentes","n":3,"s":"Votre golf","type":"multi","max":3,"t":"Qu’attendez-vous d’abord d’un séjour golf ?","aide":"Jusqu’à trois réponses.","o":["Progresser avec un pro","Jouer des parcours que je ne connais pas","Profiter du cadre : océan, montagne, Pays Basque","Partager la semaine en couple ou entre amis","Rencontrer d’autres passionnés","Être pris en charge : bien dormir, bien manger","Couper avec le quotidien"],"syn":"Q3 · Attentes prioritaires (3 max)","dec":"→ Promesse à mettre en avant sur le site et Instagram."},{"k":"concept","s":"Le séjour","type":"concept","t":"Le séjour BELARDI, en bref.","aide":"Voici le principe, avant les questions suivantes.","img":"/assets/images/accueil/coach-parcours-ocean-900.webp","alt":"Un golfeur frappe son drive face à l’océan, observé par son coach.","points":["7 jours et 6 nuits sur la côte basque","Six golfeurs au plus, réunis dans une même maison","Un pro à vos côtés du premier au dernier jour","Hébergement, repas, green fees et transferts compris"],"journee":[["8 h 30","Petit-déjeuner"],["9 h 30","Séance technique"],["12 h 30","Déjeuner au club-house"],["14 h 00","18 trous coachés"],["20 h 00","Dîner basque"]]},{"k":"intention","n":4,"s":"Le séjour","type":"one","t":"Si ce séjour avait lieu à des dates qui vous conviennent, le réserveriez-vous ?","o":["Oui, certainement","Oui, probablement","Peut-être","Probablement pas","Certainement pas"],"syn":"Q4 · Intention de réserver","dec":"→ Niveau de demande : seuls les « certainement » valent quasi-réservation."},{"k":"duree","n":5,"s":"Le séjour","type":"one","t":"Quelle durée vous conviendrait le mieux ?","o":["Un long week-end (3 jours)","4 à 5 jours","Une semaine (7 jours)","Plus d’une semaine"],"syn":"Q5 · Durée idéale","dec":"→ Garder le format 7 jours ou ajouter un format court."},{"k":"compagnie","n":6,"s":"Le séjour","type":"one","t":"Avec qui partiriez-vous ?","aide":"La réponse la plus probable.","o":["Seul(e)","En couple, tous deux golfeurs","En couple, avec un(e) partenaire non golfeur","Entre amis golfeurs","Avec mon club ou mon entreprise"],"syn":"Q6 · Avec qui","dec":"→ Offres couple, accompagnant, groupe d’amis ou entreprise."},{"k":"periodes","n":7,"s":"Le séjour","type":"multi","t":"Quelles périodes vous conviendraient ?","aide":"Plusieurs réponses possibles.","o":["D’avril à juin","En juillet-août","En septembre-octobre","De novembre à mars"],"syn":"Q7 · Périodes possibles","dec":"→ Calendrier des semaines et saisons tarifaires."},{"k":"budget","n":8,"s":"Tarifs et formules","type":"one","t":"Pour une semaine de golf tout compris, hors trajet, quel budget par personne vous paraît juste ?","o":["Moins de 1 500 €","De 1 500 à 2 500 €","De 2 500 à 3 500 €","De 3 500 à 4 500 €","Plus de 4 500 €"],"syn":"Q8 · Budget spontané par personne","dec":"→ Prix jugé juste avant d’avoir vu nos tarifs."},{"k":"formule","n":9,"s":"Tarifs et formules","type":"formule","t":"Avec nos tarifs 2027, quelle formule choisiriez-vous ?","aide":"Prix indicatifs par personne, 7 jours et 6 nuits, transferts compris. Haute saison : d’avril à septembre.","cartes":[{"v":"Essentiel","prix":"2 490 €","haute":"2 890 €","l":["Chambre partagée","Petits-déjeuners et 4 dîners","4 green fees","16 h de coaching en groupe"]},{"v":"Signature","prix":"3 290 €","haute":"3 790 €","l":["Chambre individuelle","Pension complète, vins compris","5 green fees","20 h de coaching, dont 2 h en individuel","Analyse vidéo et plan de progression","Journée découverte guidée"]},{"v":"Prestige","prix":"4 290 €","haute":"4 890 €","l":["Suite avec vue","Pension complète, vins compris","6 green fees","24 h de coaching, dont 6 h en individuel","Analyse vidéo, plan de progression et journée découverte","Club fitting et suivi à distance pendant 3 mois"]}],"aucune":"Aucune à ces tarifs","syn":"Q9 · Formule choisie, tarifs affichés","dec":"→ Formule à pousser ; si « Aucune » est élevé, revoir les prix."},{"k":"criteres","n":10,"s":"Vos critères","type":"multi","max":3,"t":"Qu’est-ce qui pèserait le plus dans votre choix ?","aide":"Jusqu’à trois réponses.","o":["Des heures de cours individuels","L’analyse vidéo de mon swing","Un plan de progression écrit","Un club fitting","Un suivi à distance après le séjour","Une journée découverte du Pays Basque","Un programme pour un accompagnant non golfeur","Des moments bien-être : spa, yoga, océan"],"syn":"Q10 · Ce qui pèse dans le choix (3 max)","dec":"→ Services à inclure, à proposer en option ou à retirer."},{"k":"freins","n":11,"s":"Vos critères","type":"multi","max":3,"t":"Qu’est-ce qui pourrait vous retenir ?","aide":"Jusqu’à trois réponses.","o":["Le prix","Bloquer une semaine entière","Partager le séjour avec des inconnus","Des niveaux de jeu trop différents","Partager une chambre","Le trajet jusqu’au Pays Basque","La météo","Rien, je suis partant(e)"],"seul":"Rien, je suis partant(e)","syn":"Q11 · Freins (3 max)","dec":"→ Objections à lever : FAQ, garanties, chambre individuelle…"},{"k":"canaux","n":12,"s":"Vous","type":"multi","t":"Où trouvez-vous vos idées de séjours golf ?","aide":"Plusieurs réponses possibles.","o":["Le bouche-à-oreille","Mon club de golf","Instagram","Facebook","Google","Les agences et sites spécialisés","La presse golf"],"syn":"Q12 · Où ils cherchent leurs séjours","dec":"→ Canaux d’acquisition à prioriser."},{"k":"age","n":13,"s":"Vous","type":"one","t":"Quelle est votre tranche d’âge ?","o":["Moins de 35 ans","35 à 44 ans","45 à 54 ans","55 à 64 ans","65 ans et plus"],"syn":"Q13 · Âge","dec":"→ Âge réel de la clientèle intéressée."},{"k":"lieu","n":14,"s":"Vous","type":"one","t":"Où vivez-vous ?","o":["Au Pays Basque ou dans les Landes","Ailleurs en Nouvelle-Aquitaine","En Île-de-France","Dans une autre région de France","À l’étranger"],"syn":"Q14 · Lieu de vie","dec":"→ Zones où communiquer et logistique des arrivées."},{"k":"libre","n":15,"s":"Vous","type":"texte","t":"Pour finir : qu’est-ce qui rendrait ce séjour inoubliable pour vous ?","aide":"Facultatif. Quelques mots suffisent."},{"k":"contact","s":"Restons en contact","type":"contact","t":"Restons en contact.","aide":"Facultatif. Laissez votre e-mail pour connaître les premières dates."}];
+const NUMEROTEES = ETAPES.filter(e => e.n);
+const TOTAL = NUMEROTEES.length;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const fr = s => String(s).replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« ').replace(/(\d) (\d{3})/g, '$1 $2').replace(/ €/g, ' €').replace(/(\d) h (\d)/g, '$1 h $2').replace(/(\d) h\b/g, '$1 h');
+const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ui = {
+  accueil: $('#ecran-accueil'), questions: $('#ecran-questions'), fin: $('#ecran-fin'), pied: $('.pied'),
+  form: $('#etude'), etape: $('#etape'), suivant: $('#suivant'), retour: $('#retour'),
+  repere: $('#repere'), section: $('#repere-section'), carte: $('#carte'), annonce: $('#annonce'),
+  commencer: $('#commencer'), recommencer: $('#recommencer')
+};
+
+function nouvelId() {
+  try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
+  return 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+}
+function provenance() {
+  try {
+    const p = new URLSearchParams(location.search);
+    const s = (p.get('src') || p.get('utm_source') || '').toLowerCase();
+    if (/^[a-z0-9_-]{1,40}$/.test(s)) return s;
+    if (document.referrer) {
+      const h = new URL(document.referrer).hostname.replace(/^www\./, '');
+      if (h && h !== location.hostname.replace(/^www\./, '')) return h.slice(0, 60);
+    }
+  } catch (e) {}
+  return 'direct';
+}
+function appareil() {
+  const ua = navigator.userAgent;
+  return /iPad|Tablet/i.test(ua) ? 'Tablette' : /Mobi|Android|iPhone/i.test(ua) ? 'Mobile' : 'Ordinateur';
+}
+function neuf() { return {v: 1, id: nouvelId(), debut: Date.now(), etape: 0, r: {}, src: provenance(), envoye: false}; }
+function charger() {
+  try { const x = JSON.parse(localStorage.getItem(CLE)); if (x && x.v === 1 && x.r && typeof x.etape === 'number') return x; } catch (e) {}
+  return null;
+}
+function garder() { try { localStorage.setItem(CLE, JSON.stringify(S)); } catch (e) {} }
+let S = charger() || neuf();
+if (S.etape >= ETAPES.length) S.etape = 0;
+
+function repondu(e) {
+  const v = S.r[e.k];
+  if (e.type === 'multi') return Array.isArray(v) && v.length > 0;
+  if (e.type === 'texte') return !!(v && String(v).trim());
+  return !!v;
+}
+
+function rendreCarte(cible, ici, complete) {
+  let h = '';
+  NUMEROTEES.forEach((q, i) => {
+    const n = i + 1;
+    const fait = complete || (n !== ici && repondu(q));
+    const cls = (fait ? ' fait' : '') + (!complete && n === ici ? ' ici' : '') + (complete && n === TOTAL ? ' drapeau' : '');
+    h += '<li class="trou' + cls + '">' + n + '</li>';
+  });
+  cible.innerHTML = h;
+}
+
+function option(e, o, multi) {
+  return '<label class="opt"><input type="' + (multi ? 'checkbox' : 'radio') + '" name="' + e.k + '" value="' + esc(o) + '"' +
+    (e.seul === o ? ' data-seul="1"' : '') + '><span class="marque ' + (multi ? 'carre' : 'rond') + '" aria-hidden="true"></span><span>' + esc(fr(o)) + '</span></label>';
+}
+
+function gabarit(e) {
+  const titre = '<h2 class="q-titre" id="q-titre" tabindex="-1">' + esc(fr(e.t)) + '</h2>';
+  const aide = e.aide ? '<p class="q-aide" id="q-aide">' + esc(fr(e.aide)) + '</p>' : '';
+  const decrit = e.aide ? ' aria-describedby="q-aide"' : '';
+  const msg = '<p class="msg" id="msg" role="alert"></p>';
+  if (e.type === 'one' || e.type === 'multi') {
+    const multi = e.type === 'multi';
+    return titre + aide + '<fieldset class="choix" aria-labelledby="q-titre"' + decrit + '>' + e.o.map(o => option(e, o, multi)).join('') + '</fieldset>' +
+      (multi && e.max ? '<p class="compteur" id="compteur" aria-live="polite"></p>' : '') + msg;
+  }
+  if (e.type === 'formule') {
+    const cartes = e.cartes.map(c => '<label class="f-carte"><input type="radio" name="' + e.k + '" value="' + esc(c.v) + '">' +
+      '<span class="marque rond" aria-hidden="true"></span><span class="f-nom">' + esc(c.v) + '</span>' +
+      '<span class="f-prix">' + esc(fr(c.prix)) + '</span><span class="f-saison">' + esc(fr('Haute saison : ' + c.haute)) + '</span>' +
+      '<span class="f-liste">' + c.l.map(x => '<span>' + esc(fr(x)) + '</span>').join('') + '</span></label>').join('');
+    return titre + aide + '<fieldset class="choix-formules" aria-labelledby="q-titre"' + decrit + '><div class="formules">' + cartes + '</div>' + option(e, e.aucune, false) + '</fieldset>' + msg;
+  }
+  if (e.type === 'concept') {
+    return '<div class="concept"><figure><img src="' + esc(e.img) + '" alt="' + esc(e.alt) + '" width="900" height="1125" decoding="async"></figure><div>' +
+      titre + aide + '<ul class="points">' + e.points.map(p => '<li>' + esc(fr(p)) + '</li>').join('') + '</ul>' +
+      '<h3>Une journée type</h3><ol class="journee">' + e.journee.map(j => '<li><span class="h">' + esc(fr(j[0])) + '</span><span>' + esc(fr(j[1])) + '</span></li>').join('') + '</ol></div></div>';
+  }
+  if (e.type === 'texte') {
+    return titre + aide + '<label class="sr" for="libre">' + esc(fr(e.t)) + '</label><textarea class="zone" id="libre" name="libre" rows="5" maxlength="1500" placeholder="Votre réponse"></textarea>' + msg;
+  }
+  const coche = (id, texte) => '<label class="opt"><input type="checkbox" id="' + id + '" name="' + id + '"><span class="marque carre" aria-hidden="true"></span><span>' + esc(fr(texte)) + '</span></label>';
+  return titre + aide + '<div class="champs"><div class="champ"><label for="prenom">Prénom <span class="facultatif">(facultatif)</span></label>' +
+    '<input id="prenom" name="prenom" type="text" autocomplete="given-name" maxlength="60"></div>' +
+    '<div class="champ"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" spellcheck="false"></div></div>' +
+    '<fieldset class="choix compact"><legend class="sr">Vos préférences de contact</legend>' + coche('alerte', 'Prévenez-moi de l’ouverture des réservations') + coche('echange', 'J’accepte un échange de 15 minutes pour aller plus loin') + '</fieldset>' + msg +
+    '<p class="rgpd">' + esc(fr('Sans e-mail, vos réponses restent anonymes. Si vous le laissez, il sert uniquement à vous recontacter au sujet de BELARDI Golf House : il n’est jamais cédé et il est conservé trois ans au plus. Pour le faire effacer, écrivez à contact@belardi-golfhouse.fr.')) + ' <a href="/confidentialite/">Politique de confidentialité</a>.</p>';
+}
+
+function peindre() {
+  ui.etape.querySelectorAll('.opt, .f-carte').forEach(l => {
+    const i = l.querySelector('input');
+    l.classList.toggle('on', i.checked);
+    l.classList.toggle('off', i.disabled);
+  });
+}
+function majCompteur(e) {
+  const c = $('#compteur');
+  if (!c || !e.max) return;
+  const boites = [...ui.etape.querySelectorAll('input[name="' + e.k + '"]')];
+  const n = boites.filter(b => b.checked).length;
+  boites.forEach(b => { b.disabled = !b.checked && n >= e.max && !b.dataset.seul; });
+  c.textContent = fr(n === 0 ? 'Trois choix au maximum.' : n >= e.max ? 'C’est complet : décochez une réponse pour en changer.' : n + ' sur ' + e.max + '.');
+  peindre();
+}
+function restaurer(e) {
+  const v = S.r[e.k];
+  if (e.type === 'one' || e.type === 'formule') {
+    ui.etape.querySelectorAll('input[name="' + e.k + '"]').forEach(i => { i.checked = i.value === v; });
+  } else if (e.type === 'multi') {
+    const choisis = new Set(Array.isArray(v) ? v : []);
+    ui.etape.querySelectorAll('input[name="' + e.k + '"]').forEach(i => { i.checked = choisis.has(i.value); });
+  } else if (e.type === 'texte') {
+    $('#libre').value = v || '';
+  } else if (e.type === 'contact') {
+    const c = S.r.contact || {};
+    $('#prenom').value = c.prenom || '';
+    $('#email').value = c.email || '';
+    $('#alerte').checked = !!c.alerte;
+    $('#echange').checked = !!c.echange;
+  }
+  peindre();
+  majCompteur(e);
+}
+
+function rendreEtape() {
+  const e = ETAPES[S.etape];
+  ui.etape.classList.toggle('large', e.type === 'concept' || e.type === 'formule');
+  ui.repere.textContent = e.n ? 'Question ' + e.n + ' sur ' + TOTAL : (e.type === 'concept' ? 'Avant la suite' : 'Dernière étape');
+  ui.section.textContent = e.s || '';
+  rendreCarte(ui.carte, e.n || 0, false);
+  ui.etape.innerHTML = gabarit(e);
+  ui.etape.classList.remove('entre');
+  void ui.etape.offsetWidth;
+  ui.etape.classList.add('entre');
+  restaurer(e);
+  ui.suivant.innerHTML = e.type === 'contact' ? 'Envoyer mes réponses' : 'Continuer <span class="fleche" aria-hidden="true">→</span>';
+  ui.annonce.textContent = ui.repere.textContent;
+  window.scrollTo({top: 0, behavior: reduit ? 'auto' : 'smooth'});
+  const t = $('#q-titre');
+  if (t) t.focus({preventScroll: true});
+}
+
+function message(t) { const m = $('#msg'); if (m) m.textContent = t ? fr(t) : ''; }
+function valide(e) {
+  if (e.type === 'one' || e.type === 'formule') return repondu(e) || 'Choisissez une réponse pour continuer.';
+  if (e.type === 'multi') return repondu(e) || 'Choisissez au moins une réponse pour continuer.';
+  if (e.type === 'contact') {
+    const c = S.r.contact || {};
+    if (c.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.email)) return 'Cette adresse e-mail semble incomplète.';
+    if ((c.alerte || c.echange) && !c.email) return 'Indiquez votre e-mail pour que nous puissions vous recontacter.';
+  }
+  return true;
+}
+
+let minuterie = 0;
+let pointeur = 0;
+let envoiEnCours = false;
+function suivant() {
+  clearTimeout(minuterie);
+  const e = ETAPES[S.etape];
+  const ok = valide(e);
+  if (ok !== true) {
+    message(ok);
+    const bloc = ui.etape.querySelector('.choix, .choix-formules, .champs');
+    if (bloc && !reduit) { bloc.classList.remove('vibre'); void bloc.offsetWidth; bloc.classList.add('vibre'); }
+    return;
+  }
+  if (e.type === 'contact') { envoyer(); return; }
+  S.etape = Math.min(S.etape + 1, ETAPES.length - 1);
+  garder();
+  rendreEtape();
+}
+function precedent() {
+  clearTimeout(minuterie);
+  if (envoiEnCours) return;
+  if (S.etape === 0) { montrer('accueil'); return; }
+  S.etape -= 1;
+  garder();
+  rendreEtape();
+}
+function majContact() {
+  S.r.contact = {prenom: $('#prenom').value.trim(), email: $('#email').value.trim(), alerte: $('#alerte').checked, echange: $('#echange').checked};
+  garder();
+  peindre();
+  message('');
+}
+
+ui.form.addEventListener('pointerdown', () => { pointeur = Date.now(); });
+ui.form.addEventListener('change', ev => {
+  const e = ETAPES[S.etape];
+  const i = ev.target;
+  if (!e || !i || i.id === 'site-web') return;
+  if ((e.type === 'one' || e.type === 'formule') && i.name === e.k) {
+    S.r[e.k] = i.value;
+    garder(); peindre(); message('');
+    if (e.type === 'one' && Date.now() - pointeur < 900) { clearTimeout(minuterie); minuterie = setTimeout(suivant, reduit ? 150 : 380); }
+  } else if (e.type === 'multi' && i.name === e.k) {
+    const boites = [...ui.etape.querySelectorAll('input[name="' + e.k + '"]')];
+    if (i.checked) boites.forEach(b => { if (b !== i && (i.dataset.seul || b.dataset.seul)) b.checked = false; });
+    S.r[e.k] = boites.filter(b => b.checked).map(b => b.value);
+    garder(); message(''); majCompteur(e);
+  } else if (e.type === 'contact') {
+    majContact();
+  }
+});
+ui.form.addEventListener('input', ev => {
+  const e = ETAPES[S.etape];
+  if (!e || ev.target.id === 'site-web') return;
+  if (e.type === 'texte') { S.r[e.k] = ev.target.value; garder(); }
+  else if (e.type === 'contact') majContact();
+});
+ui.form.addEventListener('submit', ev => { ev.preventDefault(); suivant(); });
+ui.retour.addEventListener('click', precedent);
+
+async function poster(p) {
+  if (!/^https:\/\/script\.google\.com\//.test(ENDPOINT)) throw new Error('Adresse de collecte non configurée');
+  const corps = () => new URLSearchParams({payload: JSON.stringify(p)});
+  const ctl = window.AbortController ? new AbortController() : null;
+  const t = ctl ? setTimeout(() => ctl.abort(), 25000) : 0;
+  try {
+    const rep = await fetch(ENDPOINT, {method: 'POST', body: corps(), redirect: 'follow', signal: ctl ? ctl.signal : undefined});
+    const j = await rep.json();
+    if (!j || j.ok !== true) throw new Error((j && j.error) || 'Réponse inattendue');
+  } catch (err) {
+    if (err && err.name === 'TypeError') {
+      await fetch(ENDPOINT, {method: 'POST', body: corps(), mode: 'no-cors'});
+      return;
+    }
+    throw err;
+  } finally {
+    clearTimeout(t);
+  }
+}
+
+async function envoyer() {
+  if (envoiEnCours) return;
+  envoiEnCours = true;
+  ui.suivant.disabled = true;
+  ui.retour.disabled = true;
+  ui.suivant.textContent = 'Envoi en cours…';
+  const c = S.r.contact || {};
+  const net = x => Array.isArray(x) ? x.map(net) : String(x == null ? '' : x).replace(/[  ]/g, ' ').trim();
+  const p = {id: S.id, source: S.src, appareil: appareil(), duree_s: Math.round((Date.now() - S.debut) / 1000), hp: $('#site-web').value};
+  NUMEROTEES.forEach(e => { p[e.k] = net(S.r[e.k] || (e.type === 'multi' ? [] : '')); });
+  p.prenom = net(c.prenom || '');
+  p.email = net(c.email || '').toLowerCase();
+  p.alerte = c.alerte ? 'Oui' : 'Non';
+  p.echange = c.echange ? 'Oui' : 'Non';
+  try {
+    await poster(p);
+    S.envoye = true;
+    S.r = {contact: {prenom: c.prenom || '', alerte: !!(c.alerte && c.email)}};
+    garder();
+    montrer('fin');
+  } catch (err) {
+    message('L’envoi n’a pas abouti. Vérifiez votre connexion, puis réessayez : vos réponses sont conservées sur cet appareil.');
+    ui.suivant.textContent = 'Réessayer l’envoi';
+  } finally {
+    envoiEnCours = false;
+    ui.suivant.disabled = false;
+    ui.retour.disabled = false;
+  }
+}
+
+function montrer(ecran) {
+  ui.accueil.hidden = ecran !== 'accueil';
+  ui.questions.hidden = ecran !== 'questions';
+  ui.fin.hidden = ecran !== 'fin';
+  ui.pied.hidden = ecran === 'questions';
+  if (ecran === 'accueil') {
+    const enCours = !S.envoye && (S.etape > 0 || Object.keys(S.r).length > 0);
+    ui.commencer.innerHTML = (enCours ? 'Reprendre' : 'Commencer') + ' <span class="fleche" aria-hidden="true">→</span>';
+    ui.recommencer.hidden = !enCours;
+    window.scrollTo(0, 0);
+  } else if (ecran === 'questions') {
+    rendreEtape();
+  } else {
+    const c = (S.r && S.r.contact) || {};
+    rendreCarte($('#carte-fin'), 0, true);
+    $('#titre-fin').textContent = 'Merci' + (c.prenom ? ' ' + c.prenom : '') + ', votre carte est rendue.';
+    $('#fin-alerte').hidden = !c.alerte;
+    window.scrollTo(0, 0);
+    $('#titre-fin').focus({preventScroll: true});
+  }
+}
+
+ui.commencer.addEventListener('click', () => montrer('questions'));
+ui.recommencer.addEventListener('click', () => { const src = S.src; S = neuf(); S.src = src; garder(); montrer('questions'); });
+$('#autre').addEventListener('click', () => { S = neuf(); garder(); $('#copie-ok').textContent = ''; montrer('accueil'); });
+$('#partager').addEventListener('click', async () => {
+  const sortie = $('#copie-ok');
+  const d = {title: 'BELARDI Golf House', text: 'Quatre minutes pour imaginer le séjour de golf idéal au Pays Basque.', url: LIEN_PARTAGE};
+  try { if (navigator.share) { await navigator.share(d); return; } } catch (err) { if (err && err.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(LIEN_PARTAGE); sortie.textContent = fr('Lien copié : collez-le dans un message.'); }
+  catch (err) { sortie.textContent = fr('Lien à partager : ' + LIEN_PARTAGE); }
+});
+
+montrer(S.envoye ? 'fin' : 'accueil');
+}
+</script>
+</body>
+</html>
