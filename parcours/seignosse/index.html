@@ -64,7 +64,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="preload" as="image" href="/assets/images/parcours/vues/seignosse/z12.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/videos/parcours/cote-debut-bureau.webp" media="(min-aspect-ratio: 4/5)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/videos/parcours/cote-debut-mobile.webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
 <link rel="preload" href="/assets/fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/italiana-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
@@ -144,44 +145,35 @@
 
 <main id="contenu">
 
-<section class="pv-vol" data-lat="43.6912" data-lon="-1.4151" data-i18n-aria="pc.vol.aria" aria-label="Vue du ciel : du Pays Basque jusqu'au parcours">
+<section class="pv-vol" data-lat="43.6912" data-lon="-1.4151" data-l0="90000" data-l1="1800" data-l0-m="50000" data-l1-m="1250" data-duree="7" data-i18n-aria="pc.vol.aria" aria-label="Vue du ciel : du Pays Basque jusqu'au parcours">
   <div class="pv-vol-scene">
-    <div class="pv-vol-plan" aria-hidden="true">
-      <img class="pv-vol-couche" data-z="12" src="/assets/images/parcours/vues/seignosse/z12.webp" width="1100" height="1100" alt="" decoding="async" fetchpriority="high">
-      <img class="pv-vol-couche" data-z="13" src="/assets/images/parcours/vues/seignosse/z13.webp" width="1100" height="1100" alt="" decoding="async" fetchpriority="high">
-      <img class="pv-vol-couche" data-z="14" src="/assets/images/parcours/vues/seignosse/z14.webp" width="1100" height="1100" alt="" decoding="async" fetchpriority="high">
-      <img class="pv-vol-couche" data-z="15" src="/assets/images/parcours/vues/seignosse/z15.webp" width="1100" height="1100" alt="" decoding="async">
-      <img class="pv-vol-couche" data-z="16" src="/assets/images/parcours/vues/seignosse/z16.webp" width="1100" height="1100" alt="" decoding="async" fetchpriority="high">
-      <img class="pv-vol-couche" data-z="17" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/images/parcours/vues/seignosse/z17.webp" width="1100" height="1100" alt="" decoding="async">
-      <img class="pv-vol-couche" data-z="18" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/images/parcours/vues/seignosse/z18.webp" width="1100" height="1100" alt="" decoding="async">
-    </div>
+    <video class="pv-film" muted playsinline preload="none" aria-hidden="true" tabindex="-1"
+           data-bureau="/assets/videos/parcours/seignosse-bureau.mp4" data-mobile="/assets/videos/parcours/seignosse-mobile.mp4"
+           data-affiche-bureau="/assets/videos/parcours/cote-debut-bureau.webp" data-affiche-mobile="/assets/videos/parcours/cote-debut-mobile.webp"></video>
+    <picture class="pv-film-fin">
+      <source media="(max-aspect-ratio: 4/5)" srcset="/assets/videos/parcours/seignosse-fin-mobile.webp" width="720" height="1280">
+      <img src="/assets/videos/parcours/seignosse-fin-bureau.webp" width="1920" height="1080" alt="" decoding="async" fetchpriority="high">
+    </picture>
     <div class="pv-vol-voile" aria-hidden="true"></div>
     <div class="pv-hud">
       <div class="pv-hud-haut">
-        <a class="pv-retour pv-hud-txt" href="/parcours/"><span aria-hidden="true">←</span> <span data-i18n="pc.detail.retour">Les parcours</span></a>
-        <p class="pv-hud-source"><span class="pv-hud-txt" data-i18n="pc.hud.vue">Vue du ciel</span><span class="pv-hud-txt">01 / 10 · <span data-i18n="pc.hud.source">Orthophotos IGN</span></span></p>
-      </div>
-      <div class="pv-visee" aria-hidden="true">
-        <svg viewBox="0 0 100 100" focusable="false">
-          <g class="pv-visee-anneau"><circle cx="50" cy="50" r="49" fill="none" stroke="rgba(251,248,238,.42)" stroke-width=".35" stroke-dasharray="1 3"/></g>
-          <path d="M0 14V0h14M86 0h14v14M100 86v14H86M14 100H0V86" fill="none" stroke="rgba(251,248,238,.9)" stroke-width=".6"/>
-          <path d="M50 40v6M50 54v6M40 50h6M54 50h6" stroke="rgba(251,248,238,.9)" stroke-width=".5"/>
-        </svg>
-      </div>
-      <div class="pv-echelle-alt" aria-hidden="true"><i></i></div>
+<a class="pv-retour pv-hud-txt" href="/parcours/"><span aria-hidden="true">←</span> <span data-i18n="pc.detail.retour">Les parcours</span></a>
+<p class="pv-hud-source"><span class="pv-hud-txt" data-i18n="pc.hud.vue">Vue du ciel</span><span class="pv-hud-txt">01 / 10 · <span data-i18n="pc.hud.source">Orthophotos IGN</span></span></p>
+</div>
       <div class="pv-hud-bas">
         <div>
-          <h1 class="notranslate" translate="no">Golf de Seignosse</h1>
-          <p class="pv-vol-lieu pv-hud-txt" data-i18n="pc.lieu.seignosse">Seignosse · Landes</p>
+<h1 class="notranslate" translate="no">Golf de Seignosse</h1>
+<p class="pv-vol-lieu pv-hud-txt" data-i18n="pc.lieu.seignosse">Seignosse · Landes</p>
+  <button type="button" class="pv-revoir pv-hud-txt" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M16.5 10a6.5 6.5 0 1 1-1.9-4.6"/><path d="M15 2.8v3.4h-3.4"/></svg><span data-i18n="pc.hud.revoir">Revoir le survol</span></button>
         </div>
         <dl class="pv-mesures pv-hud-txt">
-          <dt>Lat · Lon</dt><dd data-i18n="pc.coord.seignosse">43° 41′ 28″ N · 1° 24′ 54″ O</dd>
-          <dt data-i18n="pc.hud.altitude">Largeur de vue</dt><dd data-hud="alt">—</dd>
-          <dt data-i18n="pc.hud.echelle">Échelle</dt><dd class="pv-regle"><i data-hud="regle"></i><span data-hud="regle-txt">—</span></dd>
-        </dl>
+<dt>Lat · Lon</dt><dd data-i18n="pc.coord.seignosse">43° 41′ 28″ N · 1° 24′ 54″ O</dd>
+<dt data-i18n="pc.hud.altitude">Largeur de vue</dt><dd data-hud="alt">—</dd>
+<dt data-i18n="pc.hud.echelle">Échelle</dt><dd class="pv-regle"><i data-hud="regle"></i><span data-hud="regle-txt">—</span></dd>
+</dl>
       </div>
-      <a class="pv-passer pv-hud-txt" href="#pv-fiche-titre" data-i18n="pc.hud.passer">Passer la descente</a>
-      <p class="pv-indice pv-hud-txt" aria-hidden="true"><span data-i18n="pc.hud.descendre">Défilez pour survoler le parcours</span><span class="pv-indice-trait"></span></p>
+      <a class="pv-passer pv-hud-txt" href="#pv-fiche-titre" data-i18n="pc.hud.passer">Passer le survol</a>
+      <a class="pv-indice pv-hud-txt" href="#pv-fiche-titre"><span data-i18n="pc.hud.descendre">Découvrir le parcours</span><span class="pv-indice-trait" aria-hidden="true"></span></a>
     </div>
   </div>
 </section>
@@ -211,28 +203,37 @@
 </section>
 
 <section class="pv-images" aria-labelledby="pv-images-titre">
-  <div class="conteneur grille pv-images-tete" data-revele>
-    <h2 id="pv-images-titre" class="titre" data-i18n="pc.images.h2">En images.</h2>
-    <p class="texte" data-i18n="pc.images.p">Les photos du parcours, puis trois vues du ciel, de plus en plus près.</p>
+  <div class="conteneur grille pv-images-tete" data-revele="">
+<h2 class="titre" data-i18n="pc.images.h2" id="pv-images-titre">En images.</h2>
+<p class="texte" data-i18n="pc.images.p">Le parcours en quelques images. Ouvrez une photo pour la voir en grand.</p>
+</div>
+  <div class="pv-galerie pv-galerie--seule" data-galerie data-revele style="--d:120ms">
+    <ul class="pv-galerie-piste" tabindex="0" data-i18n-aria="pc.galerie.aria" aria-label="Photos du parcours">
+      <li class="pv-galerie-item">
+        <figure>
+          <button type="button" class="pv-galerie-ouvrir" data-i18n-aria="pc.galerie.agrandir" aria-label="Agrandir la photo">
+            <img src="/assets/images/parcours/photos/seignosse-2-1600.webp" srcset="/assets/images/parcours/photos/seignosse-2-900.webp 900w, /assets/images/parcours/photos/seignosse-2-1600.webp 1600w" width="1600" height="1097" decoding="async" sizes="(max-width: 760px) 86vw, 62vw" loading="eager" alt="Un fairway de Seignosse, entre les pins" data-i18n-alt="pc.photo.seignosse-2">
+          </button>
+          <figcaption>
+            <span class="pv-galerie-cat pv-hud-txt" data-i18n="pc.cat.parcours">Le parcours</span>
+            <b data-i18n="pc.photo.seignosse-2">Un fairway de Seignosse, entre les pins</b>
+            <small class="pv-galerie-credit">KaiKemmann, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Seignosse_golf_course,_France.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></small>
+          </figcaption>
+        </figure>
+      </li>
+    </ul>
   </div>
-  <ul class="pv-bande" data-revele style="--d:120ms" tabindex="0" data-i18n-aria="pc.bande.aria" aria-label="Images du parcours, à faire défiler">
-      <li><figure>
-        <div class="cadre"><img src="/assets/images/parcours/photos/seignosse-2-1600.webp" srcset="/assets/images/parcours/photos/seignosse-2-900.webp 900w, /assets/images/parcours/photos/seignosse-2-1600.webp 1600w" sizes="(max-width: 760px) 90vw, 60vw" width="1600" height="1097" loading="lazy" decoding="async" data-i18n-alt="pc.photo.seignosse-2" alt="Un fairway de Seignosse, entre les pins"></div>
-        <figcaption><b data-i18n="pc.photo.seignosse-2">Un fairway de Seignosse, entre les pins</b>KaiKemmann, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Seignosse_golf_course,_France.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption>
-      </figure></li>
-      <li class="pv-bande-carre"><figure>
-        <div class="cadre"><img src="/assets/images/parcours/vues/seignosse/z16.webp" width="1100" height="1100" loading="lazy" decoding="async" data-i18n-alt="pc.ciel.seignosse.16" alt="Vu du ciel, sur 1,9 km de large"></div>
-        <figcaption><b data-i18n="pc.ciel.seignosse.16">Vu du ciel, sur 1,9 km de large</b>© IGN – Géoplateforme</figcaption>
-      </figure></li>
-      <li class="pv-bande-carre"><figure>
-        <div class="cadre"><img src="/assets/images/parcours/vues/seignosse/z17.webp" width="1100" height="1100" loading="lazy" decoding="async" data-i18n-alt="pc.ciel.seignosse.17" alt="Vu du ciel, sur 950 m de large"></div>
-        <figcaption><b data-i18n="pc.ciel.seignosse.17">Vu du ciel, sur 950 m de large</b>© IGN – Géoplateforme</figcaption>
-      </figure></li>
-      <li class="pv-bande-carre"><figure>
-        <div class="cadre"><img src="/assets/images/parcours/vues/seignosse/z18.webp" width="1100" height="1100" loading="lazy" decoding="async" data-i18n-alt="pc.ciel.seignosse.18" alt="Vu du ciel, sur 470 m de large"></div>
-        <figcaption><b data-i18n="pc.ciel.seignosse.18">Vu du ciel, sur 470 m de large</b>© IGN – Géoplateforme</figcaption>
-      </figure></li>
-  </ul>
+  <dialog class="pv-visionneuse" data-i18n-aria="pc.galerie.visionneuse" aria-label="Photo agrandie">
+    <div class="pv-visionneuse-haut">
+      <p class="pv-visionneuse-compteur pv-hud-txt" aria-hidden="true"></p>
+      <button type="button" class="pv-visionneuse-btn pv-visionneuse-fermer" data-i18n-aria="pc.galerie.fermer" aria-label="Fermer"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
+    </div>
+    <figure>
+      <figcaption><span class="pv-galerie-cat pv-hud-txt"></span><b></b><small class="pv-galerie-credit"></small></figcaption>
+    </figure>
+    <div class="pv-visionneuse-bas">
+    </div>
+  </dialog>
 </section>
 
 <section class="pv-club" aria-labelledby="pv-club-titre">

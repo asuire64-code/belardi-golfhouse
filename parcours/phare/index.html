@@ -64,7 +64,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="preload" as="image" href="/assets/images/parcours/vues/phare/z12.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/videos/parcours/cote-debut-bureau.webp" media="(min-aspect-ratio: 4/5)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/videos/parcours/cote-debut-mobile.webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
 <link rel="preload" href="/assets/fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/italiana-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
@@ -144,44 +145,35 @@
 
 <main id="contenu">
 
-<section class="pv-vol" data-lat="43.4935" data-lon="-1.5417" data-i18n-aria="pc.vol.aria" aria-label="Vue du ciel : du Pays Basque jusqu'au parcours">
+<section class="pv-vol" data-lat="43.4935" data-lon="-1.5417" data-l0="90000" data-l1="1800" data-l0-m="50000" data-l1-m="1250" data-duree="7" data-i18n-aria="pc.vol.aria" aria-label="Vue du ciel : du Pays Basque jusqu'au parcours">
   <div class="pv-vol-scene">
-    <div class="pv-vol-plan" aria-hidden="true">
-      <img class="pv-vol-couche" data-z="12" src="/assets/images/parcours/vues/phare/z12.webp" width="1100" height="1100" alt="" decoding="async" fetchpriority="high">
-      <img class="pv-vol-couche" data-z="13" src="/assets/images/parcours/vues/phare/z13.webp" width="1100" height="1100" alt="" decoding="async" fetchpriority="high">
-      <img class="pv-vol-couche" data-z="14" src="/assets/images/parcours/vues/phare/z14.webp" width="1100" height="1100" alt="" decoding="async" fetchpriority="high">
-      <img class="pv-vol-couche" data-z="15" src="/assets/images/parcours/vues/phare/z15.webp" width="1100" height="1100" alt="" decoding="async">
-      <img class="pv-vol-couche" data-z="16" src="/assets/images/parcours/vues/phare/z16.webp" width="1100" height="1100" alt="" decoding="async" fetchpriority="high">
-      <img class="pv-vol-couche" data-z="17" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/images/parcours/vues/phare/z17.webp" width="1100" height="1100" alt="" decoding="async">
-      <img class="pv-vol-couche" data-z="18" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/images/parcours/vues/phare/z18.webp" width="1100" height="1100" alt="" decoding="async">
-    </div>
+    <video class="pv-film" muted playsinline preload="none" aria-hidden="true" tabindex="-1"
+           data-bureau="/assets/videos/parcours/phare-bureau.mp4" data-mobile="/assets/videos/parcours/phare-mobile.mp4"
+           data-affiche-bureau="/assets/videos/parcours/cote-debut-bureau.webp" data-affiche-mobile="/assets/videos/parcours/cote-debut-mobile.webp"></video>
+    <picture class="pv-film-fin">
+      <source media="(max-aspect-ratio: 4/5)" srcset="/assets/videos/parcours/phare-fin-mobile.webp" width="720" height="1280">
+      <img src="/assets/videos/parcours/phare-fin-bureau.webp" width="1920" height="1080" alt="" decoding="async" fetchpriority="high">
+    </picture>
     <div class="pv-vol-voile" aria-hidden="true"></div>
     <div class="pv-hud">
       <div class="pv-hud-haut">
-        <a class="pv-retour pv-hud-txt" href="/parcours/"><span aria-hidden="true">←</span> <span data-i18n="pc.detail.retour">Les parcours</span></a>
-        <p class="pv-hud-source"><span class="pv-hud-txt" data-i18n="pc.hud.vue">Vue du ciel</span><span class="pv-hud-txt">04 / 10 · <span data-i18n="pc.hud.source">Orthophotos IGN</span></span></p>
-      </div>
-      <div class="pv-visee" aria-hidden="true">
-        <svg viewBox="0 0 100 100" focusable="false">
-          <g class="pv-visee-anneau"><circle cx="50" cy="50" r="49" fill="none" stroke="rgba(251,248,238,.42)" stroke-width=".35" stroke-dasharray="1 3"/></g>
-          <path d="M0 14V0h14M86 0h14v14M100 86v14H86M14 100H0V86" fill="none" stroke="rgba(251,248,238,.9)" stroke-width=".6"/>
-          <path d="M50 40v6M50 54v6M40 50h6M54 50h6" stroke="rgba(251,248,238,.9)" stroke-width=".5"/>
-        </svg>
-      </div>
-      <div class="pv-echelle-alt" aria-hidden="true"><i></i></div>
+<a class="pv-retour pv-hud-txt" href="/parcours/"><span aria-hidden="true">←</span> <span data-i18n="pc.detail.retour">Les parcours</span></a>
+<p class="pv-hud-source"><span class="pv-hud-txt" data-i18n="pc.hud.vue">Vue du ciel</span><span class="pv-hud-txt">04 / 10 · <span data-i18n="pc.hud.source">Orthophotos IGN</span></span></p>
+</div>
       <div class="pv-hud-bas">
         <div>
-          <h1 class="notranslate pv-titre-long" translate="no">Golf de Biarritz « Le Phare »</h1>
-          <p class="pv-vol-lieu pv-hud-txt" data-i18n="pc.lieu.phare">Biarritz · Pyrénées-Atlantiques</p>
+<h1 class="notranslate pv-titre-long" translate="no">Golf de Biarritz « Le Phare »</h1>
+<p class="pv-vol-lieu pv-hud-txt" data-i18n="pc.lieu.phare">Biarritz · Pyrénées-Atlantiques</p>
+  <button type="button" class="pv-revoir pv-hud-txt" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M16.5 10a6.5 6.5 0 1 1-1.9-4.6"/><path d="M15 2.8v3.4h-3.4"/></svg><span data-i18n="pc.hud.revoir">Revoir le survol</span></button>
         </div>
         <dl class="pv-mesures pv-hud-txt">
-          <dt>Lat · Lon</dt><dd data-i18n="pc.coord.phare">43° 29′ 37″ N · 1° 32′ 30″ O</dd>
-          <dt data-i18n="pc.hud.altitude">Largeur de vue</dt><dd data-hud="alt">—</dd>
-          <dt data-i18n="pc.hud.echelle">Échelle</dt><dd class="pv-regle"><i data-hud="regle"></i><span data-hud="regle-txt">—</span></dd>
-        </dl>
+<dt>Lat · Lon</dt><dd data-i18n="pc.coord.phare">43° 29′ 37″ N · 1° 32′ 30″ O</dd>
+<dt data-i18n="pc.hud.altitude">Largeur de vue</dt><dd data-hud="alt">—</dd>
+<dt data-i18n="pc.hud.echelle">Échelle</dt><dd class="pv-regle"><i data-hud="regle"></i><span data-hud="regle-txt">—</span></dd>
+</dl>
       </div>
-      <a class="pv-passer pv-hud-txt" href="#pv-fiche-titre" data-i18n="pc.hud.passer">Passer la descente</a>
-      <p class="pv-indice pv-hud-txt" aria-hidden="true"><span data-i18n="pc.hud.descendre">Défilez pour survoler le parcours</span><span class="pv-indice-trait"></span></p>
+      <a class="pv-passer pv-hud-txt" href="#pv-fiche-titre" data-i18n="pc.hud.passer">Passer le survol</a>
+      <a class="pv-indice pv-hud-txt" href="#pv-fiche-titre"><span data-i18n="pc.hud.descendre">Découvrir le parcours</span><span class="pv-indice-trait" aria-hidden="true"></span></a>
     </div>
   </div>
 </section>
@@ -211,40 +203,81 @@
 </section>
 
 <section class="pv-images" aria-labelledby="pv-images-titre">
-  <div class="conteneur grille pv-images-tete" data-revele>
-    <h2 id="pv-images-titre" class="titre" data-i18n="pc.images.h2">En images.</h2>
-    <p class="texte" data-i18n="pc.images.p">Les photos du parcours, puis trois vues du ciel, de plus en plus près.</p>
+  <div class="conteneur grille pv-images-tete" data-revele="">
+<h2 class="titre" data-i18n="pc.images.h2" id="pv-images-titre">En images.</h2>
+<p class="texte" data-i18n="pc.images.p">Le parcours en quelques images. Ouvrez une photo pour la voir en grand.</p>
+</div>
+  <div class="pv-galerie" data-galerie data-revele style="--d:120ms">
+    <ul class="pv-galerie-piste" tabindex="0" data-i18n-aria="pc.galerie.aria" aria-label="Photos du parcours">
+      <li class="pv-galerie-item">
+        <figure>
+          <button type="button" class="pv-galerie-ouvrir" data-i18n-aria="pc.galerie.agrandir" aria-label="Agrandir la photo">
+            <img src="/assets/images/parcours/photos/phare-1-1600.webp" srcset="/assets/images/parcours/photos/phare-1-900.webp 900w, /assets/images/parcours/photos/phare-1-1600.webp 1600w" width="1600" height="1200" decoding="async" sizes="(max-width: 760px) 86vw, 62vw" loading="eager" alt="Les pins centenaires du Phare" data-i18n-alt="pc.photo.phare-1">
+          </button>
+          <figcaption>
+            <span class="pv-galerie-cat pv-hud-txt" data-i18n="pc.cat.parcours">Le parcours</span>
+            <b data-i18n="pc.photo.phare-1">Les pins centenaires du Phare</b>
+            <small class="pv-galerie-credit">Thomon, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Golf_du_Phare_Biarritz.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></small>
+          </figcaption>
+        </figure>
+      </li>
+      <li class="pv-galerie-item">
+        <figure>
+          <button type="button" class="pv-galerie-ouvrir" data-i18n-aria="pc.galerie.agrandir" aria-label="Agrandir la photo">
+            <img src="/assets/images/parcours/photos/phare-2-1600.webp" srcset="/assets/images/parcours/photos/phare-2-900.webp 900w, /assets/images/parcours/photos/phare-2-1600.webp 1600w" width="1600" height="1200" decoding="async" sizes="(max-width: 760px) 86vw, 62vw" loading="lazy" alt="Un green du Phare, l'hôtel Régina au fond" data-i18n-alt="pc.photo.phare-2">
+          </button>
+          <figcaption>
+            <span class="pv-galerie-cat pv-hud-txt" data-i18n="pc.cat.parcours">Le parcours</span>
+            <b data-i18n="pc.photo.phare-2">Un green du Phare, l'hôtel Régina au fond</b>
+            <small class="pv-galerie-credit">Thomon, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Golf_de_Biarritz.JPG" rel="noopener" target="_blank">Wikimedia Commons</a></small>
+          </figcaption>
+        </figure>
+      </li>
+      <li class="pv-galerie-item">
+        <figure>
+          <button type="button" class="pv-galerie-ouvrir" data-i18n-aria="pc.galerie.agrandir" aria-label="Agrandir la photo">
+            <img src="/assets/images/parcours/photos/phare-4-1600.webp" srcset="/assets/images/parcours/photos/phare-4-900.webp 900w, /assets/images/parcours/photos/phare-4-1600.webp 1600w" width="1600" height="1200" decoding="async" sizes="(max-width: 760px) 86vw, 62vw" loading="lazy" alt="Le putting green" data-i18n-alt="pc.photo.phare-4">
+          </button>
+          <figcaption>
+            <span class="pv-galerie-cat pv-hud-txt" data-i18n="pc.cat.parcours">Le parcours</span>
+            <b data-i18n="pc.photo.phare-4">Le putting green</b>
+            <small class="pv-galerie-credit">Thomon, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Golf_du_Phare.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></small>
+          </figcaption>
+        </figure>
+      </li>
+      <li class="pv-galerie-item">
+        <figure>
+          <button type="button" class="pv-galerie-ouvrir" data-i18n-aria="pc.galerie.agrandir" aria-label="Agrandir la photo">
+            <img src="/assets/images/parcours/photos/phare-5-1600.webp" srcset="/assets/images/parcours/photos/phare-5-900.webp 900w, /assets/images/parcours/photos/phare-5-1600.webp 1600w" width="1600" height="1200" decoding="async" sizes="(max-width: 760px) 86vw, 62vw" loading="lazy" alt="Le bunker du practice" data-i18n-alt="pc.photo.phare-5">
+          </button>
+          <figcaption>
+            <span class="pv-galerie-cat pv-hud-txt" data-i18n="pc.cat.practice">Le practice</span>
+            <b data-i18n="pc.photo.phare-5">Le bunker du practice</b>
+            <small class="pv-galerie-credit">Thomon, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Practice_du_golf_du_Phare.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></small>
+          </figcaption>
+        </figure>
+      </li>
+    </ul>
+    <div class="pv-galerie-nav conteneur">
+      <p class="pv-galerie-compteur pv-hud-txt" aria-hidden="true"><b>01</b> / 04</p>
+      <span class="pv-galerie-progres" aria-hidden="true"><i></i></span>
+      <button type="button" class="pv-galerie-fleche" data-dir="-1" data-i18n-aria="pc.galerie.prec" aria-label="Photo précédente" disabled><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg></button>
+      <button type="button" class="pv-galerie-fleche" data-dir="1" data-i18n-aria="pc.galerie.suiv" aria-label="Photo suivante"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+    </div>
   </div>
-  <ul class="pv-bande" data-revele style="--d:120ms" tabindex="0" data-i18n-aria="pc.bande.aria" aria-label="Images du parcours, à faire défiler">
-      <li><figure>
-        <div class="cadre"><img src="/assets/images/parcours/photos/phare-1-1600.webp" srcset="/assets/images/parcours/photos/phare-1-900.webp 900w, /assets/images/parcours/photos/phare-1-1600.webp 1600w" sizes="(max-width: 760px) 90vw, 60vw" width="1600" height="1200" loading="lazy" decoding="async" data-i18n-alt="pc.photo.phare-1" alt="Les pins centenaires du Phare"></div>
-        <figcaption><b data-i18n="pc.photo.phare-1">Les pins centenaires du Phare</b>Thomon, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Golf_du_Phare_Biarritz.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption>
-      </figure></li>
-      <li><figure>
-        <div class="cadre"><img src="/assets/images/parcours/photos/phare-5-1600.webp" srcset="/assets/images/parcours/photos/phare-5-900.webp 900w, /assets/images/parcours/photos/phare-5-1600.webp 1600w" sizes="(max-width: 760px) 90vw, 60vw" width="1600" height="1200" loading="lazy" decoding="async" data-i18n-alt="pc.photo.phare-5" alt="Le bunker du practice"></div>
-        <figcaption><b data-i18n="pc.photo.phare-5">Le bunker du practice</b>Thomon, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Practice_du_golf_du_Phare.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption>
-      </figure></li>
-      <li><figure>
-        <div class="cadre"><img src="/assets/images/parcours/photos/phare-2-1600.webp" srcset="/assets/images/parcours/photos/phare-2-900.webp 900w, /assets/images/parcours/photos/phare-2-1600.webp 1600w" sizes="(max-width: 760px) 90vw, 60vw" width="1600" height="1200" loading="lazy" decoding="async" data-i18n-alt="pc.photo.phare-2" alt="Un green du Phare, l'hôtel Régina au fond"></div>
-        <figcaption><b data-i18n="pc.photo.phare-2">Un green du Phare, l'hôtel Régina au fond</b>Thomon, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Golf_de_Biarritz.JPG" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption>
-      </figure></li>
-      <li><figure>
-        <div class="cadre"><img src="/assets/images/parcours/photos/phare-4-1600.webp" srcset="/assets/images/parcours/photos/phare-4-900.webp 900w, /assets/images/parcours/photos/phare-4-1600.webp 1600w" sizes="(max-width: 760px) 90vw, 60vw" width="1600" height="1200" loading="lazy" decoding="async" data-i18n-alt="pc.photo.phare-4" alt="Le putting green"></div>
-        <figcaption><b data-i18n="pc.photo.phare-4">Le putting green</b>Thomon, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Golf_du_Phare.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption>
-      </figure></li>
-      <li class="pv-bande-carre"><figure>
-        <div class="cadre"><img src="/assets/images/parcours/vues/phare/z16.webp" width="1100" height="1100" loading="lazy" decoding="async" data-i18n-alt="pc.ciel.phare.16" alt="Vu du ciel, sur 1,9 km de large"></div>
-        <figcaption><b data-i18n="pc.ciel.phare.16">Vu du ciel, sur 1,9 km de large</b>© IGN – Géoplateforme</figcaption>
-      </figure></li>
-      <li class="pv-bande-carre"><figure>
-        <div class="cadre"><img src="/assets/images/parcours/vues/phare/z17.webp" width="1100" height="1100" loading="lazy" decoding="async" data-i18n-alt="pc.ciel.phare.17" alt="Vu du ciel, sur 950 m de large"></div>
-        <figcaption><b data-i18n="pc.ciel.phare.17">Vu du ciel, sur 950 m de large</b>© IGN – Géoplateforme</figcaption>
-      </figure></li>
-      <li class="pv-bande-carre"><figure>
-        <div class="cadre"><img src="/assets/images/parcours/vues/phare/z18.webp" width="1100" height="1100" loading="lazy" decoding="async" data-i18n-alt="pc.ciel.phare.18" alt="Vu du ciel, sur 480 m de large"></div>
-        <figcaption><b data-i18n="pc.ciel.phare.18">Vu du ciel, sur 480 m de large</b>© IGN – Géoplateforme</figcaption>
-      </figure></li>
-  </ul>
+  <dialog class="pv-visionneuse" data-i18n-aria="pc.galerie.visionneuse" aria-label="Photo agrandie">
+    <div class="pv-visionneuse-haut">
+      <p class="pv-visionneuse-compteur pv-hud-txt" aria-hidden="true"></p>
+      <button type="button" class="pv-visionneuse-btn pv-visionneuse-fermer" data-i18n-aria="pc.galerie.fermer" aria-label="Fermer"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
+    </div>
+    <figure>
+      <figcaption><span class="pv-galerie-cat pv-hud-txt"></span><b></b><small class="pv-galerie-credit"></small></figcaption>
+    </figure>
+    <div class="pv-visionneuse-bas">
+      <button type="button" class="pv-visionneuse-btn" data-dir="-1" data-i18n-aria="pc.galerie.prec" aria-label="Photo précédente"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg></button>
+      <button type="button" class="pv-visionneuse-btn" data-dir="1" data-i18n-aria="pc.galerie.suiv" aria-label="Photo suivante"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+    </div>
+  </dialog>
 </section>
 
 <section class="pv-club" aria-labelledby="pv-club-titre">
