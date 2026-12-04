@@ -24,12 +24,14 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#3E4A33">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#E6DCC8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1F251B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1411" media="(prefers-color-scheme: dark)">
 
 <link rel="preload" href="/assets/fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="preload" href="/assets/fonts/italiana-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/belardi.css">
+<link rel="stylesheet" href="/assets/css/style-maison.css">
 <style>
   .doc-legal{padding:var(--e5) 0 var(--e6);background:var(--bg)}
   .doc-grille{display:grid;grid-template-columns:220px minmax(0,1fr);gap:var(--e6);align-items:start}
@@ -80,6 +82,10 @@
   .formulaire p,.formulaire li{font-size:14.5px}
   .todo{background:rgba(160,87,58,.12);border:1px dashed rgba(160,87,58,.6);color:var(--fg);padding:0 .35rem;font-size:.92em;border-radius:0}
   .plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e4) var(--e5)}
+  /* Dans l'univers de l'accueil : titre principal en Italiana, intertitres en Jost pour rester lisibles */
+  .accueil .doc h1{font-family:var(--f-titre);font-weight:400;font-size:clamp(38px,4.6vw,58px);line-height:1.06;letter-spacing:.014em}
+  .accueil .doc h2{font-family:var(--f-sans);font-weight:400;letter-spacing:.01em;line-height:1.3}
+  .accueil .doc .plan h2{font-family:var(--f-titre);font-size:28px}
   .plan h2{margin-top:0!important}
   .plan ul{list-style:none;padding:0}
   @media(max-width:900px){
@@ -100,9 +106,9 @@
   }
 </style>
 </head>
-<body>
+<body class="accueil">
 
-<input type="checkbox" id="menu" class="burger-ctrl" aria-label="Afficher le menu">
+<input type="checkbox" id="menu" class="burger-ctrl" data-i18n-aria="burger.aria" aria-label="Ouvrir le menu">
 
 <header class="entete">
   <div class="wrap">
@@ -145,10 +151,10 @@
             Español</button></li>
         </ul>
       </div>
-      <a href="/contact/" class="cta" data-i18n="nav.reserver">Réserver</a>
+      <a href="/contact/" class="cta" data-i18n="nav.reserver">Demander les dates</a>
     </div>
 
-    <label class="burger" for="menu" data-i18n-aria="burger.aria" aria-label="Ouvrir le menu"><i></i><i></i></label>
+    <label class="burger" for="menu" aria-hidden="true"><i></i><i></i></label>
   </div>
 </header>
 
@@ -159,7 +165,7 @@
   <a href="/#origines" data-i18n="nav.apropos" onclick="document.getElementById('menu').checked=false">À propos</a>
   <a href="/pricing/" data-i18n="nav.tarifs" onclick="document.getElementById('menu').checked=false">Tarifs</a>
   <a href="/contact/" data-i18n="nav.contact" onclick="document.getElementById('menu').checked=false">Contact</a>
-  <a href="/contact/" class="menu-mobile-cta" data-i18n="nav.reserver" onclick="document.getElementById('menu').checked=false">Réserver</a>
+  <a href="/contact/" class="menu-mobile-cta" data-i18n="nav.reserver" onclick="document.getElementById('menu').checked=false">Demander les dates</a>
   <div class="langues" role="group" aria-label="Choix de la langue">
     <button type="button" data-lang="fr"><svg class="flag" aria-hidden="true" viewBox="0 0 24 16"><rect width="24" height="16" fill="#fff"/><rect width="8" height="16" fill="#002654"/><rect x="16" width="8" height="16" fill="#CE1126"/></svg>FR</button><span class="sep">·</span>
     <button type="button" data-lang="en"><svg class="flag" aria-hidden="true" viewBox="0 0 24 16"><rect width="24" height="16" fill="#012169"/><path d="M0 0L24 16M24 0L0 16" stroke="#fff" stroke-width="3"/><path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.4"/><path d="M12 0V16M0 8H24" stroke="#fff" stroke-width="5"/><path d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="2.6"/></svg>EN</button><span class="sep">·</span>
@@ -186,7 +192,7 @@
     <article class="doc">
       <p class="surtitre">Informations légales</p>
       <h1>Mentions légales</h1>
-      <p class="maj"><span>Dernière mise à jour : 29 octobre 2026</span><button type="button" class="imprimer" onclick="window.print()" data-i18n="legal.imprimer">Imprimer</button></p>
+      <p class="maj"><span>Dernière mise à jour : 4 décembre 2026</span><button type="button" class="imprimer" onclick="window.print()" data-i18n="legal.imprimer">Imprimer</button></p>
       <p class="legal-avis" data-i18n="legal.avis"></p>
       <details class="sommaire" open>
     <summary data-i18n="legal.sommaire">Sommaire</summary>
@@ -204,19 +210,16 @@
 <p class="chapo">Informations publiées conformément à l'article 6 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (LCEN).</p>
 
 <h2 id="editeur">Éditeur du site</h2>
-<p>Le site <strong>belardi-golfhouse.fr</strong> (le « Site ») est édité par :</p>
+<p>Le site <strong>belardi-golfhouse.fr</strong> (le « Site ») est édité par Antoine Suire, porteur du projet BELARDI Golf House.</p>
+<div class="essentiel">
+  <p class="essentiel-titre">Projet en cours de création</p>
+  <p>BELARDI Golf House est en cours de création. Aucune réservation n'est ouverte et aucun paiement n'est accepté à ce jour. La société exploitante, son immatriculation au registre des opérateurs de voyages et de séjours (Atout France), sa garantie financière et son assurance de responsabilité civile professionnelle seront publiées ici avant l'ouverture des réservations.</p>
+</div>
 <dl>
-  <dt>Dénomination sociale</dt><dd><span class="todo">À COMPLÉTER — dénomination de la société exploitant la marque BELARDI Golf House</span></dd>
+  <dt>Éditeur</dt><dd>Antoine Suire</dd>
   <dt>Nom commercial</dt><dd>BELARDI Golf House</dd>
-  <dt>Forme juridique et capital</dt><dd><span class="todo">À COMPLÉTER — ex. SAS au capital de … €</span></dd>
-  <dt>Siège social</dt><dd><span class="todo">À COMPLÉTER — adresse postale complète</span></dd>
-  <dt>Immatriculation</dt><dd><span class="todo">À COMPLÉTER — RCS de … , n° SIREN …</span></dd>
-  <dt>TVA intracommunautaire</dt><dd><span class="todo">À COMPLÉTER — FR…</span></dd>
-  <dt>Immatriculation au registre des opérateurs de voyages et de séjours</dt><dd><span class="todo">À COMPLÉTER — Atout France, n° IM…</span></dd>
-  <dt>Garantie financière</dt><dd><span class="todo">À COMPLÉTER — nom et adresse du garant (ex. APST, Groupama Assurance-Crédit…)</span></dd>
-  <dt>Assurance responsabilité civile professionnelle</dt><dd><span class="todo">À COMPLÉTER — assureur, n° de contrat, couverture géographique</span></dd>
-  <dt>Directeur de la publication</dt><dd><span class="todo">À COMPLÉTER — nom et prénom du représentant légal</span></dd>
-  <dt>Contact</dt><dd><a href="mailto:contact@belardi-golfhouse.fr">contact@belardi-golfhouse.fr</a> — <span class="todo">À COMPLÉTER — téléphone</span></dd>
+  <dt>Directeur de la publication</dt><dd>Antoine Suire</dd>
+  <dt>Contact</dt><dd><a href="mailto:contact@belardi-golfhouse.fr">contact@belardi-golfhouse.fr</a></dd>
 </dl>
 
 <h2 id="hebergement">Hébergement</h2>
@@ -231,20 +234,26 @@
 <p>La marque, le logo, l'identité visuelle, les textes, illustrations, photographies, mises en page et le code du Site sont protégés par le Code de la propriété intellectuelle. Ils sont la propriété exclusive de l'éditeur ou font l'objet d'une autorisation d'utilisation.</p>
 <p>Toute reproduction, représentation, adaptation ou extraction, totale ou partielle, sans autorisation écrite préalable est interdite et constitue une contrefaçon (articles L.335-2 et suivants du Code de la propriété intellectuelle).</p>
 <p>Les noms des golfs et établissements partenaires cités sur le Site appartiennent à leurs titulaires respectifs. Ils sont mentionnés à titre informatif et n'impliquent aucun partenariat sauf mention expresse.</p>
-<p>Polices de caractères : Jost, Playfair Display et Cormorant Garamond, distribuées sous licence SIL Open Font License 1.1. Cartographie : © contributeurs <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>, bibliothèque Leaflet (licence BSD-2).</p>
+<p>Polices de caractères : Italiana, Jost, Playfair Display et Cormorant Garamond, distribuées sous licence SIL Open Font License 1.1.</p>
 
 <h2 id="contenus">Contenus et responsabilité</h2>
-<p>Les informations du Site sont fournies à titre indicatif et mises à jour régulièrement. Les programmes, parcours, hébergements et tarifs présentés peuvent évoluer et ne constituent pas une offre contractuelle : seuls le devis et le contrat de voyage remis avant toute réservation engagent l'éditeur, dans les conditions prévues par les <a href="/cgv/">conditions générales de vente</a>.</p>
+<p>Les informations du Site sont fournies à titre indicatif et mises à jour régulièrement. Les programmes, parcours, hébergements et tarifs présentés peuvent évoluer et ne constituent pas une offre contractuelle : seuls le devis et le contrat de voyage remis avant toute réservation engagent l'éditeur, dans les conditions prévues par les <a href="/cgv/">conditions générales de vente</a>.</p>
 <p>L'utilisation du Site est régie par les <a href="/cgu/">conditions générales d'utilisation</a>.</p>
 
 <h2 id="donnees">Données personnelles et cookies</h2>
-<p>Le traitement de vos données est décrit dans la <a href="/confidentialite/">politique de confidentialité</a>. Le Site ne dépose aucun cookie publicitaire ni de mesure d'audience : voir la <a href="/cookies/">politique cookies</a>.</p>
+<p>Le traitement de vos données est décrit dans la <a href="/confidentialite/">politique de confidentialité</a>. Le Site ne dépose aucun cookie publicitaire ni de mesure d'audience : voir la <a href="/cookies/">politique cookies</a>.</p>
 
 <h2 id="mediation">Médiation de la consommation</h2>
-<p>Conformément aux articles L.612-1 et suivants du Code de la consommation, tout client consommateur peut recourir gratuitement à un médiateur de la consommation, après une réclamation écrite restée sans réponse satisfaisante dans un délai de 60 jours. Coordonnées du médiateur : voir l'article <a href="/cgv/#reclamations">Réclamations et médiation</a> des conditions générales de vente.</p>
+<p>Conformément aux articles L.612-1 et suivants du Code de la consommation, tout client consommateur peut recourir gratuitement à un médiateur de la consommation, après une réclamation écrite restée sans réponse satisfaisante dans un délai de 60 jours. Le médiateur dont relèvera BELARDI Golf House sera désigné avant l'ouverture des réservations ; ses coordonnées figureront dans l'article <a href="/cgv/#reclamations">Réclamations et médiation</a> des conditions générales de vente.</p>
 
 <h2 id="credits">Crédits</h2>
-<p>Conception, identité visuelle et réalisation : BELARDI Golf House. <span class="todo">À COMPLÉTER — crédits photographiques, le cas échéant</span></p>
+<p>Conception, identité visuelle et réalisation : BELARDI Golf House.</p>
+<ul>
+  <li>Photo d'ouverture de l'accueil : BELARDI Golf House.</li>
+  <li>Photos d'illustration : <a href="https://unsplash.com" rel="noopener">Unsplash</a>, sous licence Unsplash. Elles ne représentent ni la maison du séjour, ni ses participants.</li>
+  <li>Photos des golfs : <a href="https://commons.wikimedia.org" rel="noopener">Wikimedia Commons</a> — Thomon, Tibauk, Harrieta171, Seignossetourism et KaiKemmann (licences CC BY-SA 1.0 et 4.0), cartes postales anciennes dans le domaine public. Auteur et licence sont cités sous chaque photo.</li>
+  <li>Vues aériennes : © IGN – Géoplateforme, orthophotographies, sous Licence Ouverte Etalab 2.0.</li>
+</ul>
     </article>
   </div>
 </main>
@@ -258,8 +267,8 @@
           <b>Belardi</b>
           <span class="gh">GOLF HOUSE</span>
         </a>
-        <p class="pied-baseline" data-i18n="footer.accroche">Une semaine de golf tout compris sur la Côte basque, en petit groupe de six golfeurs.</p>
-        <a class="pied-cta" href="/contact/" data-i18n="footer.cta">Demander les prochaines dates</a>
+        <p class="pied-baseline" data-i18n="footer.accroche">Une semaine de golf tout compris sur la Côte basque, jusqu'à six golfeurs.</p>
+        <a class="pied-cta" href="/contact/" data-i18n="footer.cta">Demander les dates</a>
       </div>
 
       <nav class="pied-nav" data-i18n-aria="footer.nav.aria" aria-label="Plan du pied de page">
@@ -276,6 +285,7 @@
           <ul>
             <li><a href="/#concept" data-i18n="footer.concept">Le concept</a></li>
             <li><a href="/#origines" data-i18n="footer.origines">Nos origines</a></li>
+            <li><a href="/#questions" data-i18n="footer.faq">Questions fréquentes</a></li>
             <li><a href="/contact/" data-i18n="footer.contact">Contact</a></li>
             <li><a href="/plan-du-site/" data-i18n="footer.plan">Plan du site</a></li>
           </ul>

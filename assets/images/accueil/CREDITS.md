@@ -15,7 +15,6 @@ La source de chaque fichier est aussi notée dans son fichier `.json` voisin.
 
 | Fichiers | Sujet | Source |
 |---|---|---|
-| `phare-biarritz-*.webp` | Le phare de Biarritz au-dessus des vagues | https://unsplash.com/photos/IUCa8juTvjM |
 | `bidart-falaises-*.webp` | Maison basque au sommet des falaises de Bidart | https://images.unsplash.com/photo-1673438692291-05c573177b85 |
 | `saint-jean-de-luz-port-*.webp` | Port de Saint-Jean-de-Luz et la Rhune | https://images.unsplash.com/photo-1586283562392-147aad033039 |
 | `anglet-couchant-*.webp` | Couchant depuis Anglet, phare de Biarritz en silhouette | https://images.unsplash.com/photo-1595173853421-2b410fa57f43 |
@@ -28,7 +27,6 @@ le geste (« un swing face à la mer », « le petit jeu »…), jamais un lieu.
 | Fichiers | Sujet | Source |
 |---|---|---|
 | `golf-swing-mer-*.webp` | Golfeur en haut de son élan, parcours et mer en contrebas | https://images.unsplash.com/photo-1730372609335-beccc002cf44 |
-| `golf-bunker-*.webp` | Golfeur sortant d'un bunker | https://images.unsplash.com/photo-1730372610389-addd187a9979 |
 | `golf-marche-green-*.webp` | Golfeur marchant vers un green, son sac sur l'épaule | https://images.unsplash.com/photo-1693163537665-b7c5a5f01f75 |
 | `golf-swing-couchant-*.webp` | Golfeur à contre-jour terminant son swing au coucher du soleil | https://images.unsplash.com/photo-1593282153762-a41e3cceb06c |
 | `golf-links-aerien-*.webp` | Vue aérienne d'un links au soleil rasant, entre les dunes | https://images.unsplash.com/photo-1605144156546-91acf5e4cffd |
@@ -39,8 +37,8 @@ le geste (« un swing face à la mer », « le petit jeu »…), jamais un lieu.
 
 Depuis la refonte de novembre 2026, les photos des lieux et `golf-swing-couchant-*`
 ne sont plus affichées sur l'accueil : la page Programme les utilise (Bidart,
-Saint-Jean-de-Luz, swing au couchant, Anglet). `phare-biarritz-*` et
-`golf-bunker-*` ne sont plus utilisées nulle part.
+Saint-Jean-de-Luz, swing au couchant, Anglet). Les anciennes photos
+`phare-biarritz-*` et `golf-bunker-*`, inutilisées, ont été retirées en décembre 2026.
 
 Aucune de ces photos ne montre la maison Belardi ni un séjour réel. À remplacer
 par vos propres photos dès qu'elles existent (mêmes noms de fichiers et mêmes

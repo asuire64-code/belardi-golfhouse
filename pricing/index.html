@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tarifs — BELARDI Golf House</title>
+<title>Tarifs séjour golf Pays Basque 2027 — BELARDI Golf House</title>
 <meta name="description" content="Trois formules tout compris pour une semaine de golf au Pays Basque : Essentiel, Signature et Prestige. Prix indicatifs par personne, saison 2027.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://belardi-golfhouse.fr/pricing/">
@@ -49,7 +49,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="BELARDI Golf House">
 <meta property="og:url" content="https://belardi-golfhouse.fr/pricing/">
-<meta property="og:title" content="Tarifs — BELARDI Golf House">
+<meta property="og:title" content="Tarifs séjour golf Pays Basque 2027 — BELARDI Golf House">
 <meta property="og:description" content="Trois formules tout compris pour une semaine de golf au Pays Basque : Essentiel, Signature et Prestige. Prix indicatifs par personne, saison 2027.">
 <meta property="og:image" content="https://belardi-golfhouse.fr/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -69,7 +69,7 @@
 
 <!-- Tarifs : prix indicatifs (saison 2027), à confirmer par écrit avant toute réservation. Photo : assets/images/tarifs/CREDITS.md -->
 
-<input type="checkbox" id="menu" class="burger-ctrl" aria-label="Afficher le menu">
+<input type="checkbox" id="menu" class="burger-ctrl" data-i18n-aria="burger.aria" aria-label="Ouvrir le menu">
 
 <header class="entete">
   <div class="wrap">
@@ -112,10 +112,10 @@
             Español</button></li>
         </ul>
       </div>
-      <a href="/contact/" class="cta" data-i18n="nav.reserver">Réserver</a>
+      <a href="/contact/" class="cta" data-i18n="nav.reserver">Demander les dates</a>
     </div>
 
-    <label class="burger" for="menu" data-i18n-aria="burger.aria" aria-label="Ouvrir le menu"><i></i><i></i></label>
+    <label class="burger" for="menu" aria-hidden="true"><i></i><i></i></label>
   </div>
 </header>
 
@@ -126,7 +126,7 @@
   <a href="/#origines" data-i18n="nav.apropos" onclick="document.getElementById('menu').checked=false">À propos</a>
   <a href="/pricing/" data-i18n="nav.tarifs" onclick="document.getElementById('menu').checked=false">Tarifs</a>
   <a href="/contact/" data-i18n="nav.contact" onclick="document.getElementById('menu').checked=false">Contact</a>
-  <a href="/contact/" class="menu-mobile-cta" data-i18n="nav.reserver" onclick="document.getElementById('menu').checked=false">Réserver</a>
+  <a href="/contact/" class="menu-mobile-cta" data-i18n="nav.reserver" onclick="document.getElementById('menu').checked=false">Demander les dates</a>
   <div class="langues" role="group" aria-label="Choix de la langue">
     <button type="button" data-lang="fr"><svg class="flag" aria-hidden="true" viewBox="0 0 24 16"><rect width="24" height="16" fill="#fff"/><rect width="8" height="16" fill="#002654"/><rect x="16" width="8" height="16" fill="#CE1126"/></svg>FR</button><span class="sep">·</span>
     <button type="button" data-lang="en"><svg class="flag" aria-hidden="true" viewBox="0 0 24 16"><rect width="24" height="16" fill="#012169"/><path d="M0 0L24 16M24 0L0 16" stroke="#fff" stroke-width="3"/><path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.4"/><path d="M12 0V16M0 8H24" stroke="#fff" stroke-width="5"/><path d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="2.6"/></svg>EN</button><span class="sep">·</span>
@@ -169,19 +169,19 @@
         <div class="tf-tete">
           <h3 class="tf-nom notranslate" translate="no">Essentiel</h3>
         </div>
-        <p class="tf-desc" data-i18n="px.essentiel.desc">Pour découvrir la Côte Basque et travailler les bases de son jeu en groupe.</p>
+        <p class="tf-desc" data-i18n="px.essentiel.desc">Quatre parcours de la côte et 16 h de coaching en groupe.</p>
         <div class="tf-prix">
           <p class="tf-apartir" data-i18n="px.apartir">À partir de</p>
           <p class="tf-montant"><strong data-prix="2490" data-basse="2490" data-haute="2890">2 490 €</strong><span data-i18n="px.unite">par personne</span></p>
           <p class="tf-autre" data-autre="h"><span data-i18n="px.autre.h">En haute saison :</span> <b data-prix="2890">2 890 €</b></p>
           <p class="tf-autre" data-autre="b" hidden><span data-i18n="px.autre.b">En basse saison :</span> <b data-prix="2490">2 490 €</b></p>
         </div>
-        <a class="bouton" href="/contact/" data-i18n="px.cta">Demander cette formule</a>
+        <a class="bouton" href="/contact/?formule=essentiel" data-i18n="px.cta">Demander cette formule</a>
         <ul class="tf-points">
           <li data-i18n="px.essentiel.heberg">Chambre partagée</li>
           <li data-i18n="px.essentiel.repas">Petits-déjeuners et 4 dîners</li>
           <li data-i18n="px.essentiel.green">4 green fees</li>
-          <li data-i18n="px.essentiel.coach">16 h de coaching en groupe</li>
+          <li data-i18n="px.essentiel.coach">16 h de coaching en groupe</li>
         </ul>
       </li>
       <li class="tf-formule tf-formule--conseil" data-revele style="--d:120ms">
@@ -189,38 +189,38 @@
           <h3 class="tf-nom notranslate" translate="no">Signature</h3>
           <p class="tf-conseil" data-i18n="px.conseil">Notre recommandation</p>
         </div>
-        <p class="tf-desc" data-i18n="px.signature.desc">Le séjour complet : coaching individuel, pension complète et journée découverte.</p>
+        <p class="tf-desc" data-i18n="px.signature.desc">Le séjour complet : pension complète, 2 h en individuel et la journée découverte.</p>
         <div class="tf-prix">
           <p class="tf-apartir" data-i18n="px.apartir">À partir de</p>
           <p class="tf-montant"><strong data-prix="3290" data-basse="3290" data-haute="3790">3 290 €</strong><span data-i18n="px.unite">par personne</span></p>
           <p class="tf-autre" data-autre="h"><span data-i18n="px.autre.h">En haute saison :</span> <b data-prix="3790">3 790 €</b></p>
           <p class="tf-autre" data-autre="b" hidden><span data-i18n="px.autre.b">En basse saison :</span> <b data-prix="3290">3 290 €</b></p>
         </div>
-        <a class="bouton bouton--clair" href="/contact/" data-i18n="px.cta">Demander cette formule</a>
+        <a class="bouton bouton--clair" href="/contact/?formule=signature" data-i18n="px.cta">Demander cette formule</a>
         <ul class="tf-points">
           <li data-i18n="px.signature.heberg">Chambre individuelle</li>
           <li data-i18n="px.signature.repas">Pension complète, vins compris</li>
           <li data-i18n="px.signature.green">5 green fees</li>
-          <li data-i18n="px.signature.coach">20 h de coaching, dont 2 h en individuel</li>
+          <li data-i18n="px.signature.coach">20 h de coaching, dont 2 h en individuel</li>
         </ul>
       </li>
       <li class="tf-formule" data-revele style="--d:240ms">
         <div class="tf-tete">
           <h3 class="tf-nom notranslate" translate="no">Prestige</h3>
         </div>
-        <p class="tf-desc" data-i18n="px.prestige.desc">L'expérience sans compromis : suite, coaching sur mesure et suivi après le séjour.</p>
+        <p class="tf-desc" data-i18n="px.prestige.desc">Suite avec vue, 6 h en individuel, fitting de vos clubs et trois mois de suivi.</p>
         <div class="tf-prix">
           <p class="tf-apartir" data-i18n="px.apartir">À partir de</p>
           <p class="tf-montant"><strong data-prix="4290" data-basse="4290" data-haute="4890">4 290 €</strong><span data-i18n="px.unite">par personne</span></p>
           <p class="tf-autre" data-autre="h"><span data-i18n="px.autre.h">En haute saison :</span> <b data-prix="4890">4 890 €</b></p>
           <p class="tf-autre" data-autre="b" hidden><span data-i18n="px.autre.b">En basse saison :</span> <b data-prix="4290">4 290 €</b></p>
         </div>
-        <a class="bouton" href="/contact/" data-i18n="px.cta">Demander cette formule</a>
+        <a class="bouton" href="/contact/?formule=prestige" data-i18n="px.cta">Demander cette formule</a>
         <ul class="tf-points">
           <li data-i18n="px.prestige.heberg">Suite avec vue</li>
           <li data-i18n="px.prestige.repas">Pension complète, vins compris</li>
           <li data-i18n="px.prestige.green">6 green fees</li>
-          <li data-i18n="px.prestige.coach">24 h de coaching, dont 6 h en individuel</li>
+          <li data-i18n="px.prestige.coach">24 h de coaching, dont 6 h en individuel</li>
         </ul>
       </li>
     </ol>
@@ -243,9 +243,8 @@
         <tr><th scope="row" data-i18n="px.ligne.heberg">Hébergement, 6 nuits</th><td data-formule="Essentiel" data-i18n="px.essentiel.heberg">Chambre partagée</td><td class="tf-col-conseil" data-formule="Signature" data-i18n="px.signature.heberg">Chambre individuelle</td><td data-formule="Prestige" data-i18n="px.prestige.heberg">Suite avec vue</td></tr>
         <tr><th scope="row" data-i18n="px.ligne.repas">Repas</th><td data-formule="Essentiel" data-i18n="px.essentiel.repas">Petits-déjeuners et 4 dîners</td><td class="tf-col-conseil" data-formule="Signature" data-i18n="px.signature.repas">Pension complète, vins compris</td><td data-formule="Prestige" data-i18n="px.prestige.repas">Pension complète, vins compris</td></tr>
         <tr><th scope="row" data-i18n="px.ligne.green">Green fees</th><td data-formule="Essentiel" data-i18n="px.essentiel.green">4 green fees</td><td class="tf-col-conseil" data-formule="Signature" data-i18n="px.signature.green">5 green fees</td><td data-formule="Prestige" data-i18n="px.prestige.green">6 green fees</td></tr>
-        <tr><th scope="row" data-i18n="px.ligne.coach">Coaching</th><td data-formule="Essentiel" data-i18n="px.essentiel.coach">16 h de coaching en groupe</td><td class="tf-col-conseil" data-formule="Signature" data-i18n="px.signature.coach">20 h de coaching, dont 2 h en individuel</td><td data-formule="Prestige" data-i18n="px.prestige.coach">24 h de coaching, dont 6 h en individuel</td></tr>
+        <tr><th scope="row" data-i18n="px.ligne.coach">Coaching</th><td data-formule="Essentiel" data-i18n="px.essentiel.coach">16 h de coaching en groupe</td><td class="tf-col-conseil" data-formule="Signature" data-i18n="px.signature.coach">20 h de coaching, dont 2 h en individuel</td><td data-formule="Prestige" data-i18n="px.prestige.coach">24 h de coaching, dont 6 h en individuel</td></tr>
         <tr><th scope="row" data-i18n="px.transf">Transferts aéroport et golfs</th><td data-formule="Essentiel"><span class="tf-oui"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.6 3.6L15.5 6.7" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span class="tf-sr" data-i18n="px.oui">Compris</span></span></td><td class="tf-col-conseil" data-formule="Signature"><span class="tf-oui"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.6 3.6L15.5 6.7" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span class="tf-sr" data-i18n="px.oui">Compris</span></span></td><td data-formule="Prestige"><span class="tf-oui"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.6 3.6L15.5 6.7" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span class="tf-sr" data-i18n="px.oui">Compris</span></span></td></tr>
-        <tr><th scope="row" data-i18n="px.video">Analyse vidéo et plan de progression écrit</th><td data-formule="Essentiel"><span class="tf-non"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 10h8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span class="tf-sr" data-i18n="px.non">Non compris</span></span></td><td class="tf-col-conseil" data-formule="Signature"><span class="tf-oui"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.6 3.6L15.5 6.7" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span class="tf-sr" data-i18n="px.oui">Compris</span></span></td><td data-formule="Prestige"><span class="tf-oui"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.6 3.6L15.5 6.7" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span class="tf-sr" data-i18n="px.oui">Compris</span></span></td></tr>
         <tr><th scope="row" data-i18n="px.decouv">Journée découverte encadrée</th><td data-formule="Essentiel"><span class="tf-non"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 10h8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span class="tf-sr" data-i18n="px.non">Non compris</span></span></td><td class="tf-col-conseil" data-formule="Signature"><span class="tf-oui"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.6 3.6L15.5 6.7" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span class="tf-sr" data-i18n="px.oui">Compris</span></span></td><td data-formule="Prestige"><span class="tf-oui"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.6 3.6L15.5 6.7" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span class="tf-sr" data-i18n="px.oui">Compris</span></span></td></tr>
         <tr><th scope="row" data-i18n="px.fitting">Séance de fitting de vos clubs</th><td data-formule="Essentiel"><span class="tf-non"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 10h8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span class="tf-sr" data-i18n="px.non">Non compris</span></span></td><td class="tf-col-conseil" data-formule="Signature"><span class="tf-non"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 10h8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span class="tf-sr" data-i18n="px.non">Non compris</span></span></td><td data-formule="Prestige"><span class="tf-oui"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.6 3.6L15.5 6.7" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span class="tf-sr" data-i18n="px.oui">Compris</span></span></td></tr>
         <tr><th scope="row" data-i18n="px.suivi">Suivi à distance pendant 3 mois</th><td data-formule="Essentiel"><span class="tf-non"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 10h8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span class="tf-sr" data-i18n="px.non">Non compris</span></span></td><td class="tf-col-conseil" data-formule="Signature"><span class="tf-non"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 10h8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span class="tf-sr" data-i18n="px.non">Non compris</span></span></td><td data-formule="Prestige"><span class="tf-oui"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.6 3.6L15.5 6.7" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span class="tf-sr" data-i18n="px.oui">Compris</span></span></td></tr>
@@ -260,11 +259,13 @@
     <div class="tf-partout-liste" data-revele style="--d:140ms">
       <ul>
         <li data-i18n="px.inclus.1">Six golfeurs au plus par semaine</li>
+        <li data-i18n="px.inclus.video">Analyse vidéo de votre swing et plan de progression écrit</li>
         <li data-i18n="px.inclus.2">Transferts depuis l'aéroport ou la gare de Biarritz, et vers les golfs</li>
         <li data-i18n="px.inclus.3">Remboursement intégral jusqu'à 60 jours avant le départ</li>
         <li data-i18n="px.inclus.4">Accompagnant non golfeur possible sur demande</li>
       </ul>
       <p class="tf-partout-note" data-i18n="px.noninclus">Non compris : le voyage jusqu'au Pays Basque, les boissons hors repas et l'assurance annulation.</p>
+      <p class="tf-partout-note" data-i18n="px.niveau">Niveau requis : golfeurs autonomes sur 18 trous, index 36 ou moins.</p>
     </div>
   </div>
 </section>
@@ -273,9 +274,9 @@
   <div class="conteneur grille">
     <h2 id="tf-groupes-titre" class="titre" data-revele data-i18n="px.groupes.h2">Un groupe, un séminaire ?</h2>
     <div class="tf-groupes-texte" data-revele style="--d:140ms">
-      <p class="texte" data-i18n="px.groupes.p">Entre amis, en club ou en entreprise, nous composons une semaine sur mesure : dates, parcours et formule.</p>
+      <p class="texte" data-i18n="px.groupes.p">Entre amis, en club ou en entreprise, nous privatisons une semaine pour votre groupe, jusqu'à six golfeurs (davantage sur demande) : dates, parcours et formule.</p>
       <div class="actions">
-        <a class="bouton bouton--clair" href="/contact/" data-i18n="px.groupes.lien">Demander un devis sur mesure</a>
+        <a class="bouton bouton--clair" href="/contact/?formule=groupe" data-i18n="px.groupes.lien">Demander un devis sur mesure</a>
         <a class="lien lien--clair" href="/programme/" data-i18n="px.groupes.programme">Voir le programme</a>
       </div>
     </div>
@@ -283,7 +284,25 @@
 </section>
 
 <p class="tf-mentions" data-i18n="px.mentions">Prix indicatifs en euros, TTC, par personne, pour la saison 2027. Ils peuvent évoluer ; le tarif exact vous est confirmé par écrit avant toute réservation.</p>
-
+<section id="dates" class="attente attente--clair" aria-labelledby="px-attente-titre">
+  <div class="conteneur grille">
+    <div class="attente-texte" data-revele>
+      <h2 id="px-attente-titre" class="titre" data-i18n="attente.h2">Les premières semaines ouvrent en 2027.</h2>
+      <p class="texte" data-i18n="attente.p">Six places par semaine. Laissez votre e-mail : vous recevrez les dates avant leur publication.</p>
+      <p class="attente-autre"><a class="lien" href="/contact/" data-i18n="attente.contact">Une question ? Écrivez-nous</a></p>
+    </div>
+    <form class="attente-form" data-envoi="attente" data-revele style="--d:140ms">
+      <label class="sr-only" for="px-attente-email" data-i18n="attente.label">Votre adresse e-mail</label>
+      <div class="form-ligne">
+        <input id="px-attente-email" type="email" name="email" autocomplete="email" required data-i18n-placeholder="attente.ph" placeholder="Votre adresse e-mail">
+        <button type="submit" data-i18n="attente.bouton">Être prévenu</button>
+      </div>
+      <div class="piege" hidden><label for="px-attente-site">Site web</label><input id="px-attente-site" type="text" name="site_web" tabindex="-1" autocomplete="off"></div>
+      <p class="form-note"><span data-i18n="attente.note">Un seul e-mail, à l'ouverture des dates. Désinscription sur simple demande.</span> <a href="/confidentialite/" data-i18n="attente.note.lien">Confidentialité</a></p>
+      <p class="form-etat" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
 </main>
 
 <footer class="pied">
@@ -295,8 +314,8 @@
           <b>Belardi</b>
           <span class="gh">GOLF HOUSE</span>
         </a>
-        <p class="pied-baseline" data-i18n="footer.accroche">Une semaine de golf tout compris sur la Côte basque, en petit groupe de six golfeurs.</p>
-        <a class="pied-cta" href="/contact/" data-i18n="footer.cta">Demander les prochaines dates</a>
+        <p class="pied-baseline" data-i18n="footer.accroche">Une semaine de golf tout compris sur la Côte basque, jusqu'à six golfeurs.</p>
+        <a class="pied-cta" href="/contact/" data-i18n="footer.cta">Demander les dates</a>
       </div>
 
       <nav class="pied-nav" data-i18n-aria="footer.nav.aria" aria-label="Plan du pied de page">
@@ -313,6 +332,7 @@
           <ul>
             <li><a href="/#concept" data-i18n="footer.concept">Le concept</a></li>
             <li><a href="/#origines" data-i18n="footer.origines">Nos origines</a></li>
+            <li><a href="/#questions" data-i18n="footer.faq">Questions fréquentes</a></li>
             <li><a href="/contact/" data-i18n="footer.contact">Contact</a></li>
             <li><a href="/plan-du-site/" data-i18n="footer.plan">Plan du site</a></li>
           </ul>
@@ -419,6 +439,7 @@
 })();
 </script>
 <script>window.BELARDI_PAGE = "pricing";</script>
+<script src="/assets/js/formulaires.js" defer></script>
 <script src="/assets/js/i18n.js" defer></script>
 </body>
 </html>

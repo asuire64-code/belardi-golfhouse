@@ -154,6 +154,7 @@ html.pv-en-vol .accueil .pv-hud{padding-top:26px}
 
 .accueil .pv-hud-bas{position:absolute;left:var(--marge);right:var(--marge);bottom:clamp(26px,4vh,44px);display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
 .accueil .pv-vol h1{font-size:clamp(38px,5vw,80px);line-height:1.03;max-width:12ch;color:var(--ivoire);text-wrap:balance;text-shadow:0 2px 26px rgba(10,14,12,.5)}
+.accueil .pv-vol h1.pv-titre-long{font-size:clamp(30px,calc(5.5vw - 24px),64px)} /* nom sur deux lignes : reste hors de la visée */
 .accueil .pv-vol-lieu{margin-top:12px}
 .accueil .pv-mesures{display:grid;grid-template-columns:auto auto;gap:8px 18px;align-items:baseline;min-width:250px}
 .accueil .pv-mesures dt{color:var(--hud-doux)}
@@ -161,7 +162,7 @@ html.pv-en-vol .accueil .pv-hud{padding-top:26px}
 .accueil .pv-mesures .pv-regle{grid-column:1 / -1;display:flex;align-items:center;gap:12px;justify-content:flex-end;margin-top:6px}
 .accueil .pv-regle i{display:block;width:120px;height:8px;border:1px solid var(--hud);border-top:0}
 .accueil .pv-vol:not(.est-anime) .pv-indice,.accueil .pv-vol:not(.est-anime) .pv-echelle-alt{display:none}
-.accueil .pv-indice{position:absolute;left:50%;bottom:clamp(26px,4vh,44px);translate:-50% 0;display:grid;justify-items:center;gap:12px;opacity:calc(1 - var(--descente,0) * 12);transition:opacity .3s ease}
+.accueil .pv-indice{position:absolute;left:50%;bottom:clamp(200px,26vh,260px);translate:-50% 0;display:grid;justify-items:center;gap:12px;opacity:calc(1 - var(--descente,0) * 12);transition:opacity .3s ease}
 .accueil .pv-indice .pv-indice-trait{display:block;width:1px;height:42px;background:linear-gradient(to bottom,var(--hud),transparent)}
 
 /* La scène se fige pendant la descente (avec script et mouvement autorisé) */
@@ -273,5 +274,25 @@ html.pv-en-vol .accueil .entete:focus-within{transform:none}
 }
 
 /* ================================ Transition de page en fondu ================================ */
-html.fx-transition body{transition:opacity .4s ease}
-html.fx-transition.fx-leaving body{opacity:0}
+
+/* ---- Corrections de décembre 2026 ---- */
+/* Les quatre golfs du programme, signalés sur la carte */
+.accueil .pv-carte-badge{display:inline-block;margin-bottom:12px;padding:5px 9px;border:1px solid rgba(251,248,238,.7);font-size:10.5px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--ivoire);background:rgba(10,14,12,.28)}
+/* Lien pour passer la liste des golfs */
+.accueil .pv-passer-rail{grid-column:8 / span 5;margin-top:16px;justify-self:start}
+/* Lien pour passer la descente vue du ciel */
+.accueil .pv-passer{position:absolute;right:var(--marge);top:calc(var(--h-entete-reelle) + 86px);pointer-events:auto;padding:9px 13px;border:1px solid var(--hud-trait);color:var(--hud);background:rgba(10,14,12,.25);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;transition:top .6s var(--sortie),border-color .3s ease,background-color .3s ease}
+html.pv-en-vol .accueil .pv-passer{top:90px}
+.accueil .pv-passer:hover{border-color:var(--ivoire);background:rgba(10,14,12,.5)}
+.accueil .pv-vol:not(.est-anime) .pv-passer{display:none}
+/* Place du golf dans la semaine */
+.accueil .pv-dans-semaine{margin-top:18px;max-width:46ch;font-size:15px;line-height:1.6;color:var(--encre-douce)}
+@media (max-width:900px){
+  .accueil .pv-passer-rail{grid-column:1 / -1}
+}
+@media (max-width:760px){
+  /* La source IGN reste citée en bas de page ; la légende ne masque plus le haut de la photo */
+  .accueil .pv-une-legende{display:none}
+  .accueil .pv-passer{top:calc(var(--h-entete-reelle) + 70px)}
+  html.pv-en-vol .accueil .pv-passer{top:24px}
+}

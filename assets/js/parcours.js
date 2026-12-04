@@ -1,6 +1,7 @@
 /* Section « Les parcours » : hauteur réelle de l'en-tête, révélation douce au
    défilement, rail des dix parcours piloté par le défilement (page /parcours/),
-   descente « vue du ciel » (pages de détail), transition en fondu entre les pages. */
+   descente « vue du ciel » (pages de détail). Le fondu entre les pages est confié
+   au navigateur (View Transitions, déclarées dans belardi.css). */
 (function(){
   var racine = document.documentElement;
   var corps = document.body;
@@ -48,6 +49,9 @@
     var barre = rail.querySelector('.pv-rail-barre');
     var large = window.matchMedia('(min-width: 900px) and (min-height: 620px)');
     var debord = 0;
+    /* Défilement vertical consommé par la piste : 55 % de sa largeur hors écran.
+       La piste avance donc presque deux fois plus vite que la molette. */
+    var RAPPORT = 0.55;
     function piloter(){
       var actif = large.matches && !reduit;
       rail.classList.toggle('est-pilote', actif);
@@ -59,22 +63,20 @@
       }
       piste.style.transform = '';
       debord = Math.max(0, piste.scrollWidth - window.innerWidth);
-      rail.style.height = (scene.offsetHeight + debord) + 'px';
+      rail.style.height = (scene.offsetHeight + debord * RAPPORT) + 'px';
       majRail();
     }
     function majRail(){
       if (!rail.classList.contains('est-pilote')) return;
       var hEntete = entete ? entete.offsetHeight : 0;
-      var p = debord ? borne((hEntete - rail.getBoundingClientRect().top) / debord, 0, 1) : 0;
+      var p = debord ? borne((hEntete - rail.getBoundingClientRect().top) / (debord * RAPPORT), 0, 1) : 0;
       piste.style.transform = 'translate3d(' + (-p * debord).toFixed(1) + 'px,0,0)';
       if (barre) barre.style.setProperty('--avance', p.toFixed(4));
-      var milieu = window.innerWidth / 2, proche = 0, ecart = Infinity;
-      cartes.forEach(function(c, i){
-        var r = c.getBoundingClientRect();
-        if (r.left < window.innerWidth * 0.92) c.classList.add('est-arrivee');
-        var d = Math.abs(r.left + r.width / 2 - milieu);
-        if (d < ecart){ ecart = d; proche = i; }
+      cartes.forEach(function(c){
+        if (c.getBoundingClientRect().left < window.innerWidth * 0.92) c.classList.add('est-arrivee');
       });
+      /* Le compteur suit l'avancement : 01 au départ, 10 à l'arrivée */
+      var proche = Math.round(p * (cartes.length - 1));
       if (compteur) compteur.textContent = String(proche + 1).padStart(2, '0');
       if (compteurNom){
         var nom = cartes[proche].querySelector('.pv-carte-nom');
@@ -89,7 +91,7 @@
       var hEntete = entete ? entete.offsetHeight : 0;
       var cible = borne((carte.offsetLeft - window.innerWidth * 0.3) / (debord || 1), 0, 1);
       var haut = rail.getBoundingClientRect().top + window.scrollY - hEntete;
-      window.scrollTo(0, haut + cible * debord);
+      window.scrollTo(0, haut + cible * debord * RAPPORT);
     });
     abonnes.push(majRail);
     if (large.addEventListener) large.addEventListener('change', piloter);
@@ -143,6 +145,19 @@
       }
     }
     var anime = !reduit && couches.length > 1;
+    /* Les vues les plus fines (niveaux 17 et 18) ne servent qu'en fin de descente :
+       elles se chargent après la page, ou dès le premier défilement. */
+    function chargerVuesFines(){
+      vol.querySelectorAll('img[data-src]').forEach(function(img){
+        img.src = img.getAttribute('data-src');
+        img.removeAttribute('data-src');
+      });
+    }
+    if (anime){
+      window.addEventListener('scroll', chargerVuesFines, {once: true, passive: true});
+      if (document.readyState === 'complete') setTimeout(chargerVuesFines, 1200);
+      else window.addEventListener('load', function(){ setTimeout(chargerVuesFines, 1200); });
+    }
     if (!anime){
       /* Mouvement réduit : une seule vue fixe, celle du parcours entier (niveau 16) */
       mesures(Math.pow(2, 16 - Z0) / 1.3);
@@ -179,25 +194,7 @@
     }
   }
 
-  /* ---------------- Transition en fondu entre les pages ---------------- */
-  racine.classList.add('fx-transition');
-  /* Retour arrière : le navigateur restaure la page telle qu'on l'a quittée,
-     encore effacée. On la rend visible à chaque affichage. */
-  window.addEventListener('pageshow', function(){
-    racine.classList.remove('fx-leaving');
-    surDefilement();
-  });
-  document.addEventListener('click', function(e){
-    var lien = e.target.closest('a.fx-link');
-    if (!lien) return;
-    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    var href = lien.getAttribute('href');
-    if (!href || href.charAt(0) === '#') return;
-    var cible;
-    try { cible = new URL(href, location.href); } catch (err) { return; }
-    if (cible.origin !== location.origin) return;
-    e.preventDefault();
-    racine.classList.add('fx-leaving');
-    setTimeout(function(){ location.href = cible.href; }, 380);
-  });
+  /* Retour arrière : le navigateur peut restaurer la page depuis son cache ;
+     on recalcule alors les éléments pilotés par le défilement. */
+  window.addEventListener('pageshow', surDefilement);
 })();

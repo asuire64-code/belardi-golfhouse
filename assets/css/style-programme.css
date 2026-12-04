@@ -156,3 +156,12 @@
   .js-revele .pg-jour[data-revele] .pg-carte-photo img{clip-path:inset(12% 0 0 0);scale:1.1;transition:clip-path 1.5s var(--sortie) .1s,scale 1.9s var(--sortie) .1s}
   .js-revele .pg-jour[data-revele].est-revele .pg-carte-photo img{clip-path:inset(0 0 0 0);scale:1}
 }
+
+/* Précisions sous « Compris dans la semaine » : prix d'appel et niveau requis */
+.pg-precision{margin:22px 0 24px;max-width:46ch;font-size:15.5px;line-height:1.7;color:var(--encre-douce)}
+/* Crédits des photos Wikimedia des jours 2 et 3 */
+.pg-credits{font-size:13px}
+.pg-credits a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+/* Liste d'attente en fin de page */
+.pg-fin-form{margin-top:clamp(26px,3vw,36px);max-width:440px}
+.pg-fin-photo img{object-position:50% 25%}

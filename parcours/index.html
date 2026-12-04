@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Les parcours — BELARDI Golf House</title>
-<meta name="description" content="Les dix golfs joués depuis la BELARDI Golf House, vus du ciel : Chiberta, Le Phare, Chantaco, la Nivelle, Arcangues, Ilbarritz, Makila, Epherra, Hossegor et Seignosse. Caractère, fiche technique et images de chaque parcours.">
+<title>Les 10 golfs de la Côte basque, vus du ciel — BELARDI Golf House</title>
+<meta name="description" content="Dix golfs de la Côte basque et du sud des Landes, vus du ciel : links, tracés centenaires, parcours face aux Pyrénées. Quatre à six au programme de votre semaine.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://belardi-golfhouse.fr/parcours/">
 
@@ -48,8 +48,8 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="BELARDI Golf House">
 <meta property="og:url" content="https://belardi-golfhouse.fr/parcours/">
-<meta property="og:title" content="Les parcours — BELARDI Golf House">
-<meta property="og:description" content="Les dix golfs joués depuis la BELARDI Golf House, vus du ciel : Chiberta, Le Phare, Chantaco, la Nivelle, Arcangues, Ilbarritz, Makila, Epherra, Hossegor et Seignosse. Caractère, fiche technique et images de chaque parcours.">
+<meta property="og:title" content="Les 10 golfs de la Côte basque, vus du ciel — BELARDI Golf House">
+<meta property="og:description" content="Dix golfs de la Côte basque et du sud des Landes, vus du ciel : links, tracés centenaires, parcours face aux Pyrénées. Quatre à six au programme de votre semaine.">
 <meta property="og:image" content="https://belardi-golfhouse.fr/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -68,7 +68,7 @@
 
 <!-- Vues aériennes : IGN (Licence Ouverte 2.0). Crédits : assets/images/parcours/CREDITS.md -->
 
-<input type="checkbox" id="menu" class="burger-ctrl" aria-label="Afficher le menu">
+<input type="checkbox" id="menu" class="burger-ctrl" data-i18n-aria="burger.aria" aria-label="Ouvrir le menu">
 
 <header class="entete">
   <div class="wrap">
@@ -111,10 +111,10 @@
             Español</button></li>
         </ul>
       </div>
-      <a href="/contact/" class="cta" data-i18n="nav.reserver">Réserver</a>
+      <a href="/contact/" class="cta" data-i18n="nav.reserver">Demander les dates</a>
     </div>
 
-    <label class="burger" for="menu" data-i18n-aria="burger.aria" aria-label="Ouvrir le menu"><i></i><i></i></label>
+    <label class="burger" for="menu" aria-hidden="true"><i></i><i></i></label>
   </div>
 </header>
 
@@ -125,7 +125,7 @@
   <a href="/#origines" data-i18n="nav.apropos" onclick="document.getElementById('menu').checked=false">À propos</a>
   <a href="/pricing/" data-i18n="nav.tarifs" onclick="document.getElementById('menu').checked=false">Tarifs</a>
   <a href="/contact/" data-i18n="nav.contact" onclick="document.getElementById('menu').checked=false">Contact</a>
-  <a href="/contact/" class="menu-mobile-cta" data-i18n="nav.reserver" onclick="document.getElementById('menu').checked=false">Réserver</a>
+  <a href="/contact/" class="menu-mobile-cta" data-i18n="nav.reserver" onclick="document.getElementById('menu').checked=false">Demander les dates</a>
   <div class="langues" role="group" aria-label="Choix de la langue">
     <button type="button" data-lang="fr"><svg class="flag" aria-hidden="true" viewBox="0 0 24 16"><rect width="24" height="16" fill="#fff"/><rect width="8" height="16" fill="#002654"/><rect x="16" width="8" height="16" fill="#CE1126"/></svg>FR</button><span class="sep">·</span>
     <button type="button" data-lang="en"><svg class="flag" aria-hidden="true" viewBox="0 0 24 16"><rect width="24" height="16" fill="#012169"/><path d="M0 0L24 16M24 0L0 16" stroke="#fff" stroke-width="3"/><path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.4"/><path d="M12 0V16M0 8H24" stroke="#fff" stroke-width="5"/><path d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="2.6"/></svg>EN</button><span class="sep">·</span>
@@ -161,7 +161,7 @@
 
 <section class="pv-intro" data-i18n-aria="pc.reperes.aria" aria-label="En bref">
   <div class="conteneur grille">
-    <p class="texte" data-revele data-i18n="pc.intro.lead">De l'un des plus anciens parcours d'Europe continentale aux links dessinés dans les dunes, en passant par les tracés vallonnés face aux Pyrénées : la Côte Basque concentre en une heure de route une variété de jeu qu'on trouve rarement ailleurs. De quatre à six de ces parcours sont joués pendant votre semaine, selon la formule, le niveau du groupe et la météo.</p>
+    <p class="texte" data-revele data-i18n="pc.intro.lead">De l'un des plus anciens parcours d'Europe continentale aux links dessinés dans les dunes, en passant par les tracés vallonnés face aux Pyrénées : la Côte basque concentre en une heure de route une variété de jeu qu'on trouve rarement ailleurs. De quatre à six de ces parcours sont joués pendant votre semaine, selon la formule, le niveau du groupe et la météo.</p>
     <ul class="pv-reperes" data-revele style="--d:140ms">
       <li><strong>10</strong><span data-i18n="pc.reperes1.l">Parcours accessibles</span></li>
       <li><strong data-i18n="pc.reperes2.n">4 à 6</strong><span data-i18n="pc.reperes2.l">Joués dans la semaine</span></li>
@@ -175,175 +175,180 @@
   <div class="pv-rail-scene">
     <div class="conteneur grille pv-rail-tete" data-revele>
       <h2 id="pv-rail-titre" class="titre" data-i18n="pc.rail.h2">Un parcours après l'autre.</h2>
-      <p class="texte" data-i18n="pc.rail.p">Faites défiler : chaque golf arrive tel qu'on le voit du ciel. Choisissez-en un pour descendre dessus.</p>
+      <p class="texte" data-i18n="pc.rail.p">Du nord au sud, de Seignosse à Ciboure. Ouvrez un golf pour le survoler.</p>
+      <a class="lien pv-passer-rail" href="#pv-semaine-titre" data-i18n="pc.rail.passer">Passer la liste des golfs</a>
     </div>
     <ol class="pv-piste">
       <li class="pv-carte" data-revele style="--d:0ms">
-        <a class="fx-link" href="/parcours/seignosse/">
+        <a href="/parcours/seignosse/">
           <img src="/assets/images/parcours/vues/seignosse-carte-900.webp" width="900" height="1125" loading="lazy" decoding="async"
                sizes="(max-width: 760px) 92vw, (max-width: 1100px) 46vw, 26vw" data-i18n-alt="pc.carte.seignosse.alt" alt="Vue aérienne du golf de Seignosse">
           <span class="pv-carte-visee" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <span class="pv-carte-haut">
             <span class="pv-carte-num">01</span>
-            <span class="pv-carte-coord pv-hud-txt" data-i18n="pc.coord.seignosse">43° 41′ 28″ N · 1° 24′ 54″ O</span>
+            <span class="pv-carte-coord pv-hud-txt" aria-hidden="true" data-i18n="pc.coord.seignosse">43° 41′ 28″ N · 1° 24′ 54″ O</span>
           </span>
           <div class="pv-carte-bas">
             <h3 class="pv-carte-nom notranslate" translate="no">Golf de Seignosse</h3>
             <span class="pv-carte-lieu" data-i18n="pc.lieu.seignosse">Seignosse · Landes</span>
-            <span class="pv-carte-specs" data-i18n="pc.carte.seignosse.specs">18 trous · par 72 · 6 200 m</span>
+            <span class="pv-carte-specs" data-i18n="pc.carte.seignosse.specs">18 trous · par 72 · 6 200 m</span>
             <span class="pv-carte-voir" data-i18n="pc.carte.voir">Survoler le parcours</span>
           </div>
         </a>
       </li>
       <li class="pv-carte" data-revele style="--d:90ms">
-        <a class="fx-link" href="/parcours/hossegor/">
+        <a href="/parcours/hossegor/">
           <img src="/assets/images/parcours/vues/hossegor-carte-900.webp" width="900" height="1125" loading="lazy" decoding="async"
                sizes="(max-width: 760px) 92vw, (max-width: 1100px) 46vw, 26vw" data-i18n-alt="pc.carte.hossegor.alt" alt="Vue aérienne du golf d'Hossegor">
           <span class="pv-carte-visee" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <span class="pv-carte-haut">
             <span class="pv-carte-num">02</span>
-            <span class="pv-carte-coord pv-hud-txt" data-i18n="pc.coord.hossegor">43° 39′ 35″ N · 1° 25′ 03″ O</span>
+            <span class="pv-carte-coord pv-hud-txt" aria-hidden="true" data-i18n="pc.coord.hossegor">43° 39′ 35″ N · 1° 25′ 03″ O</span>
           </span>
           <div class="pv-carte-bas">
             <h3 class="pv-carte-nom notranslate" translate="no">Golf d'Hossegor</h3>
             <span class="pv-carte-lieu" data-i18n="pc.lieu.hossegor">Hossegor · Landes</span>
-            <span class="pv-carte-specs" data-i18n="pc.carte.hossegor.specs">18 trous · par 71 · 5 957 m</span>
+            <span class="pv-carte-specs" data-i18n="pc.carte.hossegor.specs">18 trous · par 71 · 5 957 m</span>
             <span class="pv-carte-voir" data-i18n="pc.carte.voir">Survoler le parcours</span>
           </div>
         </a>
       </li>
       <li class="pv-carte" data-revele style="--d:180ms">
-        <a class="fx-link" href="/parcours/chiberta/">
+        <a href="/parcours/chiberta/">
           <img src="/assets/images/parcours/vues/chiberta-carte-900.webp" width="900" height="1125" loading="lazy" decoding="async"
                sizes="(max-width: 760px) 92vw, (max-width: 1100px) 46vw, 26vw" data-i18n-alt="pc.carte.chiberta.alt" alt="Vue aérienne du golf de Chiberta">
           <span class="pv-carte-visee" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <span class="pv-carte-haut">
             <span class="pv-carte-num">03</span>
-            <span class="pv-carte-coord pv-hud-txt" data-i18n="pc.coord.chiberta">43° 30′ 45″ N · 1° 31′ 47″ O</span>
+            <span class="pv-carte-coord pv-hud-txt" aria-hidden="true" data-i18n="pc.coord.chiberta">43° 30′ 45″ N · 1° 31′ 47″ O</span>
           </span>
           <div class="pv-carte-bas">
+            <span class="pv-carte-badge" data-i18n="pc.carte.programme">Au programme</span>
             <h3 class="pv-carte-nom notranslate" translate="no">Golf de Chiberta</h3>
             <span class="pv-carte-lieu" data-i18n="pc.lieu.chiberta">Anglet · Pyrénées-Atlantiques</span>
-            <span class="pv-carte-specs" data-i18n="pc.carte.chiberta.specs">18 (+ 9) trous · par 70 · 5 647 m</span>
+            <span class="pv-carte-specs" data-i18n="pc.carte.chiberta.specs">18 (+ 9) trous · par 70 · 5 647 m</span>
             <span class="pv-carte-voir" data-i18n="pc.carte.voir">Survoler le parcours</span>
           </div>
         </a>
       </li>
       <li class="pv-carte" data-revele style="--d:0ms">
-        <a class="fx-link" href="/parcours/phare/">
+        <a href="/parcours/phare/">
           <img src="/assets/images/parcours/vues/phare-carte-900.webp" width="900" height="1125" loading="lazy" decoding="async"
                sizes="(max-width: 760px) 92vw, (max-width: 1100px) 46vw, 26vw" data-i18n-alt="pc.carte.phare.alt" alt="Vue aérienne du golf de Biarritz « Le Phare »">
           <span class="pv-carte-visee" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <span class="pv-carte-haut">
             <span class="pv-carte-num">04</span>
-            <span class="pv-carte-coord pv-hud-txt" data-i18n="pc.coord.phare">43° 29′ 37″ N · 1° 32′ 30″ O</span>
+            <span class="pv-carte-coord pv-hud-txt" aria-hidden="true" data-i18n="pc.coord.phare">43° 29′ 37″ N · 1° 32′ 30″ O</span>
           </span>
           <div class="pv-carte-bas">
-            <h3 class="pv-carte-nom notranslate" translate="no">Golf de Biarritz « Le Phare »</h3>
+            <h3 class="pv-carte-nom notranslate" translate="no">Golf de Biarritz « Le Phare »</h3>
             <span class="pv-carte-lieu" data-i18n="pc.lieu.phare">Biarritz · Pyrénées-Atlantiques</span>
-            <span class="pv-carte-specs" data-i18n="pc.carte.phare.specs">18 trous · par 69 · 5 402 m</span>
+            <span class="pv-carte-specs" data-i18n="pc.carte.phare.specs">18 trous · par 69 · 5 402 m</span>
             <span class="pv-carte-voir" data-i18n="pc.carte.voir">Survoler le parcours</span>
           </div>
         </a>
       </li>
       <li class="pv-carte" data-revele style="--d:90ms">
-        <a class="fx-link" href="/parcours/makila/">
+        <a href="/parcours/makila/">
           <img src="/assets/images/parcours/vues/makila-carte-900.webp" width="900" height="1125" loading="lazy" decoding="async"
                sizes="(max-width: 760px) 92vw, (max-width: 1100px) 46vw, 26vw" data-i18n-alt="pc.carte.makila.alt" alt="Vue aérienne du Makila Golf Club">
           <span class="pv-carte-visee" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <span class="pv-carte-haut">
             <span class="pv-carte-num">05</span>
-            <span class="pv-carte-coord pv-hud-txt" data-i18n="pc.coord.makila">43° 26′ 21″ N · 1° 29′ 29″ O</span>
+            <span class="pv-carte-coord pv-hud-txt" aria-hidden="true" data-i18n="pc.coord.makila">43° 26′ 21″ N · 1° 29′ 29″ O</span>
           </span>
           <div class="pv-carte-bas">
             <h3 class="pv-carte-nom notranslate" translate="no">Makila Golf Club</h3>
             <span class="pv-carte-lieu" data-i18n="pc.lieu.makila">Bassussarry · Pyrénées-Atlantiques</span>
-            <span class="pv-carte-specs" data-i18n="pc.carte.makila.specs">18 trous · par 72 · 6 134 m</span>
+            <span class="pv-carte-specs" data-i18n="pc.carte.makila.specs">18 trous · par 72 · 6 134 m</span>
             <span class="pv-carte-voir" data-i18n="pc.carte.voir">Survoler le parcours</span>
           </div>
         </a>
       </li>
       <li class="pv-carte" data-revele style="--d:180ms">
-        <a class="fx-link" href="/parcours/ilbarritz/">
+        <a href="/parcours/ilbarritz/">
           <img src="/assets/images/parcours/vues/ilbarritz-carte-900.webp" width="900" height="1125" loading="lazy" decoding="async"
                sizes="(max-width: 760px) 92vw, (max-width: 1100px) 46vw, 26vw" data-i18n-alt="pc.carte.ilbarritz.alt" alt="Vue aérienne du golf d'Ilbarritz">
           <span class="pv-carte-visee" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <span class="pv-carte-haut">
             <span class="pv-carte-num">06</span>
-            <span class="pv-carte-coord pv-hud-txt" data-i18n="pc.coord.ilbarritz">43° 27′ 31″ N · 1° 34′ 32″ O</span>
+            <span class="pv-carte-coord pv-hud-txt" aria-hidden="true" data-i18n="pc.coord.ilbarritz">43° 27′ 31″ N · 1° 34′ 32″ O</span>
           </span>
           <div class="pv-carte-bas">
+            <span class="pv-carte-badge" data-i18n="pc.carte.programme">Au programme</span>
             <h3 class="pv-carte-nom notranslate" translate="no">Golf d'Ilbarritz</h3>
             <span class="pv-carte-lieu" data-i18n="pc.lieu.ilbarritz">Bidart · Pyrénées-Atlantiques</span>
-            <span class="pv-carte-specs" data-i18n="pc.carte.ilbarritz.specs">9 trous · par 32 · 2 057 m</span>
+            <span class="pv-carte-specs" data-i18n="pc.carte.ilbarritz.specs">9 trous · par 32 · 2 057 m</span>
             <span class="pv-carte-voir" data-i18n="pc.carte.voir">Survoler le parcours</span>
           </div>
         </a>
       </li>
       <li class="pv-carte" data-revele style="--d:0ms">
-        <a class="fx-link" href="/parcours/arcangues/">
+        <a href="/parcours/arcangues/">
           <img src="/assets/images/parcours/vues/arcangues-carte-900.webp" width="900" height="1125" loading="lazy" decoding="async"
                sizes="(max-width: 760px) 92vw, (max-width: 1100px) 46vw, 26vw" data-i18n-alt="pc.carte.arcangues.alt" alt="Vue aérienne du golf d'Arcangues">
           <span class="pv-carte-visee" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <span class="pv-carte-haut">
             <span class="pv-carte-num">07</span>
-            <span class="pv-carte-coord pv-hud-txt" data-i18n="pc.coord.arcangues">43° 26′ 08″ N · 1° 31′ 32″ O</span>
+            <span class="pv-carte-coord pv-hud-txt" aria-hidden="true" data-i18n="pc.coord.arcangues">43° 26′ 08″ N · 1° 31′ 32″ O</span>
           </span>
           <div class="pv-carte-bas">
+            <span class="pv-carte-badge" data-i18n="pc.carte.programme">Au programme</span>
             <h3 class="pv-carte-nom notranslate" translate="no">Golf d'Arcangues</h3>
             <span class="pv-carte-lieu" data-i18n="pc.lieu.arcangues">Arcangues · Pyrénées-Atlantiques</span>
-            <span class="pv-carte-specs" data-i18n="pc.carte.arcangues.specs">18 trous · par 72 · 5 758 m</span>
+            <span class="pv-carte-specs" data-i18n="pc.carte.arcangues.specs">18 trous · par 72 · 5 758 m</span>
             <span class="pv-carte-voir" data-i18n="pc.carte.voir">Survoler le parcours</span>
           </div>
         </a>
       </li>
       <li class="pv-carte" data-revele style="--d:90ms">
-        <a class="fx-link" href="/parcours/epherra/">
+        <a href="/parcours/epherra/">
           <img src="/assets/images/parcours/vues/epherra-carte-900.webp" width="900" height="1125" loading="lazy" decoding="async"
                sizes="(max-width: 760px) 92vw, (max-width: 1100px) 46vw, 26vw" data-i18n-alt="pc.carte.epherra.alt" alt="Vue aérienne du golf d'Epherra">
           <span class="pv-carte-visee" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <span class="pv-carte-haut">
             <span class="pv-carte-num">08</span>
-            <span class="pv-carte-coord pv-hud-txt" data-i18n="pc.coord.epherra">43° 20′ 51″ N · 1° 28′ 34″ O</span>
+            <span class="pv-carte-coord pv-hud-txt" aria-hidden="true" data-i18n="pc.coord.epherra">43° 20′ 51″ N · 1° 28′ 34″ O</span>
           </span>
           <div class="pv-carte-bas">
             <h3 class="pv-carte-nom notranslate" translate="no">Golf d'Epherra</h3>
             <span class="pv-carte-lieu" data-i18n="pc.lieu.epherra">Souraïde · Pyrénées-Atlantiques</span>
-            <span class="pv-carte-specs" data-i18n="pc.carte.epherra.specs">18 trous · par 67 · 4 695 m</span>
+            <span class="pv-carte-specs" data-i18n="pc.carte.epherra.specs">18 trous · par 67 · 4 695 m</span>
             <span class="pv-carte-voir" data-i18n="pc.carte.voir">Survoler le parcours</span>
           </div>
         </a>
       </li>
       <li class="pv-carte" data-revele style="--d:180ms">
-        <a class="fx-link" href="/parcours/chantaco/">
+        <a href="/parcours/chantaco/">
           <img src="/assets/images/parcours/vues/chantaco-carte-900.webp" width="900" height="1125" loading="lazy" decoding="async"
                sizes="(max-width: 760px) 92vw, (max-width: 1100px) 46vw, 26vw" data-i18n-alt="pc.carte.chantaco.alt" alt="Vue aérienne du golf de Chantaco">
           <span class="pv-carte-visee" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <span class="pv-carte-haut">
             <span class="pv-carte-num">09</span>
-            <span class="pv-carte-coord pv-hud-txt" data-i18n="pc.coord.chantaco">43° 23′ 10″ N · 1° 38′ 22″ O</span>
+            <span class="pv-carte-coord pv-hud-txt" aria-hidden="true" data-i18n="pc.coord.chantaco">43° 23′ 10″ N · 1° 38′ 22″ O</span>
           </span>
           <div class="pv-carte-bas">
+            <span class="pv-carte-badge" data-i18n="pc.carte.programme">Au programme</span>
             <h3 class="pv-carte-nom notranslate" translate="no">Golf de Chantaco</h3>
             <span class="pv-carte-lieu" data-i18n="pc.lieu.chantaco">Saint-Jean-de-Luz · Pyrénées-Atlantiques</span>
-            <span class="pv-carte-specs" data-i18n="pc.carte.chantaco.specs">18 trous · par 70 · 5 833 m</span>
+            <span class="pv-carte-specs" data-i18n="pc.carte.chantaco.specs">18 trous · par 70 · 5 833 m</span>
             <span class="pv-carte-voir" data-i18n="pc.carte.voir">Survoler le parcours</span>
           </div>
         </a>
       </li>
       <li class="pv-carte" data-revele style="--d:0ms">
-        <a class="fx-link" href="/parcours/nivelle/">
+        <a href="/parcours/nivelle/">
           <img src="/assets/images/parcours/vues/nivelle-carte-900.webp" width="900" height="1125" loading="lazy" decoding="async"
                sizes="(max-width: 760px) 92vw, (max-width: 1100px) 46vw, 26vw" data-i18n-alt="pc.carte.nivelle.alt" alt="Vue aérienne du golf de la Nivelle">
           <span class="pv-carte-visee" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <span class="pv-carte-haut">
             <span class="pv-carte-num">10</span>
-            <span class="pv-carte-coord pv-hud-txt" data-i18n="pc.coord.nivelle">43° 22′ 38″ N · 1° 39′ 12″ O</span>
+            <span class="pv-carte-coord pv-hud-txt" aria-hidden="true" data-i18n="pc.coord.nivelle">43° 22′ 38″ N · 1° 39′ 12″ O</span>
           </span>
           <div class="pv-carte-bas">
             <h3 class="pv-carte-nom notranslate" translate="no">Golf de la Nivelle</h3>
             <span class="pv-carte-lieu" data-i18n="pc.lieu.nivelle">Ciboure · Pyrénées-Atlantiques</span>
-            <span class="pv-carte-specs" data-i18n="pc.carte.nivelle.specs">18 trous · par 70 · 5 685 m</span>
+            <span class="pv-carte-specs" data-i18n="pc.carte.nivelle.specs">18 trous · par 70 · 5 685 m</span>
             <span class="pv-carte-voir" data-i18n="pc.carte.voir">Survoler le parcours</span>
           </div>
         </a>
@@ -364,7 +369,7 @@
       <p class="texte" data-i18n="pc.rappel.p">Nous composons la semaine selon votre formule, le niveau du groupe, la météo et les disponibilités des clubs. Les green fees sont compris dans le séjour.</p>
       <div class="actions">
         <a class="bouton bouton--clair" href="/programme/" data-i18n="pc.rappel.programme">Voir le programme</a>
-        <a class="lien lien--clair" href="/contact/" data-i18n="pc.rappel.cta">Demander les prochaines dates</a>
+        <a class="lien lien--clair" href="/contact/" data-i18n="pc.rappel.cta">Demander les dates</a>
       </div>
     </div>
   </div>
@@ -386,8 +391,8 @@
           <b>Belardi</b>
           <span class="gh">GOLF HOUSE</span>
         </a>
-        <p class="pied-baseline" data-i18n="footer.accroche">Une semaine de golf tout compris sur la Côte basque, en petit groupe de six golfeurs.</p>
-        <a class="pied-cta" href="/contact/" data-i18n="footer.cta">Demander les prochaines dates</a>
+        <p class="pied-baseline" data-i18n="footer.accroche">Une semaine de golf tout compris sur la Côte basque, jusqu'à six golfeurs.</p>
+        <a class="pied-cta" href="/contact/" data-i18n="footer.cta">Demander les dates</a>
       </div>
 
       <nav class="pied-nav" data-i18n-aria="footer.nav.aria" aria-label="Plan du pied de page">
@@ -404,6 +409,7 @@
           <ul>
             <li><a href="/#concept" data-i18n="footer.concept">Le concept</a></li>
             <li><a href="/#origines" data-i18n="footer.origines">Nos origines</a></li>
+            <li><a href="/#questions" data-i18n="footer.faq">Questions fréquentes</a></li>
             <li><a href="/contact/" data-i18n="footer.contact">Contact</a></li>
             <li><a href="/plan-du-site/" data-i18n="footer.plan">Plan du site</a></li>
           </ul>

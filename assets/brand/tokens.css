@@ -1,32 +1,33 @@
-/* BELARDI Golf House — design tokens */
+/* BELARDI Golf House — variables de la charte (édition 2, décembre 2026).
+   Reprend les valeurs du site (assets/css/style-maison.css) pour tout autre support. */
 :root{
-  --bgh-sauge:#8A9A7B; --bgh-sauge-ombre:#788A6A;
-  --bgh-lin:#E6DCC8;   --bgh-lin-ombre:#D2C5AA;
-  --bgh-terre:#A0573A; --bgh-terre-claire:#D9A487;
-  --bgh-olive:#3E4A33; --bgh-blanc:#FAF8F2;
-  --bgh-sombre:#1F251B; --bgh-sombre-surface:#2A3122;
-  --bgh-texte-doux:#555A4C; --bgh-gris:#6B6F62;
+  /* Site */
+  --bgh-greige:#ECE7DF; --bgh-blanc:#FFFFFF;
+  --bgh-encre:#1F2A23;  --bgh-encre-douce:#38423B;
+  --bgh-vert:#233A2E;   --bgh-ivoire:#FBF8EE;
+  --bgh-terre-texte:#8C4C33;
+  --bgh-filet:rgba(31,42,35,.16);
 
-  --bgh-bg:var(--bgh-lin); --bgh-fg:var(--bgh-olive); --bgh-accent:var(--bgh-terre);
+  /* Logo et icônes (édition 1) */
+  --bgh-sauge:#8A9A7B; --bgh-lin:#E6DCC8; --bgh-olive:#3E4A33;
+  --bgh-terre:#A0573A; --bgh-blanc-balle:#FAF8F2;
 
+  --bgh-bg:var(--bgh-greige); --bgh-fg:var(--bgh-encre); --bgh-accent:var(--bgh-vert);
+
+  --bgh-font-titre:'Italiana','Cormorant Garamond',Georgia,serif;
   --bgh-font-sans:'Jost',Helvetica,Arial,sans-serif;
   --bgh-font-logo:'Playfair Display',Georgia,serif;
-  --bgh-font-accent:'Cormorant Garamond',Georgia,serif;
 
-  --bgh-fs-h1:48px; --bgh-fs-h2:28px; --bgh-fs-body:16px; --bgh-fs-eyebrow:12px; --bgh-fs-accent:26px;
-  --bgh-lh-h1:1.1; --bgh-lh-h2:1.2; --bgh-lh-body:1.65;
-  --bgh-ls-eyebrow:.3em; --bgh-ls-logo:.06em; --bgh-ls-wordmark:.06em;
-
-  --bgh-space-1:8px; --bgh-space-2:16px; --bgh-space-3:24px; --bgh-space-4:40px; --bgh-space-5:64px; --bgh-space-6:96px;
-  --bgh-radius:0; /* aplats droits ; boutons sans arrondi */
+  --bgh-fs-body:16px; --bgh-lh-body:1.65;
+  --bgh-lh-titre:1.06; --bgh-ls-titre:.014em;
+  --bgh-fs-capitales:12.5px; --bgh-ls-capitales:.16em;
+  --bgh-radius:0;
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bgh-bg:var(--bgh-sombre); --bgh-fg:var(--bgh-lin); --bgh-accent:var(--bgh-terre-claire); }
+  :root{ --bgh-bg:#141A16; --bgh-fg:#EEE8DA; --bgh-accent:#EEE8DA; }
 }
 body{background:var(--bgh-bg);color:var(--bgh-fg);font-family:var(--bgh-font-sans);font-weight:300;font-size:var(--bgh-fs-body);line-height:var(--bgh-lh-body)}
-.bgh-h1{font-family:var(--bgh-font-logo);font-weight:600;font-size:var(--bgh-fs-h1);line-height:var(--bgh-lh-h1)}
-.bgh-h2{font-family:var(--bgh-font-logo);font-weight:600;font-size:var(--bgh-fs-h2);line-height:var(--bgh-lh-h2)}
-.bgh-eyebrow{font-weight:400;font-size:var(--bgh-fs-eyebrow);letter-spacing:var(--bgh-ls-eyebrow);text-transform:uppercase}
-.bgh-accent{font-family:var(--bgh-font-accent);font-style:italic;font-weight:500;font-size:var(--bgh-fs-accent)}
-.bgh-btn{display:inline-block;background:var(--bgh-terre);color:#fff;font-family:var(--bgh-font-sans);font-size:13px;letter-spacing:.08em;padding:12px 20px;border:0;border-radius:var(--bgh-radius)}
-.bgh-btn--ghost{background:transparent;color:var(--bgh-fg);border:1px solid currentColor;padding:11px 20px}
+.bgh-titre{font-family:var(--bgh-font-titre);font-weight:400;line-height:var(--bgh-lh-titre);letter-spacing:var(--bgh-ls-titre)}
+.bgh-capitales{font-weight:400;font-size:var(--bgh-fs-capitales);letter-spacing:var(--bgh-ls-capitales);text-transform:uppercase}
+.bgh-btn{display:inline-block;border:1px solid var(--bgh-fg);background:transparent;color:var(--bgh-fg);font:400 12.5px/1.2 var(--bgh-font-sans);letter-spacing:.16em;text-transform:uppercase;padding:17px 30px;border-radius:var(--bgh-radius)}
+.bgh-btn--plein{background:var(--bgh-encre);border-color:var(--bgh-encre);color:var(--bgh-blanc)}

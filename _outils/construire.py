@@ -21,28 +21,28 @@ SITE = "https://belardi-golfhouse.fr"
 PAGES = [
     ("mentions-legales", "Mentions légales", "Informations légales",
      "Mentions légales de BELARDI Golf House : éditeur, hébergeur, immatriculation, garantie financière et propriété intellectuelle.",
-     "29 octobre 2026", True),
+     "4 décembre 2026", True),
     ("cgv", "Conditions générales de vente", "Réservation",
      "Conditions générales de vente des séjours golf BELARDI Golf House : réservation, paiement, annulation, assurances et droits du voyageur.",
-     "29 octobre 2026", True),
+     "4 décembre 2026", True),
     ("cgu", "Conditions générales d'utilisation", "Informations légales",
      "Conditions générales d'utilisation du site belardi-golfhouse.fr.",
-     "29 octobre 2026", True),
+     "4 décembre 2026", True),
     ("confidentialite", "Politique de confidentialité", "Vos données",
      "Comment BELARDI Golf House collecte, utilise et protège vos données personnelles, et comment exercer vos droits.",
-     "29 octobre 2026", True),
+     "4 décembre 2026", True),
     ("cookies", "Politique cookies", "Vos données",
      "Les traceurs utilisés sur belardi-golfhouse.fr : aucun cookie publicitaire ni de mesure d'audience.",
-     "29 octobre 2026", True),
+     "4 décembre 2026", True),
     ("securite", "Sécurité", "Vos données",
      "Comment BELARDI Golf House protège vos données et vos paiements, et comment reconnaître une tentative de fraude.",
-     "29 octobre 2026", True),
+     "4 décembre 2026", True),
     ("accessibilite", "Accessibilité", "Informations légales",
      "Engagement d'accessibilité numérique du site BELARDI Golf House.",
-     "29 octobre 2026", True),
+     "4 décembre 2026", True),
     ("plan-du-site", "Plan du site", "Navigation",
      "Plan du site BELARDI Golf House : toutes les pages du séjour et les informations légales.",
-     "29 octobre 2026", False),
+     "4 décembre 2026", False),
 ]
 
 # Liste latérale des documents (ordre d'affichage)
@@ -57,6 +57,7 @@ DOCS = [("mentions-legales", "footer.mentions", "Mentions légales"),
 
 POLICES = """<link rel="preload" href="/assets/fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">"""
+POLICE_TITRES = """<link rel="preload" href="/assets/fonts/italiana-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>"""
 
 STYLE_LEGAL = """<style>
   .doc-legal{padding:var(--e5) 0 var(--e6);background:var(--bg)}
@@ -108,6 +109,10 @@ STYLE_LEGAL = """<style>
   .formulaire p,.formulaire li{font-size:14.5px}
   .todo{background:rgba(160,87,58,.12);border:1px dashed rgba(160,87,58,.6);color:var(--fg);padding:0 .35rem;font-size:.92em;border-radius:0}
   .plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e4) var(--e5)}
+  /* Dans l'univers de l'accueil : titre principal en Italiana, intertitres en Jost pour rester lisibles */
+  .accueil .doc h1{font-family:var(--f-titre);font-weight:400;font-size:clamp(38px,4.6vw,58px);line-height:1.06;letter-spacing:.014em}
+  .accueil .doc h2{font-family:var(--f-sans);font-weight:400;letter-spacing:.01em;line-height:1.3}
+  .accueil .doc .plan h2{font-family:var(--f-titre);font-size:28px}
   .plan h2{margin-top:0!important}
   .plan ul{list-style:none;padding:0}
   @media(max-width:900px){
@@ -172,7 +177,9 @@ def tete_html(slug, titre, desc):
 {icones}
 
 {POLICES}
+{POLICE_TITRES}
 <link rel="stylesheet" href="/assets/css/belardi.css">
+<link rel="stylesheet" href="/assets/css/style-maison.css">
 {STYLE_LEGAL}
 </head>"""
 
@@ -202,7 +209,7 @@ def page_legale(slug, titre, surtitre, desc, maj, avec_sommaire):
         for s, k, lib in DOCS)
     som = sommaire(corps) if avec_sommaire else ""
     return f"""{tete_html(slug, titre, desc)}
-<body>
+<body class="accueil">
 
 {entete_sous_page()}
 
@@ -270,10 +277,14 @@ if __name__ == "__main__":
     for slug, *meta in PAGES:
         d = RACINE / slug
         d.mkdir(exist_ok=True)
-        (d / "index.html").write_text(page_legale(slug, *meta), encoding="utf-8")
+        page = re.sub(r"[ \t]+\n", "\n", page_legale(slug, *meta))  # pas d'espaces en fin de ligne
+        (d / "index.html").write_text(page, encoding="utf-8")
     legales = {s for s, *_ in PAGES}
-    for page in [RACINE / "index.html", *RACINE.glob("*/index.html")]:
-        if page.parent.name not in legales:
+    # L'Étude 2027 garde son pied de page réduit (questionnaire sans menu ni pied complet)
+    a_part = {"etude"}
+    pages = [RACINE / "index.html", RACINE / "404.html", *RACINE.glob("*/index.html"), *RACINE.glob("parcours/*/index.html")]
+    for page in pages:
+        if page.exists() and page.parent.name not in legales | a_part:
             synchroniser(page)
     sitemap()
     print("Pages légales générées :", ", ".join(sorted(legales)))

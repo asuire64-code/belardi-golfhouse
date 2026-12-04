@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Le programme — BELARDI Golf House</title>
-<meta name="description" content="Une semaine type à la BELARDI Golf House, jour par jour : bilan avec le pro, petit jeu face à l'océan, journée découverte, parcours de la Côte Basque et dîners à la maison.">
+<title>Programme d'une semaine de golf au Pays Basque — BELARDI Golf House</title>
+<meta name="description" content="Une semaine type à la BELARDI Golf House, jour par jour : bilan avec le pro, petit jeu face à l'océan, journée découverte, parcours de la Côte basque et dîners à la maison.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://belardi-golfhouse.fr/programme/">
 
@@ -49,8 +49,8 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="BELARDI Golf House">
 <meta property="og:url" content="https://belardi-golfhouse.fr/programme/">
-<meta property="og:title" content="Le programme — BELARDI Golf House">
-<meta property="og:description" content="Une semaine type à la BELARDI Golf House, jour par jour : bilan avec le pro, petit jeu face à l'océan, journée découverte, parcours de la Côte Basque et dîners à la maison.">
+<meta property="og:title" content="Programme d'une semaine de golf au Pays Basque — BELARDI Golf House">
+<meta property="og:description" content="Une semaine type à la BELARDI Golf House, jour par jour : bilan avec le pro, petit jeu face à l'océan, journée découverte, parcours de la Côte basque et dîners à la maison.">
 <meta property="og:image" content="https://belardi-golfhouse.fr/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -69,7 +69,7 @@
 
 <!-- Programme type, repris du programme écrit par le fondateur. Photos : assets/images/programme/CREDITS.md -->
 
-<input type="checkbox" id="menu" class="burger-ctrl" aria-label="Afficher le menu">
+<input type="checkbox" id="menu" class="burger-ctrl" data-i18n-aria="burger.aria" aria-label="Ouvrir le menu">
 
 <header class="entete">
   <div class="wrap">
@@ -85,7 +85,7 @@
       <div class="nav-liens">
         <span class="nav-pilule" aria-hidden="true"></span>
         <a href="/" data-i18n="nav.accueil">Accueil</a>
-        <a href="/programme/" data-i18n="nav.programme">Programme</a>
+        <a href="/programme/" aria-current="page" data-i18n="nav.programme">Programme</a>
         <a href="/parcours/" data-i18n="nav.parcours">Parcours</a>
         <a href="/#origines" data-i18n="nav.apropos">À propos</a>
         <a href="/pricing/" data-i18n="nav.tarifs">Tarifs</a>
@@ -112,10 +112,10 @@
             Español</button></li>
         </ul>
       </div>
-      <a href="/contact/" class="cta" data-i18n="nav.reserver">Réserver</a>
+      <a href="/contact/" class="cta" data-i18n="nav.reserver">Demander les dates</a>
     </div>
 
-    <label class="burger" for="menu" data-i18n-aria="burger.aria" aria-label="Ouvrir le menu"><i></i><i></i></label>
+    <label class="burger" for="menu" aria-hidden="true"><i></i><i></i></label>
   </div>
 </header>
 
@@ -126,7 +126,7 @@
   <a href="/#origines" data-i18n="nav.apropos" onclick="document.getElementById('menu').checked=false">À propos</a>
   <a href="/pricing/" data-i18n="nav.tarifs" onclick="document.getElementById('menu').checked=false">Tarifs</a>
   <a href="/contact/" data-i18n="nav.contact" onclick="document.getElementById('menu').checked=false">Contact</a>
-  <a href="/contact/" class="menu-mobile-cta" data-i18n="nav.reserver" onclick="document.getElementById('menu').checked=false">Réserver</a>
+  <a href="/contact/" class="menu-mobile-cta" data-i18n="nav.reserver" onclick="document.getElementById('menu').checked=false">Demander les dates</a>
   <div class="langues" role="group" aria-label="Choix de la langue">
     <button type="button" data-lang="fr"><svg class="flag" aria-hidden="true" viewBox="0 0 24 16"><rect width="24" height="16" fill="#fff"/><rect width="8" height="16" fill="#002654"/><rect x="16" width="8" height="16" fill="#CE1126"/></svg>FR</button><span class="sep">·</span>
     <button type="button" data-lang="en"><svg class="flag" aria-hidden="true" viewBox="0 0 24 16"><rect width="24" height="16" fill="#012169"/><path d="M0 0L24 16M24 0L0 16" stroke="#fff" stroke-width="3"/><path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.4"/><path d="M12 0V16M0 8H24" stroke="#fff" stroke-width="5"/><path d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="2.6"/></svg>EN</button><span class="sep">·</span>
@@ -168,8 +168,8 @@
       <article class="pg-carte" aria-labelledby="pg-j1-titre">
         <div class="pg-carte-photo">
           <img src="/assets/images/accueil/bidart-falaises-900.webp" srcset="/assets/images/accueil/bidart-falaises-900.webp 900w, /assets/images/accueil/bidart-falaises-1400.webp 1400w" sizes="(max-width: 760px) 100vw, 46vw"
-               width="1400" height="788" loading="lazy" decoding="async" style="--pos:70% 50%"
-               data-i18n-alt="pg.j1.alt" alt="Une maison basque au sommet des falaises de Bidart, au-dessus de l'océan">
+               width="1400" height="788" loading="lazy" decoding="async" style="--pos:12% 60%"
+               data-i18n-alt="pg.j1.alt" alt="Les falaises de Bidart et la plage, au-dessus de l'océan">
         </div>
         <div class="pg-carte-texte">
           <p class="pg-num"><span class="pg-num-mot" data-i18n="jour.label">Jour</span><span class="pg-num-chiffre">01</span></p>
@@ -186,9 +186,9 @@
     <li class="pg-jour" style="--i:1" data-revele>
       <article class="pg-carte" aria-labelledby="pg-j2-titre">
         <div class="pg-carte-photo">
-          <img src="/assets/images/programme/practice-balles-aube-900.webp" srcset="/assets/images/programme/practice-balles-aube-900.webp 900w, /assets/images/programme/practice-balles-aube-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 46vw"
-               width="900" height="1125" loading="lazy" decoding="async" style="--pos:50% 60%"
-               data-i18n-alt="pg.j2.alt" alt="Une pyramide de balles de practice au lever du soleil">
+          <img src="/assets/images/parcours/photos/chiberta-3-900.webp" srcset="/assets/images/parcours/photos/chiberta-3-900.webp 900w, /assets/images/parcours/photos/chiberta-3-1600.webp 1280w" sizes="(max-width: 760px) 100vw, 46vw"
+               width="1280" height="960" loading="lazy" decoding="async" style="--pos:50% 55%"
+               data-i18n-alt="pg.j2.alt" alt="Le golf de Chiberta entre les dunes, à Anglet">
         </div>
         <div class="pg-carte-texte">
           <p class="pg-num"><span class="pg-num-mot" data-i18n="jour.label">Jour</span><span class="pg-num-chiffre">02</span></p>
@@ -206,9 +206,9 @@
     <li class="pg-jour" style="--i:2" data-revele>
       <article class="pg-carte" aria-labelledby="pg-j3-titre">
         <div class="pg-carte-photo">
-          <img src="/assets/images/programme/petit-jeu-chip-900.webp" srcset="/assets/images/programme/petit-jeu-chip-900.webp 900w, /assets/images/programme/petit-jeu-chip-1400.webp 1400w" sizes="(max-width: 760px) 100vw, 46vw"
-               width="900" height="1125" loading="lazy" decoding="async" style="--pos:50% 22%"
-               data-i18n-alt="pg.j3.alt" alt="Un golfeur joue un chip près du green">
+          <img src="/assets/images/parcours/photos/ilbarritz-2-900.webp" srcset="/assets/images/parcours/photos/ilbarritz-2-900.webp 900w, /assets/images/parcours/photos/ilbarritz-2-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 46vw"
+               width="1600" height="1200" loading="lazy" decoding="async" style="--pos:35% 60%"
+               data-i18n-alt="pg.j3.alt" alt="Le golf d'Ilbarritz face à l'océan, Bidart au fond">
         </div>
         <div class="pg-carte-texte">
           <p class="pg-num"><span class="pg-num-mot" data-i18n="jour.label">Jour</span><span class="pg-num-chiffre">03</span></p>
@@ -233,11 +233,12 @@
         <div class="pg-carte-texte">
           <p class="pg-num"><span class="pg-num-mot" data-i18n="jour.label">Jour</span><span class="pg-num-chiffre">04</span></p>
           <h3 id="pg-j4-titre" data-i18n="pg.j4.t">Journée découverte</h3>
-          <p class="pg-lieu"><span class="notranslate" translate="no" data-i18n="pg.j4.lieu">Libre · Côte Basque</span></p>
+          <p class="pg-lieu"><span class="notranslate" translate="no" data-i18n="pg.j4.lieu">Libre · Côte basque</span></p>
           <p class="pg-chapeau" data-i18n="pg.j4.chapeau">Une pause au milieu de la semaine, pour voir le Pays Basque autrement.</p>
           <dl class="pg-moments">
             <div><dt data-i18n="pg.m.journee">Journée</dt><dd data-i18n="pg.j4.journee">Au choix : initiation au surf, randonnée à la Rhune, visite de Saint-Jean-de-Luz ou de San Sebastián.</dd></div>
             <div><dt data-i18n="pg.m.fin">Fin de journée</dt><dd data-i18n="pg.j4.fin">Séance de putting facultative avec le pro.</dd></div>
+            <div><dt data-i18n="pg.m.formule">Selon la formule</dt><dd data-i18n="pg.j4.formule">Journée encadrée en Signature et Prestige ; libre en Essentiel.</dd></div>
           </dl>
         </div>
       </article>
@@ -272,7 +273,7 @@
         <div class="pg-carte-texte">
           <p class="pg-num"><span class="pg-num-mot" data-i18n="jour.label">Jour</span><span class="pg-num-chiffre">06</span></p>
           <h3 id="pg-j6-titre" data-i18n="pg.j6.t">Le parcours final</h3>
-          <p class="pg-lieu"><span class="notranslate" translate="no" data-i18n="pg.j6.lieu">Golf d'Arcangues</span></p>
+          <p class="pg-lieu"><span class="notranslate" translate="no" data-i18n="pg.j6.lieu">Golf d'Arcangues · Arcangues</span></p>
           <p class="pg-chapeau" data-i18n="pg.j6.chapeau">Tout ce que vous avez travaillé, sur un dernier 18 trous.</p>
           <dl class="pg-moments">
             <div><dt data-i18n="pg.m.matin">Matin</dt><dd data-i18n="pg.j6.matin">18 trous en conditions réelles, face aux Pyrénées.</dd></div>
@@ -303,6 +304,8 @@
     </li>
   </ol>
   <p class="pg-jours-note" data-i18n="pg.jours.note">Programme type : l'ordre des parcours et des activités s'adapte à la météo et au niveau du groupe.</p>
+  <p class="pg-jours-note" data-i18n="pg.jours.formules">Selon la formule, la semaine compte quatre, cinq ou six parcours. L'Essentiel comprend quatre dîners et laisse le jour 4 libre ; Signature et Prestige comprennent la pension complète et la journée découverte encadrée.</p>
+  <p class="pg-jours-note pg-credits"><span data-i18n="pg.credits">Photos des jours 2 et 3 :</span> Thomon, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Vue_du_golf_de_Chiberta.jpg" rel="noopener" target="_blank">Wikimedia Commons</a> · <a href="https://commons.wikimedia.org/wiki/File:Golf_d%27Ilbarritz_2018.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></p>
 </section>
 
 <section class="pg-inclus" aria-labelledby="pg-inclus-titre">
@@ -312,10 +315,11 @@
       <ul>
         <li data-i18n="pg.inclus.1">Transferts depuis l'aéroport ou la gare de Biarritz, et vers les golfs</li>
         <li data-i18n="pg.inclus.2">Six nuits à la maison</li>
-        <li data-i18n="pg.inclus.3">Repas et table basque, selon la formule</li>
-        <li data-i18n="pg.inclus.4">Green fees sur 4 à 6 parcours</li>
+        <li data-i18n="pg.inclus.3">Petits-déjeuners et quatre dîners en Essentiel ; pension complète, vins compris, en Signature et Prestige</li>
+        <li data-i18n="pg.inclus.4">Green fees sur quatre, cinq ou six parcours, selon la formule</li>
         <li data-i18n="pg.inclus.5">Coaching par un professionnel, analyse vidéo et plan de progression écrit</li>
       </ul>
+      <p class="pg-precision"><span data-i18n="pg.prix">À partir de 2 490 € par personne.</span> <span data-i18n="pg.niveau">Pour golfeurs autonomes sur 18 trous, index 36 ou moins.</span></p>
       <a class="lien" href="/pricing/" data-i18n="pg.inclus.lien">Comparer les formules</a>
     </div>
   </div>
@@ -325,18 +329,28 @@
   <div class="conteneur grille">
     <figure class="pg-fin-photo" data-revele>
       <div class="cadre">
-        <img src="/assets/images/accueil/golf-marche-green-900.webp"
-             srcset="/assets/images/accueil/golf-marche-green-900.webp 900w, /assets/images/accueil/golf-marche-green-1400.webp 1400w"
-             sizes="(max-width: 760px) 78vw, 34vw" width="1400" height="1505" loading="lazy" decoding="async"
-             data-i18n-alt="pg.fin.alt" alt="Un golfeur marche vers un green, son sac sur l'épaule, le drapeau blanc planté au centre">
+        <img src="/assets/images/programme/petit-jeu-chip-900.webp"
+             srcset="/assets/images/programme/petit-jeu-chip-900.webp 900w, /assets/images/programme/petit-jeu-chip-1400.webp 1400w"
+             sizes="(max-width: 760px) 78vw, 34vw" width="900" height="1125" loading="lazy" decoding="async"
+             data-i18n-alt="pg.fin.alt" alt="Un golfeur joue un chip près du green">
       </div>
     </figure>
     <div class="pg-fin-texte" data-revele style="--d:140ms">
-      <h2 id="pg-fin-titre" class="titre" data-i18n="pg.fin.h2">Réservez votre semaine.</h2>
-      <p class="texte" data-i18n="pg.fin.p">Six golfeurs au plus par semaine. Écrivez-nous pour connaître les prochaines dates.</p>
+      <h2 id="pg-fin-titre" class="titre" data-i18n="attente.h2">Les premières semaines ouvrent en 2027.</h2>
+      <p class="texte" data-i18n="attente.p">Six places par semaine. Laissez votre e-mail : vous recevrez les dates avant leur publication.</p>
+      <form class="pg-fin-form" data-envoi="attente">
+        <label class="sr-only" for="pg-attente-email" data-i18n="attente.label">Votre adresse e-mail</label>
+        <div class="form-ligne">
+          <input id="pg-attente-email" type="email" name="email" autocomplete="email" required data-i18n-placeholder="attente.ph" placeholder="Votre adresse e-mail">
+          <button type="submit" data-i18n="attente.bouton">Être prévenu</button>
+        </div>
+        <div class="piege" hidden><label for="pg-attente-site">Site web</label><input id="pg-attente-site" type="text" name="site_web" tabindex="-1" autocomplete="off"></div>
+        <p class="form-note"><span data-i18n="attente.note">Un seul e-mail, à l'ouverture des dates. Désinscription sur simple demande.</span> <a href="/confidentialite/" data-i18n="attente.note.lien">Confidentialité</a></p>
+        <p class="form-etat" role="status" aria-live="polite"></p>
+      </form>
       <div class="actions">
-        <a class="bouton" href="/contact/" data-i18n="hero.cta1">Demander les prochaines dates</a>
         <a class="lien" href="/pricing/" data-i18n="pg.fin.tarifs">Voir les tarifs</a>
+        <a class="lien" href="/contact/" data-i18n="attente.contact">Une question ? Écrivez-nous</a>
       </div>
     </div>
   </div>
@@ -353,15 +367,15 @@
           <b>Belardi</b>
           <span class="gh">GOLF HOUSE</span>
         </a>
-        <p class="pied-baseline" data-i18n="footer.accroche">Une semaine de golf tout compris sur la Côte basque, en petit groupe de six golfeurs.</p>
-        <a class="pied-cta" href="/contact/" data-i18n="footer.cta">Demander les prochaines dates</a>
+        <p class="pied-baseline" data-i18n="footer.accroche">Une semaine de golf tout compris sur la Côte basque, jusqu'à six golfeurs.</p>
+        <a class="pied-cta" href="/contact/" data-i18n="footer.cta">Demander les dates</a>
       </div>
 
       <nav class="pied-nav" data-i18n-aria="footer.nav.aria" aria-label="Plan du pied de page">
         <div class="pied-col">
           <p class="pied-titre" data-i18n="footer.col.sejour">Le séjour</p>
           <ul>
-            <li><a href="/programme/" data-i18n="footer.programme">Le programme</a></li>
+            <li><a href="/programme/" aria-current="page" data-i18n="footer.programme">Le programme</a></li>
             <li><a href="/parcours/" data-i18n="footer.parcours">Les parcours</a></li>
             <li><a href="/pricing/" data-i18n="footer.tarifs">Tarifs</a></li>
           </ul>
@@ -371,6 +385,7 @@
           <ul>
             <li><a href="/#concept" data-i18n="footer.concept">Le concept</a></li>
             <li><a href="/#origines" data-i18n="footer.origines">Nos origines</a></li>
+            <li><a href="/#questions" data-i18n="footer.faq">Questions fréquentes</a></li>
             <li><a href="/contact/" data-i18n="footer.contact">Contact</a></li>
             <li><a href="/plan-du-site/" data-i18n="footer.plan">Plan du site</a></li>
           </ul>
@@ -471,6 +486,7 @@
 })();
 </script>
 <script>window.BELARDI_PAGE = "programme";</script>
+<script src="/assets/js/formulaires.js" defer></script>
 <script src="/assets/js/i18n.js" defer></script>
 </body>
 </html>
