@@ -1,20 +1,24 @@
 # Images de la section Parcours
 
-## Vues aériennes (`vues/`)
+## Vues aériennes (`vues/`) et survols vidéo (`/assets/videos/parcours/`)
 
 Orthophotographies de l'IGN, service WMTS de la Géoplateforme (couche
 `ORTHOIMAGERY.ORTHOPHOTOS`), sous **Licence Ouverte Etalab 2.0** : réutilisation
 libre, y compris commerciale, avec mention de la source.
 Mention affichée sur les pages : « © IGN – Géoplateforme, orthophotographies ».
 
-Les tuiles ont été assemblées en images fixes (script `.impeccable/tmp/aerien.js`, non publié) :
+- `vues/<parcours>-carte-900.webp` : la carte de la page /parcours/ (niveau 17) ;
+- `vues/cote-chiberta-*.webp` : l'ouverture de la page /parcours/ ;
+- `/assets/videos/parcours/<parcours>-bureau.mp4` (1920 × 1080) et `-mobile.mp4` (720 × 1280) :
+  le survol de chaque fiche, zoom continu de la côte (largeur de vue 90 km, 50 km sur mobile)
+  jusqu'au parcours (environ 1,8 km), 7 secondes ;
+- `-fin-bureau.webp` / `-fin-mobile.webp` : la dernière image, nette, affichée à l'arrivée et
+  quand la vidéo ne se lance pas ; `cote-debut-*.webp` : la première image, commune à tous.
 
-- `<parcours>-carte-900.webp` : la carte de la page /parcours/ (niveau 17) ;
-- `<parcours>/z12.webp` à `z18.webp` : les sept niveaux de la descente vue du ciel ;
-- `cote-chiberta-*.webp` : l'ouverture de la page /parcours/.
-
-Au large, hors de la couverture des orthophotos, la mer des niveaux 13 à 16 est
-complétée par l'image du niveau 12, mise à la même teinte.
+Les vidéos sont calculées image par image à partir des tuiles (niveaux 10 à 18), avec
+un fondu entre niveaux, un léger voile d'altitude et un vignetage. Au large, hors de la
+couverture des orthophotos, la mer est complétée par le niveau inférieur, mis à la même
+teinte. Les sept vues fixes empilées de l'ancienne descente ont été retirées en décembre 2026.
 
 ## Photos des parcours (`photos/`)
 
@@ -43,9 +47,9 @@ l'image, sur la page du parcours.
 | `seignosse-1-*` | Club-house et golf de Seignosse | Seignossetourism | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Le_golf_de_Seignosse.jpg |
 | `seignosse-2-*` | Fairway de Seignosse | KaiKemmann | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Seignosse_golf_course,_France.jpg |
 
-Aucune photo libre de droits trouvée pour Hossegor, Makila, Epherra et Chantaco :
-leurs pages montrent seulement les vues du ciel. Les photos des sites des clubs ne
-sont pas reprises sans leur accord.
+Aucune photo libre de droits trouvée pour Hossegor, Makila, Epherra et Chantaco, ni de photo
+récente pour la Nivelle (recherche Wikimedia Commons, décembre 2026) : leurs pages montrent le
+survol sans galerie. Les photos des sites des clubs ne sont pas reprises sans leur accord.
 
 ## Anciennes photos d'illustration
 

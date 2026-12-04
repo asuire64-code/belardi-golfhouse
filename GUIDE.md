@@ -16,7 +16,7 @@ Chaque dossier ci-dessous contient un `index.html` = une page du site.
 | `index.html` | `/` (accueil) | Le séjour en bref, le concept, la méthode, les origines, le prix d'appel, les questions fréquentes, la liste d'attente 2027 |
 | `programme/` | `/programme/` | La semaine jour par jour, ce qui est compris, la liste d'attente |
 | `parcours/` | `/parcours/` | Les dix golfs vus du ciel (rail défilant) |
-| `parcours/<golf>/` | `/parcours/chiberta/`, etc. | Une fiche par golf : descente vue du ciel, fiche technique, photos |
+| `parcours/<golf>/` | `/parcours/chiberta/`, etc. | Une fiche par golf : survol vidéo de la côte au parcours, fiche technique, galerie de photos |
 | `pricing/` | `/pricing/` | Les trois formules et leurs prix, les groupes, la liste d'attente |
 | `contact/` | `/contact/` | Le formulaire de contact (il ouvre la messagerie du visiteur) |
 | `404.html` | toute adresse inconnue | Page « introuvable » avec des liens de retour |
@@ -35,7 +35,8 @@ Chaque dossier ci-dessous contient un `index.html` = une page du site.
 | `assets/css/style-programme.css`, `style-tarifs.css`, `style-parcours.css` | Les styles propres à chaque page |
 | `assets/js/i18n.js` | Les traductions FR / EN / ES et le menu de langue (voir section 4) |
 | `assets/js/formulaires.js` | L'envoi de la liste d'attente « Être prévenu des dates » par FormSubmit (voir section 5) |
-| `assets/js/parcours.js` | Le rail des golfs et la descente vue du ciel |
+| `assets/js/parcours.js` | Le rail des golfs, le survol vidéo des fiches et leur galerie de photos |
+| `assets/videos/parcours/` | Les vidéos de survol (bureau et mobile) et leurs images de début et de fin |
 | `assets/images/` | Les photos, rangées par page, chacune avec un `CREDITS.md` (source et licence) |
 | `assets/fonts/` | Les polices hébergées sur le site (Italiana, Jost, Playfair Display, Cormorant Garamond) et `fonts.css` qui les déclare |
 | `assets/brand/` | La charte graphique : `CHARTE.md` (règles écrites), `tokens.css` (couleurs et polices en variables), `motif-b.svg` |

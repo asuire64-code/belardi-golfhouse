@@ -106,71 +106,66 @@
 .accueil .pv-notes{max-width:var(--large);margin:clamp(40px,5vw,64px) auto var(--ecart);padding-inline:var(--marge);display:grid;gap:10px;font-size:13.5px;line-height:1.6;color:var(--encre-douce)}
 .accueil .pv-notes a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 
-/* ================================ Page de détail : la descente vue du ciel ================================ */
-/* La scène commence sous l'en-tête : celui-ci s'efface pendant la descente */
+/* ================================ Page de détail : le survol vu du ciel ================================ */
+/* Une vidéo de zoom continu (orthophotos IGN), de la côte basque au parcours. Sans script, en
+   mouvement réduit ou en économie de données, l'image finale, nette, tient lieu de survol. */
 .accueil .pv-vol{position:relative;margin-top:calc(-1 * var(--h-entete-reelle));background:var(--nuit);color:var(--ivoire)}
-.accueil .pv-vol-scene{position:relative;height:100svh;min-height:520px;overflow:hidden;isolation:isolate;perspective:1100px;perspective-origin:50% 40%}
-.accueil .pv-vol-plan{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 55%}
-.accueil .pv-vol-couche{
-  --cote:calc(max(100vw,100svh) * 1.3);
-  position:absolute;left:50%;top:50%;width:var(--cote);height:var(--cote);max-width:none;object-fit:cover;
-  translate:-50% -50%;transform-origin:50% 50%;backface-visibility:hidden;
-}
-/* Sans script : une seule vue, celle du parcours entier */
-.accueil .pv-vol-couche:not([data-z="16"]){display:none}
-.accueil .pv-vol-couche[data-z="16"]{width:max(100vw,100svh);height:max(100vw,100svh)}
-/* Avec script et mouvement : toutes les couches, chacune plus fine que la précédente, au bord adouci */
-.pv-js .accueil .pv-vol.est-anime .pv-vol-couche{display:block;width:var(--cote);height:var(--cote);will-change:transform,opacity}
-.pv-js .accueil .pv-vol.est-anime .pv-vol-couche:not([data-z="12"]){
-  -webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);
-}
-/* Brume d'altitude, vignette et fine trame : l'impression de regarder par un hublot */
+.accueil .pv-vol-scene{position:relative;height:100svh;min-height:560px;overflow:hidden;isolation:isolate}
+.accueil .pv-film,.accueil .pv-film-fin,.accueil .pv-film-fin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.accueil .pv-film{display:none}
+.accueil .pv-vol.est-anime .pv-film{display:block}
+.accueil .pv-vol.est-anime .pv-film-fin{opacity:0;transition:opacity .9s ease}
+.accueil .pv-vol.est-anime.est-fini .pv-film-fin{opacity:1}
+/* Voile discret : le tableau de bord reste lisible en haut et en bas, le centre reste net */
 .accueil .pv-vol-voile{position:absolute;inset:0;pointer-events:none;z-index:1;
   background:
-    radial-gradient(ellipse 75% 70% at 50% 52%,rgba(10,14,12,0) 52%,rgba(10,14,12,.62) 100%),
-    linear-gradient(to bottom,rgba(10,14,12,calc(.15 + var(--brume,0) * .6)) 0%,rgba(10,14,12,0) 38%),
-    linear-gradient(to top,rgba(10,14,12,.6) 0%,rgba(10,14,12,0) 34%);
+    linear-gradient(to bottom,rgba(10,14,12,.46) 0%,rgba(10,14,12,0) 28%),
+    linear-gradient(to top,rgba(10,14,12,.66) 0%,rgba(10,14,12,0) 40%);
 }
 
 /* Le tableau de bord */
-.accueil .pv-hud{position:absolute;inset:0;z-index:2;pointer-events:none;padding:calc(var(--h-entete-reelle) + 22px) var(--marge) clamp(26px,4vh,44px);transition:padding-top .6s var(--sortie)}
-html.pv-en-vol .accueil .pv-hud{padding-top:26px}
-.accueil .pv-hud a{pointer-events:auto}
+.accueil .pv-hud{position:absolute;inset:0;z-index:2;pointer-events:none;padding:calc(var(--h-entete-reelle) + 22px) var(--marge) clamp(26px,4vh,44px)}
+.accueil .pv-hud a,.accueil .pv-hud button{pointer-events:auto}
+/* Lisibles sur une image claire (sable, toits) sans assombrir la vue */
+.accueil .pv-hud .pv-hud-txt,.accueil .pv-vol h1{text-shadow:0 1px 14px rgba(10,14,12,.72),0 0 2px rgba(10,14,12,.5)}
 .accueil .pv-hud-haut{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
 .accueil .pv-retour{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--hud-trait);color:var(--hud);background:rgba(10,14,12,.25);transition:border-color .3s ease,background-color .3s ease}
 .accueil .pv-retour:hover{border-color:var(--ivoire);background:rgba(10,14,12,.5)}
 .accueil .pv-hud-source{display:grid;gap:6px;justify-items:end;text-align:right}
 .accueil .pv-hud-source .pv-hud-txt:last-child{color:var(--hud-doux)}
 
-.accueil .pv-visee{position:absolute;left:50%;top:52%;width:var(--visee,52vmin);aspect-ratio:1;translate:-50% -50%;pointer-events:none}
-.accueil .pv-visee svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.accueil .pv-visee-anneau{transform-origin:50% 50%}
-
-.accueil .pv-echelle-alt{position:absolute;left:var(--marge);top:50%;translate:0 -50%;height:34vh;width:44px;overflow:hidden;
-  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 78%,transparent)}
-.accueil .pv-echelle-alt i{position:absolute;left:0;right:0;top:0;height:400%;transform:translateY(calc(var(--descente,0) * -75%));
-  background:repeating-linear-gradient(to bottom,var(--hud-trait) 0 1px,transparent 1px 12px),repeating-linear-gradient(to bottom,var(--hud) 0 1px,transparent 1px 60px);
-  background-size:14px 100%,28px 100%;background-repeat:repeat-y}
-
 .accueil .pv-hud-bas{position:absolute;left:var(--marge);right:var(--marge);bottom:clamp(26px,4vh,44px);display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
 .accueil .pv-vol h1{font-size:clamp(38px,5vw,80px);line-height:1.03;max-width:12ch;color:var(--ivoire);text-wrap:balance;text-shadow:0 2px 26px rgba(10,14,12,.5)}
-.accueil .pv-vol h1.pv-titre-long{font-size:clamp(30px,calc(5.5vw - 24px),64px)} /* nom sur deux lignes : reste hors de la visée */
+.accueil .pv-vol h1.pv-titre-long{font-size:clamp(30px,calc(5.5vw - 24px),64px)} /* nom sur deux lignes : garde l'équilibre du bas d'écran */
 .accueil .pv-vol-lieu{margin-top:12px}
 .accueil .pv-mesures{display:grid;grid-template-columns:auto auto;gap:8px 18px;align-items:baseline;min-width:250px}
 .accueil .pv-mesures dt{color:var(--hud-doux)}
 .accueil .pv-mesures dd{margin:0;text-align:right}
 .accueil .pv-mesures .pv-regle{grid-column:1 / -1;display:flex;align-items:center;gap:12px;justify-content:flex-end;margin-top:6px}
-.accueil .pv-regle i{display:block;width:120px;height:8px;border:1px solid var(--hud);border-top:0}
-.accueil .pv-vol:not(.est-anime) .pv-indice,.accueil .pv-vol:not(.est-anime) .pv-echelle-alt{display:none}
-.accueil .pv-indice{position:absolute;left:50%;bottom:clamp(200px,26vh,260px);translate:-50% 0;display:grid;justify-items:center;gap:12px;opacity:calc(1 - var(--descente,0) * 12);transition:opacity .3s ease}
+.accueil .pv-regle i{display:block;width:120px;height:8px;border:1px solid var(--hud);border-top:0;transition:width .2s linear}
+
+/* Revoir le survol : apparaît à l'arrivée, ou à la place de la lecture automatique refusée */
+.accueil .pv-revoir{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:10px 14px;border:1px solid var(--hud-trait);background:rgba(10,14,12,.25);color:var(--hud);cursor:pointer;transition:border-color .3s ease,background-color .3s ease}
+.accueil .pv-revoir:hover{border-color:var(--ivoire);background:rgba(10,14,12,.5)}
+.accueil .pv-revoir:focus-visible,.accueil .pv-retour:focus-visible,.accueil .pv-passer:focus-visible,.accueil .pv-indice:focus-visible{outline:1px solid var(--ivoire);outline-offset:4px}
+.accueil .pv-revoir svg{width:14px;height:14px;flex:none}
+.accueil .pv-revoir[hidden]{display:none}
+
+/* Invitation à descendre vers la fiche, une fois arrivé */
+.accueil .pv-indice{position:absolute;left:50%;bottom:clamp(200px,26vh,260px);translate:-50% 0;display:grid;justify-items:center;gap:12px;color:var(--hud);opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s linear .8s}
+.accueil .pv-vol:not(.est-anime) .pv-indice,.accueil .pv-vol.est-fini .pv-indice{opacity:1;visibility:visible;transition:opacity .8s ease}
 .accueil .pv-indice .pv-indice-trait{display:block;width:1px;height:42px;background:linear-gradient(to bottom,var(--hud),transparent)}
 
-/* La scène se fige pendant la descente (avec script et mouvement autorisé) */
-.pv-js .accueil .pv-vol.est-anime{height:340svh}
-.pv-js .accueil .pv-vol.est-anime .pv-vol-scene{position:sticky;top:0}
-.accueil .entete{transition:transform .6s var(--sortie)}
-html.pv-en-vol .accueil .entete{transform:translateY(-100%)}
-html.pv-en-vol .accueil .entete:focus-within{transform:none}
+/* Passer le survol : visible seulement pendant le vol */
+.accueil .pv-passer{position:absolute;right:var(--marge);top:calc(var(--h-entete-reelle) + 86px);padding:9px 13px;border:1px solid var(--hud-trait);color:var(--hud);background:rgba(10,14,12,.25);transition:border-color .3s ease,background-color .3s ease,opacity .5s ease}
+.accueil .pv-passer:hover{border-color:var(--ivoire);background:rgba(10,14,12,.5)}
+.accueil .pv-vol:not(.est-anime) .pv-passer,.accueil .pv-vol.est-fini .pv-passer{display:none}
+
+/* Arrivée : le nom du parcours se pose quand la caméra se stabilise */
+@media (prefers-reduced-motion: no-preference){
+  .accueil .pv-vol.est-anime .pv-hud-bas > div{transition:opacity 1.2s ease,transform 1.4s var(--sortie)}
+  .accueil .pv-vol.est-anime:not(.est-arrive) .pv-hud-bas > div{opacity:0;transform:translateY(18px)}
+}
 
 /* ================================ Page de détail : la fiche ================================ */
 .accueil .pv-fiche .grille{align-items:start}
@@ -194,19 +189,49 @@ html.pv-en-vol .accueil .entete:focus-within{transform:none}
 .accueil .pv-images-tete{align-items:end;margin-bottom:clamp(28px,3.4vw,44px)}
 .accueil .pv-images-tete .titre{grid-column:1 / span 7}
 .accueil .pv-images-tete .texte{grid-column:8 / span 5;max-width:38ch}
-.accueil .pv-bande{
-  --bord-gauche:max(var(--marge),calc((100vw - var(--large)) / 2 + var(--marge)));
-  list-style:none;display:flex;gap:clamp(12px,1.4vw,20px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
-  padding:0 var(--bord-gauche) 18px;scroll-padding-inline:var(--bord-gauche);scrollbar-width:thin;scrollbar-color:var(--filet) transparent;
-}
-.accueil .pv-bande li{flex:0 0 auto;scroll-snap-align:start}
-.accueil .pv-bande figure{margin:0}
-.accueil .pv-bande .cadre{height:clamp(300px,52vh,520px);background:#C9C3B8}
-.accueil .pv-bande img{width:auto;height:100%;object-fit:cover}
-.accueil .pv-bande .pv-bande-carre img{aspect-ratio:1}
-.accueil .pv-bande figcaption{margin-top:12px;max-width:44ch;font-size:14px;line-height:1.5;color:var(--encre-douce)}
-.accueil .pv-bande figcaption b{display:block;font-weight:400;color:var(--encre)}
-.accueil .pv-bande figcaption a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+/* Galerie : une photo à la fois, défilement aimanté, flèches et compteur ; un clic agrandit */
+.accueil .pv-galerie{--bord:max(var(--marge),calc((100vw - var(--large)) / 2 + var(--marge)))}
+.accueil .pv-galerie-piste{list-style:none;margin:0;display:flex;gap:clamp(16px,2vw,32px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:0 var(--bord) 6px;scroll-padding-inline:var(--bord);scrollbar-width:none}
+.accueil .pv-galerie-piste::-webkit-scrollbar{display:none}
+.accueil .pv-galerie-piste:focus-visible{outline:1px solid var(--encre);outline-offset:6px}
+.accueil .pv-galerie-item{flex:0 0 min(62vw,820px,80vh);scroll-snap-align:start}
+.accueil .pv-galerie--seule .pv-galerie-item{flex-basis:min(100%,980px,96vh)}
+.accueil .pv-galerie-item figure{margin:0}
+.accueil .pv-galerie-ouvrir{display:block;width:100%;aspect-ratio:4 / 3;padding:0;border:0;overflow:hidden;background:#C9C3B8;cursor:zoom-in}
+.accueil .pv-galerie-ouvrir img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--sortie)}
+.accueil .pv-galerie-ouvrir:hover img{transform:scale(1.035)}
+.accueil .pv-galerie-ouvrir:focus-visible{outline:1px solid var(--encre);outline-offset:4px}
+.accueil .pv-galerie figcaption{display:grid;gap:6px;margin-top:16px;max-width:54ch}
+.accueil .pv-galerie-cat{color:var(--encre-douce)}
+.accueil .pv-galerie figcaption b{font-weight:400;font-size:17px;line-height:1.45;letter-spacing:.01em;color:var(--encre)}
+.accueil .pv-galerie-credit{font-size:12.5px;line-height:1.5;color:var(--encre-douce)}
+.accueil .pv-galerie-credit a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.accueil .pv-galerie-nav{display:flex;align-items:center;gap:20px;margin-top:clamp(24px,2.6vw,36px)}
+.accueil .pv-galerie-compteur{min-width:7ch;color:var(--encre-douce)}
+.accueil .pv-galerie-compteur b{font-weight:400;color:var(--encre)}
+.accueil .pv-galerie-progres{position:relative;flex:1;height:1px;overflow:hidden;background:var(--filet)}
+.accueil .pv-galerie-progres i{position:absolute;inset:0;background:var(--encre);transform-origin:left center;transform:scaleX(var(--p,.25));transition:transform .5s var(--sortie)}
+.accueil .pv-galerie-fleche{display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--filet);background:transparent;color:var(--encre);cursor:pointer;transition:border-color .3s ease,background-color .3s ease,color .3s ease}
+.accueil .pv-galerie-fleche:hover:not(:disabled){border-color:var(--encre);background:var(--encre);color:var(--blanc)}
+.accueil .pv-galerie-fleche:focus-visible{outline:1px solid var(--encre);outline-offset:3px}
+.accueil .pv-galerie-fleche:disabled{opacity:.35;cursor:default}
+.accueil .pv-galerie-fleche svg,.accueil .pv-visionneuse-btn svg{width:18px;height:18px}
+
+/* Visionneuse plein écran */
+.accueil .pv-visionneuse{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:clamp(16px,3vw,40px);border:0;background:rgba(10,14,12,.97);color:var(--ivoire)}
+.accueil .pv-visionneuse[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:18px}
+.accueil .pv-visionneuse::backdrop{background:rgba(10,14,12,.7)}
+.accueil .pv-visionneuse-haut{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.accueil .pv-visionneuse-compteur{color:rgba(251,248,238,.72)}
+.accueil .pv-visionneuse figure{margin:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:18px;min-height:0}
+.accueil .pv-visionneuse img{width:100%;height:100%;min-height:0;object-fit:contain}
+.accueil .pv-visionneuse figcaption{display:grid;gap:6px;justify-items:center;text-align:center}
+.accueil .pv-visionneuse .pv-galerie-cat,.accueil .pv-visionneuse .pv-galerie-credit{color:rgba(251,248,238,.72)}
+.accueil .pv-visionneuse figcaption b{font-weight:300;font-size:18px;color:var(--ivoire)}
+.accueil .pv-visionneuse-btn{display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(251,248,238,.3);background:transparent;color:var(--ivoire);cursor:pointer;transition:border-color .3s ease}
+.accueil .pv-visionneuse-btn:hover,.accueil .pv-visionneuse-btn:focus-visible{border-color:var(--ivoire);outline:none}
+.accueil .pv-visionneuse-bas{display:flex;justify-content:center;gap:16px}
+.accueil .pv-visionneuse-bas:empty{display:none}
 
 /* Club-house : la seule arche de la page */
 .accueil .pv-club .grille{align-items:center}
@@ -249,7 +274,6 @@ html.pv-en-vol .accueil .entete:focus-within{transform:none}
   .accueil .pv-piste{grid-template-columns:1fr}
   .accueil .pv-carte a{aspect-ratio:4 / 4.6}
   .accueil .pv-hud-haut .pv-hud-source{display:none}
-  .accueil .pv-echelle-alt{display:none}
   .accueil .pv-hud-bas{flex-direction:column;align-items:flex-start;gap:20px}
   .accueil .pv-mesures{min-width:0;width:100%;grid-template-columns:auto 1fr}
   .accueil .pv-indice{display:none}
@@ -257,7 +281,6 @@ html.pv-en-vol .accueil .entete:focus-within{transform:none}
   .accueil .pv-club-photo{max-width:80%}
   .accueil .pv-club-texte{margin-top:36px}
   .accueil .pv-voisins{grid-template-columns:1fr}
-  .accueil .pv-bande .cadre{height:clamp(240px,44vh,360px)}
 }
 
 /* ================================ Mouvement ================================ */
@@ -267,7 +290,7 @@ html.pv-en-vol .accueil .entete:focus-within{transform:none}
   .accueil .pv-une-contenu > *{animation:pv-pose 1.5s var(--sortie) both}
   .accueil .pv-une-lead{animation-delay:.2s}
   @keyframes pv-pose{from{opacity:.25;transform:translateY(22px)}to{opacity:1;transform:none}}
-  .accueil .pv-une-visee svg,.accueil .pv-visee-anneau{animation:pv-tourne 26s linear infinite}
+  .accueil .pv-une-visee svg{animation:pv-tourne 26s linear infinite}
   @keyframes pv-tourne{to{rotate:360deg}}
   .accueil .pv-indice .pv-indice-trait{animation:pv-indice 2.4s ease-in-out infinite}
   @keyframes pv-indice{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -280,11 +303,6 @@ html.pv-en-vol .accueil .entete:focus-within{transform:none}
 .accueil .pv-carte-badge{display:inline-block;margin-bottom:12px;padding:5px 9px;border:1px solid rgba(251,248,238,.7);font-size:10.5px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--ivoire);background:rgba(10,14,12,.28)}
 /* Lien pour passer la liste des golfs */
 .accueil .pv-passer-rail{grid-column:8 / span 5;margin-top:16px;justify-self:start}
-/* Lien pour passer la descente vue du ciel */
-.accueil .pv-passer{position:absolute;right:var(--marge);top:calc(var(--h-entete-reelle) + 86px);pointer-events:auto;padding:9px 13px;border:1px solid var(--hud-trait);color:var(--hud);background:rgba(10,14,12,.25);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;transition:top .6s var(--sortie),border-color .3s ease,background-color .3s ease}
-html.pv-en-vol .accueil .pv-passer{top:90px}
-.accueil .pv-passer:hover{border-color:var(--ivoire);background:rgba(10,14,12,.5)}
-.accueil .pv-vol:not(.est-anime) .pv-passer{display:none}
 /* Place du golf dans la semaine */
 .accueil .pv-dans-semaine{margin-top:18px;max-width:46ch;font-size:15px;line-height:1.6;color:var(--encre-douce)}
 @media (max-width:900px){
@@ -294,5 +312,6 @@ html.pv-en-vol .accueil .pv-passer{top:90px}
   /* La source IGN reste citée en bas de page ; la légende ne masque plus le haut de la photo */
   .accueil .pv-une-legende{display:none}
   .accueil .pv-passer{top:calc(var(--h-entete-reelle) + 70px)}
-  html.pv-en-vol .accueil .pv-passer{top:24px}
+  .accueil .pv-galerie-item{flex-basis:86vw}
+  .accueil .pv-galerie-nav{gap:14px}
 }

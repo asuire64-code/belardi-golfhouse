@@ -59,11 +59,13 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 
-<!-- Polices de la charte (hébergées localement) : Jost (texte), Playfair Display (titres & nom BELARDI), Cormorant Garamond italique (accents) -->
+<!-- Polices de la charte (hébergées localement) : Jost (texte), Italiana (titres), Playfair Display (nom BELARDI) -->
 <link rel="preload" href="/assets/fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/italiana-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 
 <link rel="stylesheet" href="/assets/css/belardi.css">
+<link rel="stylesheet" href="/assets/css/style-maison.css">
 <style>
   /* Styles propres à la page Contact. Socle commun : /assets/css/belardi.css */
 
@@ -444,9 +446,85 @@
   .mention-rgpd{margin:14px 0 0;font-size:12px;line-height:1.55;color:var(--texte-doux-auto)}
   .mention-rgpd a{text-decoration:underline;text-underline-offset:2px}
   .mention-rgpd a{color:var(--accent);text-underline-offset:3px}
+
+  /* ---- Habillage du site (décembre 2026) : mêmes polices, couleurs, champs et boutons que les
+     autres pages (style-maison.css). L'architecture de la page reste celle d'origine. ---- */
+  .accueil main > .contact-bandeau{margin-top:0}
+  .accueil .contact-hero{padding:clamp(8px,1.5vw,24px) 0 clamp(80px,8vw,128px)}
+  .accueil .contact-capsule .carte{border-radius:0;background:#C9C3B8;box-shadow:0 30px 70px rgba(31,42,35,.16)}
+  .accueil .contact-capsule .carte-arriere img{object-position:50% 72%}
+  .accueil .contact-corps h1{
+    font-family:var(--f-titre);font-weight:400;font-size:clamp(46px,5.2vw,76px);
+    line-height:1.04;letter-spacing:.014em;color:var(--encre);margin-bottom:22px;
+  }
+  .accueil .contact-corps .lead{margin-bottom:44px}
+  .accueil .contact-corps .lead .lead-l1{font-weight:400;font-size:17px;letter-spacing:.02em;color:var(--encre)}
+  .accueil .contact-corps .lead .lead-l2{
+    font-family:var(--f-sans);font-style:normal;font-weight:300;font-size:17px;
+    letter-spacing:.02em;color:var(--encre-douce);margin-top:6px;
+  }
+  .accueil .champ-titre{font-weight:400;font-size:12.5px;letter-spacing:.16em;color:var(--encre-douce);margin-bottom:18px}
+  .accueil .champ-titre.espace-haut{margin-top:40px}
+  .accueil .champ label{font-weight:400;font-size:13.5px;letter-spacing:.04em;color:var(--encre)}
+  .accueil .champ label .requis,.accueil .champ-mention-requis .requis{color:#8C4C33;font-weight:400}
+  .accueil .champ label .optionnel{color:var(--encre-douce);font-weight:300}
+  .accueil .champ input,.accueil .champ textarea,.accueil .champ-tel{
+    background:var(--blanc);border:1px solid var(--filet);border-radius:0;
+    font-weight:300;font-size:16px;letter-spacing:.02em;color:var(--encre);
+  }
+  .accueil .champ-tel input{border:0;border-radius:0;background:transparent}
+  .accueil .champ input:hover,.accueil .champ textarea:hover,.accueil .champ-tel:hover{border-color:rgba(31,42,35,.42)}
+  .accueil .champ input:focus,.accueil .champ textarea:focus,.accueil .champ-tel:focus-within{
+    border-color:var(--encre);box-shadow:inset 0 0 0 1px var(--encre);
+  }
+  .accueil .champ-tel input:focus{box-shadow:none}
+  .accueil .champ input::placeholder,.accueil .champ textarea::placeholder{color:var(--encre-douce);opacity:.7}
+  .accueil .telephone-rendu{font-weight:300}
+  .accueil .indicatif-trigger{border-radius:0;font-weight:400}
+  .accueil .indicatif-trigger:hover,.accueil .indicatif-trigger:focus,.accueil .indicatif-trigger:focus-visible,
+  .accueil .indicatif-select[data-open="true"] .indicatif-trigger{background:rgba(31,42,35,.06)}
+  .accueil .indicatif-code-externe{font-weight:400}
+  .accueil .indicatif-panneau,.accueil .indicatif-recherche,.accueil .indicatif-option{border-radius:0}
+  .accueil .indicatif-panneau{border:1px solid var(--filet);box-shadow:0 18px 44px rgba(31,42,35,.14)}
+  .accueil .indicatif-recherche:focus{border-color:var(--encre);box-shadow:none}
+  .accueil .indicatif-option:hover,.accueil .indicatif-option.est-focus{background:rgba(31,42,35,.06)}
+  .accueil .indicatif-option[aria-selected="true"]{background:rgba(31,42,35,.09);font-weight:500}
+  .accueil .champ-mention-requis{color:var(--encre-douce);font-weight:300}
+  .accueil .captcha-activer{border:1px solid var(--filet);font-weight:400;font-size:13px;letter-spacing:.04em;color:var(--encre)}
+  .accueil .captcha-activer:hover{border-color:var(--encre);color:var(--encre)}
+  .accueil .captcha-activer:focus-visible{outline:1px solid var(--encre);outline-offset:4px}
+  .accueil .captcha-info,.accueil .mention-rgpd{color:var(--encre-douce)}
+  .accueil .captcha-info a,.accueil .mention-rgpd a{color:var(--encre);text-decoration-thickness:1px}
+  .accueil .contact-coords a{font-weight:300;letter-spacing:.02em}
+  .accueil .contact-coords a:hover{color:var(--vert)}
+  .accueil .contact-coords .icone-coord{background:rgba(35,58,46,.08);color:var(--vert)}
+  .accueil .contact-coords a:hover .icone-coord{background:rgba(35,58,46,.14)}
+  .accueil .contact-cta{
+    border:1px solid var(--encre);border-radius:0;color:var(--encre);background:transparent;
+    font:400 12.5px/1.2 var(--f-sans);letter-spacing:.16em;text-transform:uppercase;padding:17px 30px;
+    transition:color .5s var(--sortie),transform .2s ease;
+  }
+  .accueil .contact-cta::before{
+    background:var(--encre);border-radius:0;transform:scaleX(0);transform-origin:right center;
+    transition:transform .6s var(--sortie);
+  }
+  .accueil .contact-cta:hover{color:var(--blanc);border-color:var(--encre)}
+  .accueil .contact-cta:hover::before{transform:scaleX(1);transform-origin:left center}
+  .accueil .contact-cta:focus-visible{outline:1px solid var(--encre);outline-offset:4px}
+  .accueil .message-validation{color:#8C4C33;font-weight:400}
+  .accueil .champ.en-erreur input,.accueil .champ.en-erreur textarea,.accueil .champ.en-erreur .champ-tel{
+    border-color:#B5452E;box-shadow:inset 0 0 0 1px #B5452E;
+  }
+  .accueil .champ.en-erreur .champ-tel input{box-shadow:none}
+  .accueil .champ-captcha.en-erreur .captcha-activer{border-color:#B5452E}
+  .accueil .contact-bandeau{background:var(--blanc);border-top:1px solid var(--filet)}
+  .accueil .contact-bandeau .inner{max-width:var(--large);padding:26px var(--marge)}
+  .accueil .contact-bandeau a{font-weight:300;font-size:15px;letter-spacing:.04em;color:var(--encre)}
+  .accueil .contact-bandeau a:hover{color:var(--vert)}
+  .accueil .contact-bandeau svg{color:var(--vert)}
 </style>
 </head>
-<body>
+<body class="accueil">
 
 <input type="checkbox" id="menu" class="burger-ctrl" data-i18n-aria="burger.aria" aria-label="Ouvrir le menu">
 
@@ -513,17 +591,19 @@
   </div>
 </nav>
 
+<main id="contenu">
 <section class="contact-hero">
   <div class="wrap">
     <div class="contact-capsule">
       <div class="carte carte-arriere" aria-hidden="true">
-        <!-- Remplacer par : <img src="/assets/photos/contact-golf-1.jpg" alt=""> -->
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="17" r="4"/><path d="M12 13V3"/><path d="M12 3c3 0 6 1.3 6 3s-3 3-6 3"/></svg>
-        <span data-i18n="cp.illustration">Illustration à venir</span>
+        <img src="/assets/images/accueil/coach-parcours-ocean-900.webp"
+             srcset="/assets/images/accueil/coach-parcours-ocean-900.webp 900w, /assets/images/accueil/coach-parcours-ocean-1400.webp 1400w"
+             sizes="(max-width:900px) 300px, 38vw" alt="" decoding="async" fetchpriority="high">
       </div>
       <div class="carte carte-avant" aria-hidden="true">
-        <!-- Remplacer par : <img src="/assets/photos/contact-golf-2.jpg" alt=""> -->
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+        <img src="/assets/images/accueil/saint-jean-de-luz-port-900.webp"
+             srcset="/assets/images/accueil/saint-jean-de-luz-port-900.webp 900w, /assets/images/accueil/saint-jean-de-luz-port-1400.webp 1400w"
+             sizes="(max-width:900px) 200px, 24vw" alt="" decoding="async">
       </div>
     </div>
 
@@ -637,6 +717,7 @@
     </a>
   </div>
 </section>
+</main>
 
 <footer class="pied">
   <div class="pied-inner">
