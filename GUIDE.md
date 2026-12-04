@@ -18,7 +18,7 @@ Chaque dossier ci-dessous contient un `index.html` = une page du site.
 | `parcours/` | `/parcours/` | Les dix golfs vus du ciel (rail défilant) |
 | `parcours/<golf>/` | `/parcours/chiberta/`, etc. | Une fiche par golf : descente vue du ciel, fiche technique, photos |
 | `pricing/` | `/pricing/` | Les trois formules et leurs prix, les groupes, la liste d'attente |
-| `contact/` | `/contact/` | Le formulaire de demande de séjour |
+| `contact/` | `/contact/` | Le formulaire de contact (il ouvre la messagerie du visiteur) |
 | `404.html` | toute adresse inconnue | Page « introuvable » avec des liens de retour |
 | `plan-du-site/` | `/plan-du-site/` | Liste de toutes les pages |
 | `mentions-legales/`, `cgv/`, `cgu/`, `confidentialite/`, `cookies/`, `securite/`, `accessibilite/` | idem | Pages légales, **générées** par `_outils/` (voir section 3) |
@@ -34,7 +34,7 @@ Chaque dossier ci-dessous contient un `index.html` = une page du site.
 | `assets/css/style-maison.css` | L'univers visuel actuel (vert, greige, titres Italiana), appliqué à toute page dont le `<body>` a la classe `accueil` |
 | `assets/css/style-programme.css`, `style-tarifs.css`, `style-parcours.css` | Les styles propres à chaque page |
 | `assets/js/i18n.js` | Les traductions FR / EN / ES et le menu de langue (voir section 4) |
-| `assets/js/formulaires.js` | L'envoi des formulaires (contact et liste d'attente) par FormSubmit (voir section 5) |
+| `assets/js/formulaires.js` | L'envoi de la liste d'attente « Être prévenu des dates » par FormSubmit (voir section 5) |
 | `assets/js/parcours.js` | Le rail des golfs et la descente vue du ciel |
 | `assets/images/` | Les photos, rangées par page, chacune avec un `CREDITS.md` (source et licence) |
 | `assets/fonts/` | Les polices hébergées sur le site (Italiana, Jost, Playfair Display, Cormorant Garamond) et `fonts.css` qui les déclare |
@@ -68,10 +68,10 @@ Si vous oubliez l'étape 2, l'ancien texte réapparaît à l'affichage.
 Les balises `<title>` et la description des pages principales suivent la même
 règle (clés `meta.title`, `pg.meta.title`, `px.meta.title`, etc.).
 
-## 5. Les formulaires (FormSubmit)
+## 5. Les formulaires
 
-Le formulaire de contact et la liste d'attente envoient leurs messages à
-`contact@belardi-golfhouse.fr` par le service gratuit FormSubmit, sans serveur.
+- **Page Contact** : le formulaire ouvre la messagerie du visiteur, avec le message déjà rédigé pour `contact@belardi-golfhouse.fr` (lien `mailto`). Sans logiciel de messagerie configuré, rien ne part. La vérification anti-robot reCAPTCHA ne se charge que si le visiteur clique pour l'activer.
+- **Liste d'attente** (« Être prévenu des dates », sur l'accueil, le programme et les tarifs) : l'adresse est envoyée à `contact@belardi-golfhouse.fr` par le service gratuit FormSubmit, sans serveur.
 
 - **Activation, une seule fois** : au tout premier envoi, FormSubmit écrit à cette adresse ; il faut cliquer sur le lien de confirmation. Avant cela, aucun message n'est transmis.
 - Si l'envoi échoue, le visiteur voit un lien e-mail avec son message déjà rédigé.
