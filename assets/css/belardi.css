@@ -8,6 +8,7 @@
   --sauge:#8A9A7B;        --sauge-ombre:#788A6A;
   --lin:#E6DCC8;          --lin-ombre:#D2C5AA;
   --terre:#A0573A;        --terre-claire:#D9A487;
+  --terre-texte:#8C4C33;  /* terre assombrie pour le texte sur lin : contraste 4,8:1 */
   --olive:#3E4A33;        --blanc:#FAF8F2;
   --sombre:#1F251B;       --sombre-surface:#2A3122;
   --texte-doux:#555A4C;   --gris:#6B6F62;
@@ -229,13 +230,14 @@ h2{font-size:clamp(1.55rem,3.4vw,var(--fs-h2))}
 
 /* Menu mobile — plein écran sur fond sauge */
 .burger-ctrl{position:absolute;top:0;left:0;width:1px;height:1px;opacity:0}
-.burger{display:none;position:relative;z-index:80;width:20px;height:13px;cursor:pointer;flex:none}
+/* Zone de clic de 44 × 44 px (recommandation WCAG), icône de 20 px centrée */
+.burger{display:none;position:relative;z-index:80;width:44px;height:44px;margin:-12px -12px -12px 0;cursor:pointer;flex:none}
 .burger i{
-  position:absolute;left:0;width:20px;height:1.5px;background:currentColor;
+  position:absolute;left:12px;width:20px;height:1.5px;background:currentColor;
   transition:transform .25s ease,opacity .25s ease,top .25s ease;
 }
-.burger i:first-child{top:3px}
-.burger i:last-child{top:9.5px}
+.burger i:first-child{top:18px}
+.burger i:last-child{top:24.5px}
 .menu-mobile{display:none}
 
 @media(max-width:1250px){
@@ -261,8 +263,8 @@ h2{font-size:clamp(1.55rem,3.4vw,var(--fs-h2))}
   .menu-mobile .menu-mobile-cta:hover{background:var(--sur-sauge);color:var(--bloc-sauge)}
   .menu-mobile .langues{margin-top:10px}
   .burger-ctrl:checked ~ .menu-mobile{opacity:1;visibility:visible}
-  .burger-ctrl:checked ~ .entete .burger i:first-child{top:6px;transform:rotate(45deg)}
-  .burger-ctrl:checked ~ .entete .burger i:last-child{top:6px;transform:rotate(-45deg)}
+  .burger-ctrl:checked ~ .entete .burger i:first-child{top:21.25px;transform:rotate(45deg)}
+  .burger-ctrl:checked ~ .entete .burger i:last-child{top:21.25px;transform:rotate(-45deg)}
   /* Menu ouvert : l'en-tête passe sur le fond sauge, le symbole suit (currentColor).
      z-index au-dessus du menu plein écran pour garder le bouton de fermeture (X) cliquable. */
   .burger-ctrl:checked ~ .entete{
@@ -297,7 +299,7 @@ h2{font-size:clamp(1.55rem,3.4vw,var(--fs-h2))}
    langue + réseaux, informations légales). Aplats olive, filets lin.
    ============================================================ */
 .pied{
-  --pied-texte:rgba(230,220,200,.74);
+  --pied-texte:rgba(230,220,200,.86);
   --pied-filet:rgba(230,220,200,.16);
   background:var(--bloc-olive);color:var(--sur-olive);
   font-family:var(--f-sans);font-weight:300;
@@ -318,7 +320,7 @@ h2{font-size:clamp(1.55rem,3.4vw,var(--fs-h2))}
 
 .pied-nav{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:var(--e4) var(--e3)}
 .pied-titre{
-  margin:0 0 var(--e2);font-size:11px;font-weight:400;letter-spacing:var(--ls-eyebrow);
+  margin:0 0 var(--e2);font-size:12px;font-weight:400;letter-spacing:var(--ls-eyebrow);
   text-transform:uppercase;color:var(--terre-claire)
 }
 .pied-col ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -344,9 +346,9 @@ h2{font-size:clamp(1.55rem,3.4vw,var(--fs-h2))}
 .pied-reseaux a:hover{color:var(--lin);border-color:var(--terre-claire)}
 
 .pied-bas{display:flex;align-items:center;justify-content:space-between;gap:var(--e2) var(--e4);flex-wrap:wrap;padding-top:var(--e3)}
-.pied-copy{margin:0;font-size:12px;letter-spacing:.04em;color:rgba(230,220,200,.55)}
+.pied-copy{margin:0;font-size:13px;letter-spacing:.04em;color:rgba(230,220,200,.8)}
 .pied-legal{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px}
-.pied-legal a{font-size:12px;letter-spacing:.04em;color:rgba(230,220,200,.62);transition:color .2s ease}
+.pied-legal a{font-size:13px;letter-spacing:.04em;color:rgba(230,220,200,.84);transition:color .2s ease}
 .pied-legal a:hover,.pied-legal a[aria-current="page"]{color:var(--lin)}
 
 @media(max-width:980px){
@@ -365,4 +367,13 @@ h2{font-size:clamp(1.55rem,3.4vw,var(--fs-h2))}
 @media(prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *{transition:none!important}
+}
+
+/* ======================= Transitions entre pages =======================
+   Fondu natif du navigateur (View Transitions) : aucun délai ajouté au clic,
+   simplement ignoré par les navigateurs qui ne le gèrent pas. */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.32s}
+@media (prefers-reduced-motion: reduce){
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
 }

@@ -1,57 +1,65 @@
 # BELARDI Golf House — identité visuelle
 
-Référence rapide pour toute évolution du site. Charte graphique édition 1 (2026).
+Référence rapide pour toute évolution du site. Édition 2, décembre 2026 : le site
+a adopté l'univers « maison de la côte basque » (vert profond, greige, titres en
+Italiana) ; le logo et les icônes gardent la palette d'origine (sauge, lin, olive).
 
-## Couleurs
+## Couleurs du site (`assets/css/style-maison.css`)
 
 | Nom | Code | Usage |
 |---|---|---|
-| Sauge | `#8A9A7B` | Signature · fonds, icône |
-| Sauge ombre | `#788A6A` | Ombre portée, survols |
-| Lin | `#E6DCC8` | Fond clair · papier, site |
-| Lin ombre | `#D2C5AA` | Ombre sur fond lin, filets |
-| Terre | `#A0573A` | Accent · boucle du B, boutons |
-| Terre claire | `#D9A487` | Accent du texte en mode sombre |
-| Olive | `#3E4A33` | Texte, fond foncé |
+| Greige | `#ECE7DF` | Fond des pages |
+| Blanc | `#FFFFFF` | Surfaces : en-tête, cartes, formulaires |
+| Encre | `#1F2A23` | Texte, filets, boutons |
+| Encre douce | `#38423B` | Texte secondaire |
+| Vert | `#233A2E` | Blocs pleins : menu mobile, liste d'attente, pied de page |
+| Ivoire | `#FBF8EE` | Texte sur le vert |
+| Terre texte | `#8C4C33` | Liens et accents sur fond clair (contraste 4,8:1) |
+
+Mode sombre : fond `#141A16`, surfaces `#1A211C`, texte `#EEE8DA`, texte secondaire `#B9BCAF`.
+
+Aplats mats, aucun dégradé ni brillance. Boutons rectangulaires (angle droit), filet de
+1 px couleur encre, texte en petites capitales ; au survol, le fond se remplit de gauche à droite.
+
+## Couleurs du logo et des icônes (édition 1)
+
+| Nom | Code | Usage |
+|---|---|---|
+| Sauge | `#8A9A7B` | Fond des icônes, logo sur clair |
+| Lin | `#E6DCC8` | Logo sur fond foncé |
+| Olive | `#3E4A33` | Logo sur fond clair |
+| Terre | `#A0573A` | Boucle du B |
 | Blanc balle | `#FAF8F2` | Balle, texte sur sauge |
-| Sombre | `#1F251B` | Fond du mode sombre |
-| Surface sombre | `#2A3122` | Surfaces du mode sombre |
 
-Proportions : sauge 40 % · lin 30 % · olive 15 % · terre 10 % · blanc 5 %.
-**Aplats mats uniquement** : aucun dégradé, aucune brillance, aucun angle arrondi (`--rayon: 0`).
+## Typographie (hébergée localement, `assets/fonts`)
 
-## Typographie (hébergées localement, assets/fonts)
+- **Italiana** 400 : titres H1, H2, H3 des pages.
+- **Jost** 300 à 700 : textes, navigation, chiffres, petites capitales.
+- **Playfair Display** 600 : mot BELARDI dans le logo uniquement.
+- **Cormorant Garamond** italique 500 : secours des titres si Italiana ne charge pas.
 
-- **Jost** 300 / 400 / 500 / 700 — site, textes, nav et sous-titre « GOLF HOUSE ».
-- **Playfair Display** 600 / 700 — titres (H1, H2) et mot BELARDI dans le logo (capitales, interlettrage 0,06 em).
-- **Cormorant Garamond** italique 500 — accents (citations).
-- Secours : Helvetica, Arial / Georgia.
-
-Échelle : H1 48 / 1,1 · H2 28 / 1,2 · texte 16 / 1,65 (Jost 300) · surtitre 12 capitales 0,3 em · accent 26.
-Espacements : 8 · 16 · 24 · 40 · 64 · 96 px.
+Texte courant : Jost 300, 16 px, interligne 1,65. Titres : interligne 1,06, interlettrage
+0,014 em. Petites capitales (boutons, surtitres, navigation) : Jost 400, 12,5 px, interlettrage 0,16 em.
 
 ## Logo
 
-- **Symbole** : un B monotrace (aplat unique, `currentColor`) formé d'un fût, d'une boucle ouverte abritant un petit drapeau de green, et de trois bandes qui s'évasent en pied de lettre façon green vallonné. Dans `index.html` le symbole est en SVG inline ; sans variable de couleur dédiée, il suit simplement la couleur du texte ambiante, ce qui le rend automatiquement correct en clair, en sombre et sur le menu mobile sauge.
+- **Symbole** : un B monotrace formé d'un fût, d'une boucle ouverte abritant un petit drapeau de green, et de trois bandes qui s'évasent en pied de lettre. En SVG inline dans les pages, il suit la couleur du texte (`currentColor`).
 - **Zone de protection** : la largeur du fût tout autour.
-- **Tailles minimales** : symbole 16 px · logo empilé 120 px.
+- **Tailles minimales** : symbole 16 px, logo empilé 120 px.
 - **Interdits** : déformer, pivoter, recolorer hors palette, poser sur un fond chargé.
 
 ## Fichiers du dépôt
 
 | Chemin | Contenu |
 |---|---|
-| `assets/logo/` | Logos SVG : empilé (20h), horizontal (20a), symbole — versions lin, sauge, sombre, monochromes |
-| `assets/app-icon/` | Icônes iOS (standard / sombre / teintée), Android adaptatif, Google Play |
-| `assets/brand/tokens.css` | Variables CSS de la charte, réutilisables pour tout autre document |
-| `assets/brand/motif-b.svg` | Motif « B en quinconce » de la charte (section 12) — disponible, non utilisé sur le site |
+| `assets/logo/` | Logos SVG : empilé (20h), horizontal (20a), symbole, en versions lin, sauge, sombre et monochromes |
+| `assets/app-icon/` | Icônes iOS (standard, sombre, teintée), Android adaptatif, Google Play |
+| `assets/brand/tokens.css` | Variables CSS de la charte, pour tout autre support (flyer, présentation) |
+| `assets/brand/motif-b.svg` | Motif « B en quinconce », disponible, non utilisé sur le site |
 | `favicon.*`, `apple-touch-icon.png`, `android-chrome-*.png`, `maskable-512.png`, `safari-pinned-tab.svg`, `site.webmanifest` | Jeu de favicons complet, à la racine |
 | `og-image.png` | Image de partage 1200 × 630 |
 
-Les métadonnées C2PA ont été retirées des SVG (≈ 8 Ko par fichier).
-
 ## À faire ensuite
 
-- Remplacer les aplats par de vraies photos : le hero (`.hero`, voir le commentaire dans le CSS), le visuel du concept et les cinq vignettes de parcours. En attendant, ces zones sont des aplats neutres (lin / lin ombre) : le sauge ne subsiste que sur le menu mobile, l'olive sur la section « piliers » et le pied de page.
-- Brancher le formulaire (`<form action="#">` → Formspree, Tally ou équivalent).
-- Pages légales : modifier `_outils/pages/*.html` ou `_outils/footer.html`, puis lancer `python3 _outils/construire.py`. Compléter les champs « À COMPLÉTER ».
+- Remplacer les photos d'illustration (Unsplash) par de vraies photos de la maison et des séjours dès qu'elles existent : mêmes noms de fichiers et mêmes tailles, voir les `CREDITS.md` de `assets/images/`.
+- Refaire `og-image.png` avec la palette du site (vert et greige) lors du prochain shooting.

@@ -150,5 +150,3 @@
 }
 
 /* ================================ Transition de page en fondu ================================ */
-html.fx-transition body{transition:opacity .4s ease}
-html.fx-transition.fx-leaving body{opacity:0}

@@ -18,7 +18,8 @@
       "url": "https://belardi-golfhouse.fr/parcours/nivelle/",
       "name": "Golf de la Nivelle — BELARDI Golf House",
       "inLanguage": "fr-FR",
-      "isPartOf": { "@id": "https://belardi-golfhouse.fr/#website" }
+      "isPartOf": { "@id": "https://belardi-golfhouse.fr/#website" },
+      "about": { "@id": "https://belardi-golfhouse.fr/parcours/nivelle/#golf" }
     },
     {
       "@type": "BreadcrumbList",
@@ -28,6 +29,13 @@
         { "@type": "ListItem", "position": 2, "name": "Les parcours", "item": "https://belardi-golfhouse.fr/parcours/" },
         { "@type": "ListItem", "position": 3, "name": "Golf de la Nivelle", "item": "https://belardi-golfhouse.fr/parcours/nivelle/" }
       ]
+    },
+    {
+      "@type": "GolfCourse",
+      "@id": "https://belardi-golfhouse.fr/parcours/nivelle/#golf",
+      "name": "Golf de la Nivelle",
+      "geo": { "@type": "GeoCoordinates", "latitude": 43.3771, "longitude": -1.6534 },
+      "address": { "@type": "PostalAddress", "addressLocality": "Ciboure", "addressCountry": "FR" }
     }
   ]
 }
@@ -69,7 +77,7 @@
 
 <!-- Vues aériennes : IGN (Licence Ouverte 2.0). Photos : Wikimedia Commons, crédits en bas de page et dans assets/images/parcours/CREDITS.md -->
 
-<input type="checkbox" id="menu" class="burger-ctrl" aria-label="Afficher le menu">
+<input type="checkbox" id="menu" class="burger-ctrl" data-i18n-aria="burger.aria" aria-label="Ouvrir le menu">
 
 <header class="entete">
   <div class="wrap">
@@ -112,10 +120,10 @@
             Español</button></li>
         </ul>
       </div>
-      <a href="/contact/" class="cta" data-i18n="nav.reserver">Réserver</a>
+      <a href="/contact/" class="cta" data-i18n="nav.reserver">Demander les dates</a>
     </div>
 
-    <label class="burger" for="menu" data-i18n-aria="burger.aria" aria-label="Ouvrir le menu"><i></i><i></i></label>
+    <label class="burger" for="menu" aria-hidden="true"><i></i><i></i></label>
   </div>
 </header>
 
@@ -126,7 +134,7 @@
   <a href="/#origines" data-i18n="nav.apropos" onclick="document.getElementById('menu').checked=false">À propos</a>
   <a href="/pricing/" data-i18n="nav.tarifs" onclick="document.getElementById('menu').checked=false">Tarifs</a>
   <a href="/contact/" data-i18n="nav.contact" onclick="document.getElementById('menu').checked=false">Contact</a>
-  <a href="/contact/" class="menu-mobile-cta" data-i18n="nav.reserver" onclick="document.getElementById('menu').checked=false">Réserver</a>
+  <a href="/contact/" class="menu-mobile-cta" data-i18n="nav.reserver" onclick="document.getElementById('menu').checked=false">Demander les dates</a>
   <div class="langues" role="group" aria-label="Choix de la langue">
     <button type="button" data-lang="fr"><svg class="flag" aria-hidden="true" viewBox="0 0 24 16"><rect width="24" height="16" fill="#fff"/><rect width="8" height="16" fill="#002654"/><rect x="16" width="8" height="16" fill="#CE1126"/></svg>FR</button><span class="sep">·</span>
     <button type="button" data-lang="en"><svg class="flag" aria-hidden="true" viewBox="0 0 24 16"><rect width="24" height="16" fill="#012169"/><path d="M0 0L24 16M24 0L0 16" stroke="#fff" stroke-width="3"/><path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.4"/><path d="M12 0V16M0 8H24" stroke="#fff" stroke-width="5"/><path d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="2.6"/></svg>EN</button><span class="sep">·</span>
@@ -144,13 +152,13 @@
       <img class="pv-vol-couche" data-z="14" src="/assets/images/parcours/vues/nivelle/z14.webp" width="1100" height="1100" alt="" decoding="async" fetchpriority="high">
       <img class="pv-vol-couche" data-z="15" src="/assets/images/parcours/vues/nivelle/z15.webp" width="1100" height="1100" alt="" decoding="async">
       <img class="pv-vol-couche" data-z="16" src="/assets/images/parcours/vues/nivelle/z16.webp" width="1100" height="1100" alt="" decoding="async" fetchpriority="high">
-      <img class="pv-vol-couche" data-z="17" src="/assets/images/parcours/vues/nivelle/z17.webp" width="1100" height="1100" alt="" decoding="async">
-      <img class="pv-vol-couche" data-z="18" src="/assets/images/parcours/vues/nivelle/z18.webp" width="1100" height="1100" alt="" decoding="async">
+      <img class="pv-vol-couche" data-z="17" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/images/parcours/vues/nivelle/z17.webp" width="1100" height="1100" alt="" decoding="async">
+      <img class="pv-vol-couche" data-z="18" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/images/parcours/vues/nivelle/z18.webp" width="1100" height="1100" alt="" decoding="async">
     </div>
     <div class="pv-vol-voile" aria-hidden="true"></div>
     <div class="pv-hud">
       <div class="pv-hud-haut">
-        <a class="pv-retour pv-hud-txt fx-link" href="/parcours/"><span aria-hidden="true">←</span> <span data-i18n="pc.detail.retour">Les parcours</span></a>
+        <a class="pv-retour pv-hud-txt" href="/parcours/"><span aria-hidden="true">←</span> <span data-i18n="pc.detail.retour">Les parcours</span></a>
         <p class="pv-hud-source"><span class="pv-hud-txt" data-i18n="pc.hud.vue">Vue du ciel</span><span class="pv-hud-txt">10 / 10 · <span data-i18n="pc.hud.source">Orthophotos IGN</span></span></p>
       </div>
       <div class="pv-visee" aria-hidden="true">
@@ -168,11 +176,12 @@
         </div>
         <dl class="pv-mesures pv-hud-txt">
           <dt>Lat · Lon</dt><dd data-i18n="pc.coord.nivelle">43° 22′ 38″ N · 1° 39′ 12″ O</dd>
-          <dt data-i18n="pc.hud.altitude">Altitude</dt><dd data-hud="alt">—</dd>
+          <dt data-i18n="pc.hud.altitude">Largeur de vue</dt><dd data-hud="alt">—</dd>
           <dt data-i18n="pc.hud.echelle">Échelle</dt><dd class="pv-regle"><i data-hud="regle"></i><span data-hud="regle-txt">—</span></dd>
         </dl>
       </div>
-      <p class="pv-indice pv-hud-txt" aria-hidden="true"><span data-i18n="pc.hud.descendre">Faites défiler pour descendre</span><span class="pv-indice-trait"></span></p>
+      <a class="pv-passer pv-hud-txt" href="#pv-fiche-titre" data-i18n="pc.hud.passer">Passer la descente</a>
+      <p class="pv-indice pv-hud-txt" aria-hidden="true"><span data-i18n="pc.hud.descendre">Défilez pour survoler le parcours</span><span class="pv-indice-trait"></span></p>
     </div>
   </div>
 </section>
@@ -183,8 +192,9 @@
       <h2 id="pv-fiche-titre" data-i18n="pc.detail.nivelle.accroche">Le plus beau panorama de la côte.</h2>
       <p class="texte" data-i18n="pc.detail.nivelle.texte">Depuis les trous hauts, on embrasse la baie de Saint-Jean-de-Luz, l'embouchure de la Nivelle et les Pyrénées d'un seul regard. Le tracé, de style britannique et dessiné en 1907, est court mais vallonné et bordé d'arbres — on y joue beaucoup de coups en pente.</p>
       <div class="etiquettes"><span class="etiquette" data-i18n="pc.detail.nivelle.tag0">Historique</span><span class="etiquette" data-i18n="pc.detail.nivelle.tag1">Vue océan</span><span class="etiquette" data-i18n="pc.detail.nivelle.tag2">Vallonné</span></div>
+      <p class="pv-dans-semaine" data-i18n="pc.semaine.autre">Selon la formule, la météo et le niveau du groupe, ce golf peut compléter ou remplacer l'un des parcours du programme.</p>
       <div class="actions">
-        <a class="bouton" href="/contact/" data-i18n="hero.cta1">Demander les prochaines dates</a>
+        <a class="bouton" href="/contact/" data-i18n="hero.cta1">Demander les dates</a>
         <a class="lien" href="/programme/" data-i18n="pc.rappel.programme">Voir le programme</a>
       </div>
     </div>
@@ -203,9 +213,9 @@
 <section class="pv-images" aria-labelledby="pv-images-titre">
   <div class="conteneur grille pv-images-tete" data-revele>
     <h2 id="pv-images-titre" class="titre" data-i18n="pc.images.h2">En images.</h2>
-    <p class="texte" data-i18n="pc.images.p.ciel">Trois vues du ciel, de plus en plus près. Nous n'avons pas encore de photo libre de droits de ce parcours.</p>
+    <p class="texte" data-i18n="pc.images.p.ciel">Trois vues du ciel, de plus en plus près.</p>
   </div>
-  <ul class="pv-bande" data-revele style="--d:120ms">
+  <ul class="pv-bande" data-revele style="--d:120ms" tabindex="0" data-i18n-aria="pc.bande.aria" aria-label="Images du parcours, à faire défiler">
       <li class="pv-bande-carre"><figure>
         <div class="cadre"><img src="/assets/images/parcours/vues/nivelle/z16.webp" width="1100" height="1100" loading="lazy" decoding="async" data-i18n-alt="pc.ciel.nivelle.16" alt="Vu du ciel, sur 1,9 km de large"></div>
         <figcaption><b data-i18n="pc.ciel.nivelle.16">Vu du ciel, sur 1,9 km de large</b>© IGN – Géoplateforme</figcaption>
@@ -237,16 +247,16 @@
 <section class="pv-suite" aria-label="Tous les parcours" data-i18n-aria="pc.detail.tous">
   <div class="conteneur">
     <div class="pv-voisins">
-      <p class="pv-voisin pv-voisin--prec"><a class="fx-link" href="/parcours/chantaco/">
+      <p class="pv-voisin pv-voisin--prec"><a href="/parcours/chantaco/">
         <img src="/assets/images/parcours/vues/chantaco-carte-900.webp" width="900" height="1125" loading="lazy" decoding="async" alt="">
         <span><span class="pv-hud-txt" data-i18n="pc.voisin.prec">Parcours précédent</span><b class="notranslate" translate="no">Golf de Chantaco</b></span>
       </a></p>
-      <p class="pv-voisin pv-voisin--suiv"><a class="fx-link" href="/parcours/seignosse/">
+      <p class="pv-voisin pv-voisin--suiv"><a href="/parcours/seignosse/">
         <img src="/assets/images/parcours/vues/seignosse-carte-900.webp" width="900" height="1125" loading="lazy" decoding="async" alt="">
         <span><span class="pv-hud-txt" data-i18n="pc.voisin.suiv">Parcours suivant</span><b class="notranslate" translate="no">Golf de Seignosse</b></span>
       </a></p>
     </div>
-    <a class="lien pv-tous fx-link" href="/parcours/" data-i18n="pc.detail.tous">Tous les parcours</a>
+    <a class="lien pv-tous" href="/parcours/" data-i18n="pc.detail.tous">Tous les parcours</a>
   </div>
 </section>
 
@@ -267,8 +277,8 @@
           <b>Belardi</b>
           <span class="gh">GOLF HOUSE</span>
         </a>
-        <p class="pied-baseline" data-i18n="footer.accroche">Une semaine de golf tout compris sur la Côte basque, en petit groupe de six golfeurs.</p>
-        <a class="pied-cta" href="/contact/" data-i18n="footer.cta">Demander les prochaines dates</a>
+        <p class="pied-baseline" data-i18n="footer.accroche">Une semaine de golf tout compris sur la Côte basque, jusqu'à six golfeurs.</p>
+        <a class="pied-cta" href="/contact/" data-i18n="footer.cta">Demander les dates</a>
       </div>
 
       <nav class="pied-nav" data-i18n-aria="footer.nav.aria" aria-label="Plan du pied de page">
@@ -276,7 +286,7 @@
           <p class="pied-titre" data-i18n="footer.col.sejour">Le séjour</p>
           <ul>
             <li><a href="/programme/" data-i18n="footer.programme">Le programme</a></li>
-            <li><a href="/parcours/" aria-current="page" data-i18n="footer.parcours">Les parcours</a></li>
+            <li><a href="/parcours/" data-i18n="footer.parcours">Les parcours</a></li>
             <li><a href="/pricing/" data-i18n="footer.tarifs">Tarifs</a></li>
           </ul>
         </div>
@@ -285,6 +295,7 @@
           <ul>
             <li><a href="/#concept" data-i18n="footer.concept">Le concept</a></li>
             <li><a href="/#origines" data-i18n="footer.origines">Nos origines</a></li>
+            <li><a href="/#questions" data-i18n="footer.faq">Questions fréquentes</a></li>
             <li><a href="/contact/" data-i18n="footer.contact">Contact</a></li>
             <li><a href="/plan-du-site/" data-i18n="footer.plan">Plan du site</a></li>
           </ul>

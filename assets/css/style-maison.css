@@ -1,5 +1,5 @@
 /* Habillage partagé du style « maison d'hôtes de la côte basque », décrit dans
-   DESIGN.md. Porté par toute page dont le <body> porte la classe .accueil.
+   assets/brand/CHARTE.md. Porté par toute page dont le <body> porte la classe .accueil.
    Socle commun : /assets/css/belardi.css. Né sur la page d'accueil (index.html),
    repris ici pour les pages qui rejoignent le même univers (ex. /parcours/). */
 
@@ -117,3 +117,50 @@ html:has(body.accueil){scrollbar-color:#646B5F #ECE7DF;background:#ECE7DF}
   .js-revele [data-revele] .cadre img{clip-path:inset(14% 0 0 0);scale:1.1;transition:clip-path 1.5s var(--sortie) calc(var(--d,0ms) + 120ms),scale 1.9s var(--sortie) calc(var(--d,0ms) + 120ms),transform 1.8s var(--sortie)}
   .js-revele [data-revele].est-revele .cadre img{clip-path:inset(0 0 0 0);scale:1}
 }
+
+/* ---- Texte réservé aux lecteurs d'écran ---- */
+.accueil .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---- Formulaires : liste d'attente et contact ----
+   Champs à filet, sans cadre ni arrondi ; l'état de l'envoi s'annonce dans .form-etat. */
+.accueil .piege{position:absolute!important;left:-10000px;width:1px;height:1px;overflow:hidden}
+.accueil .form-ligne{display:flex;align-items:stretch;border-bottom:1px solid currentColor}
+.accueil .form-ligne input{
+  flex:1;min-width:0;background:transparent;border:0;border-radius:0;padding:16px 0;
+  font:300 17px/1.4 var(--f-sans);letter-spacing:.02em;color:inherit;
+}
+.accueil .form-ligne input::placeholder{color:currentColor;opacity:.62}
+.accueil .form-ligne input:focus{outline:none}
+.accueil .form-ligne:focus-within{box-shadow:0 1px 0 currentColor}
+.accueil .form-ligne button{
+  flex:none;background:none;border:0;padding:16px 0 16px 20px;cursor:pointer;color:inherit;
+  font:400 12.5px/1.2 var(--f-sans);letter-spacing:.16em;text-transform:uppercase;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px;
+  transition:text-underline-offset .4s var(--sortie);
+}
+.accueil .form-ligne button:hover{text-underline-offset:10px}
+.accueil .form-ligne button[disabled]{opacity:.55;cursor:progress}
+.accueil .form-note{margin-top:14px;font-size:13.5px;line-height:1.6;opacity:.86}
+.accueil .form-note a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.accueil .form-etat{margin-top:16px;font-size:15.5px;line-height:1.6}
+.accueil .form-etat:empty{display:none}
+.accueil .form-etat a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+/* ---- Bloc « Être prévenu des dates » (Accueil, Programme, Tarifs) ---- */
+.accueil .attente{background:var(--vert);color:var(--ivoire);padding-block:clamp(80px,10vw,140px)}
+.accueil .attente .grille{align-items:end}
+.accueil .attente-texte{grid-column:1 / span 6}
+.accueil .attente .titre{color:var(--ivoire);max-width:15ch}
+.accueil .attente-texte .texte{margin-top:clamp(18px,2vw,26px);max-width:44ch;color:rgba(251,248,238,.9)}
+.accueil .attente-form{grid-column:8 / span 5}
+.accueil .attente-form .form-ligne{border-bottom-color:rgba(251,248,238,.8)}
+.accueil .attente-autre{margin-top:26px}
+@media (max-width:900px){
+  .accueil .attente-texte,.accueil .attente-form{grid-column:1 / -1}
+  .accueil .attente-form{margin-top:36px}
+}
+/* Variante claire, pour une page qui finit déjà sur une bande verte (Tarifs) */
+.accueil .attente--clair{background:transparent;color:var(--encre);border-top:1px solid var(--filet);padding-block:clamp(64px,8vw,112px)}
+.accueil .attente--clair .titre{color:var(--encre)}
+.accueil .attente--clair .attente-texte .texte{color:var(--encre-douce)}
+.accueil .attente--clair .attente-form .form-ligne{border-bottom-color:var(--encre)}

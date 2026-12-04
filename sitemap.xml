@@ -2,72 +2,124 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://belardi-golfhouse.fr/</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://belardi-golfhouse.fr/programme/</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://belardi-golfhouse.fr/pricing/</loc>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://belardi-golfhouse.fr/parcours/</loc>
-    <lastmod>2026-10-23</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://belardi-golfhouse.fr/pricing/</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://belardi-golfhouse.fr/contact/</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://belardi-golfhouse.fr/parcours/seignosse/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://belardi-golfhouse.fr/parcours/hossegor/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://belardi-golfhouse.fr/parcours/chiberta/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://belardi-golfhouse.fr/parcours/phare/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://belardi-golfhouse.fr/parcours/ilbarritz/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://belardi-golfhouse.fr/parcours/arcangues/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://belardi-golfhouse.fr/parcours/makila/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://belardi-golfhouse.fr/parcours/chantaco/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://belardi-golfhouse.fr/parcours/nivelle/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://belardi-golfhouse.fr/parcours/epherra/</loc>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://belardi-golfhouse.fr/mentions-legales/</loc>
-    <lastmod>2026-10-23</lastmod>
-    <priority>0.2</priority>
-  </url>
-  <url>
-    <loc>https://belardi-golfhouse.fr/confidentialite/</loc>
-    <lastmod>2026-10-23</lastmod>
-    <priority>0.2</priority>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>
   <url>
     <loc>https://belardi-golfhouse.fr/cgv/</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://belardi-golfhouse.fr/cgu/</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://belardi-golfhouse.fr/confidentialite/</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://belardi-golfhouse.fr/cookies/</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://belardi-golfhouse.fr/securite/</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://belardi-golfhouse.fr/accessibilite/</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://belardi-golfhouse.fr/plan-du-site/</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

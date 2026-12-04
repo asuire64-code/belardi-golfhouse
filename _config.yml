@@ -1,5 +1,13 @@
 include:
   - .well-known
+# Fichiers de travail : présents dans le dépôt, jamais publiés sur le site
 exclude:
   - _outils
   - README.md
+  - GUIDE.md
+  - package.json
+  - package-lock.json
+  - playwright.config.js
+  - assets/brand/CHARTE.md
+  - "assets/images/*.json"
+  - "assets/images/*CREDITS.md"

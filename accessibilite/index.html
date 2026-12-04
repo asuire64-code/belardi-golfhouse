@@ -24,12 +24,14 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#3E4A33">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#E6DCC8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1F251B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1411" media="(prefers-color-scheme: dark)">
 
 <link rel="preload" href="/assets/fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="preload" href="/assets/fonts/italiana-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/belardi.css">
+<link rel="stylesheet" href="/assets/css/style-maison.css">
 <style>
   .doc-legal{padding:var(--e5) 0 var(--e6);background:var(--bg)}
   .doc-grille{display:grid;grid-template-columns:220px minmax(0,1fr);gap:var(--e6);align-items:start}
@@ -80,6 +82,10 @@
   .formulaire p,.formulaire li{font-size:14.5px}
   .todo{background:rgba(160,87,58,.12);border:1px dashed rgba(160,87,58,.6);color:var(--fg);padding:0 .35rem;font-size:.92em;border-radius:0}
   .plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e4) var(--e5)}
+  /* Dans l'univers de l'accueil : titre principal en Italiana, intertitres en Jost pour rester lisibles */
+  .accueil .doc h1{font-family:var(--f-titre);font-weight:400;font-size:clamp(38px,4.6vw,58px);line-height:1.06;letter-spacing:.014em}
+  .accueil .doc h2{font-family:var(--f-sans);font-weight:400;letter-spacing:.01em;line-height:1.3}
+  .accueil .doc .plan h2{font-family:var(--f-titre);font-size:28px}
   .plan h2{margin-top:0!important}
   .plan ul{list-style:none;padding:0}
   @media(max-width:900px){
@@ -100,9 +106,9 @@
   }
 </style>
 </head>
-<body>
+<body class="accueil">
 
-<input type="checkbox" id="menu" class="burger-ctrl" aria-label="Afficher le menu">
+<input type="checkbox" id="menu" class="burger-ctrl" data-i18n-aria="burger.aria" aria-label="Ouvrir le menu">
 
 <header class="entete">
   <div class="wrap">
@@ -145,10 +151,10 @@
             Español</button></li>
         </ul>
       </div>
-      <a href="/contact/" class="cta" data-i18n="nav.reserver">Réserver</a>
+      <a href="/contact/" class="cta" data-i18n="nav.reserver">Demander les dates</a>
     </div>
 
-    <label class="burger" for="menu" data-i18n-aria="burger.aria" aria-label="Ouvrir le menu"><i></i><i></i></label>
+    <label class="burger" for="menu" aria-hidden="true"><i></i><i></i></label>
   </div>
 </header>
 
@@ -159,7 +165,7 @@
   <a href="/#origines" data-i18n="nav.apropos" onclick="document.getElementById('menu').checked=false">À propos</a>
   <a href="/pricing/" data-i18n="nav.tarifs" onclick="document.getElementById('menu').checked=false">Tarifs</a>
   <a href="/contact/" data-i18n="nav.contact" onclick="document.getElementById('menu').checked=false">Contact</a>
-  <a href="/contact/" class="menu-mobile-cta" data-i18n="nav.reserver" onclick="document.getElementById('menu').checked=false">Réserver</a>
+  <a href="/contact/" class="menu-mobile-cta" data-i18n="nav.reserver" onclick="document.getElementById('menu').checked=false">Demander les dates</a>
   <div class="langues" role="group" aria-label="Choix de la langue">
     <button type="button" data-lang="fr"><svg class="flag" aria-hidden="true" viewBox="0 0 24 16"><rect width="24" height="16" fill="#fff"/><rect width="8" height="16" fill="#002654"/><rect x="16" width="8" height="16" fill="#CE1126"/></svg>FR</button><span class="sep">·</span>
     <button type="button" data-lang="en"><svg class="flag" aria-hidden="true" viewBox="0 0 24 16"><rect width="24" height="16" fill="#012169"/><path d="M0 0L24 16M24 0L0 16" stroke="#fff" stroke-width="3"/><path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.4"/><path d="M12 0V16M0 8H24" stroke="#fff" stroke-width="5"/><path d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="2.6"/></svg>EN</button><span class="sep">·</span>
@@ -186,7 +192,7 @@
     <article class="doc">
       <p class="surtitre">Informations légales</p>
       <h1>Accessibilité</h1>
-      <p class="maj"><span>Dernière mise à jour : 29 octobre 2026</span><button type="button" class="imprimer" onclick="window.print()" data-i18n="legal.imprimer">Imprimer</button></p>
+      <p class="maj"><span>Dernière mise à jour : 4 décembre 2026</span><button type="button" class="imprimer" onclick="window.print()" data-i18n="legal.imprimer">Imprimer</button></p>
       <p class="legal-avis" data-i18n="legal.avis"></p>
       <details class="sommaire" open>
     <summary data-i18n="legal.sommaire">Sommaire</summary>
@@ -194,34 +200,33 @@
       <li><a href="#etat">1. État de conformité</a></li>
       <li><a href="#mesures">2. Ce que nous avons mis en place</a></li>
       <li><a href="#limites">3. Limites connues</a></li>
-      <li><a href="/contact/">4. Nous signaler une difficulté</a></li>
+      <li><a href="#contact">4. Nous signaler une difficulté</a></li>
     </ol>
   </details>
 
 <p class="chapo">Nous voulons que chacun puisse découvrir nos séjours dans de bonnes conditions, quels que soient son équipement et ses capacités. Le Site a été conçu en tenant compte des Règles pour l'accessibilité des contenus Web (WCAG 2.1, niveau AA).</p>
 
 <h2 id="etat">1. État de conformité</h2>
-<p>Le Site n'a pas encore fait l'objet d'un audit d'accessibilité complet. Il est déclaré <strong>partiellement conforme</strong> aux WCAG 2.1 niveau AA. Compte tenu de sa taille, BELARDI Golf House n'est pas soumise à l'obligation légale de publier une déclaration d'accessibilité ; cette page traduit un engagement volontaire.</p>
+<p>Le Site n'a pas encore fait l'objet d'un audit d'accessibilité complet. Il est déclaré <strong>partiellement conforme</strong> aux WCAG 2.1 niveau AA. Compte tenu de sa taille, BELARDI Golf House n'est pas soumise à l'obligation légale de publier une déclaration d'accessibilité ; cette page traduit un engagement volontaire.</p>
 
 <h2 id="mesures">2. Ce que nous avons mis en place</h2>
 <ul>
-  <li>Structure de titres hiérarchisée, zones de navigation identifiées et liens explicites ;</li>
-  <li>contrastes de couleurs vérifiés pour le texte courant, en mode clair comme en mode sombre ;</li>
-  <li>navigation complète au clavier, avec indicateur de focus visible ;</li>
-  <li>textes alternatifs pour les images porteuses d'information ;</li>
-  <li>respect du réglage « réduire les animations » de votre système ;</li>
-  <li>mise en page adaptée à toutes les tailles d'écran et à l'agrandissement du texte jusqu'à 200 %.</li>
+  <li>Structure de titres hiérarchisée, zones de navigation identifiées et liens explicites ;</li>
+  <li>contrastes de couleurs vérifiés pour le texte courant, en mode clair comme en mode sombre ;</li>
+  <li>navigation complète au clavier, avec indicateur de focus visible ;</li>
+  <li>textes alternatifs pour les images porteuses d'information ;</li>
+  <li>respect du réglage « réduire les animations » de votre système ;</li>
+  <li>mise en page adaptée à toutes les tailles d'écran et à l'agrandissement du texte jusqu'à 200 %.</li>
 </ul>
 
 <h2 id="limites">3. Limites connues</h2>
 <ul>
-  <li>La carte interactive de la page « Les parcours » est difficilement utilisable au clavier et avec un lecteur d'écran : les informations qu'elle contient (nom, situation et caractéristiques de chaque golf) sont également présentées sous forme de texte sur la même page.</li>
-  <li>La vérification anti-robot Google reCAPTCHA de la page Contact peut être difficile à utiliser pour certaines personnes : il est toujours possible de nous écrire directement par e-mail.</li>
+  <li>La descente animée « vue du ciel » des pages de golf est décorative : un lien « Passer la descente » mène directement à la fiche, et l'animation s'arrête si vous avez activé le réglage « réduire les animations ».</li>
   <li>La traduction anglaise et espagnole ne couvre pas les documents juridiques, publiés en français.</li>
 </ul>
 
 <h2 id="contact">4. Nous signaler une difficulté</h2>
-<p>Si vous ne parvenez pas à accéder à un contenu ou à un service, écrivez-nous à <a href="mailto:contact@belardi-golfhouse.fr?subject=Accessibilit%C3%A9">contact@belardi-golfhouse.fr</a> : nous vous transmettrons l'information sous une autre forme et corrigerons le problème dans la mesure du possible.</p>
+<p>Si vous ne parvenez pas à accéder à un contenu ou à un service, écrivez-nous à <a href="mailto:contact@belardi-golfhouse.fr?subject=Accessibilit%C3%A9">contact@belardi-golfhouse.fr</a> : nous vous transmettrons l'information sous une autre forme et corrigerons le problème dans la mesure du possible.</p>
 <p>Pour toute question sur l'accessibilité du <strong>séjour lui-même</strong> (déplacements, voiturettes, hébergement), consultez l'article <a href="/cgv/#mobilite">Voyageurs à mobilité réduite</a> des conditions générales de vente.</p>
     </article>
   </div>
@@ -236,8 +241,8 @@
           <b>Belardi</b>
           <span class="gh">GOLF HOUSE</span>
         </a>
-        <p class="pied-baseline" data-i18n="footer.accroche">Une semaine de golf tout compris sur la Côte basque, en petit groupe de six golfeurs.</p>
-        <a class="pied-cta" href="/contact/" data-i18n="footer.cta">Demander les prochaines dates</a>
+        <p class="pied-baseline" data-i18n="footer.accroche">Une semaine de golf tout compris sur la Côte basque, jusqu'à six golfeurs.</p>
+        <a class="pied-cta" href="/contact/" data-i18n="footer.cta">Demander les dates</a>
       </div>
 
       <nav class="pied-nav" data-i18n-aria="footer.nav.aria" aria-label="Plan du pied de page">
@@ -254,6 +259,7 @@
           <ul>
             <li><a href="/#concept" data-i18n="footer.concept">Le concept</a></li>
             <li><a href="/#origines" data-i18n="footer.origines">Nos origines</a></li>
+            <li><a href="/#questions" data-i18n="footer.faq">Questions fréquentes</a></li>
             <li><a href="/contact/" data-i18n="footer.contact">Contact</a></li>
             <li><a href="/plan-du-site/" data-i18n="footer.plan">Plan du site</a></li>
           </ul>

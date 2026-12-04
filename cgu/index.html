@@ -24,12 +24,14 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#3E4A33">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#E6DCC8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1F251B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1411" media="(prefers-color-scheme: dark)">
 
 <link rel="preload" href="/assets/fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="preload" href="/assets/fonts/italiana-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/belardi.css">
+<link rel="stylesheet" href="/assets/css/style-maison.css">
 <style>
   .doc-legal{padding:var(--e5) 0 var(--e6);background:var(--bg)}
   .doc-grille{display:grid;grid-template-columns:220px minmax(0,1fr);gap:var(--e6);align-items:start}
@@ -80,6 +82,10 @@
   .formulaire p,.formulaire li{font-size:14.5px}
   .todo{background:rgba(160,87,58,.12);border:1px dashed rgba(160,87,58,.6);color:var(--fg);padding:0 .35rem;font-size:.92em;border-radius:0}
   .plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e4) var(--e5)}
+  /* Dans l'univers de l'accueil : titre principal en Italiana, intertitres en Jost pour rester lisibles */
+  .accueil .doc h1{font-family:var(--f-titre);font-weight:400;font-size:clamp(38px,4.6vw,58px);line-height:1.06;letter-spacing:.014em}
+  .accueil .doc h2{font-family:var(--f-sans);font-weight:400;letter-spacing:.01em;line-height:1.3}
+  .accueil .doc .plan h2{font-family:var(--f-titre);font-size:28px}
   .plan h2{margin-top:0!important}
   .plan ul{list-style:none;padding:0}
   @media(max-width:900px){
@@ -100,9 +106,9 @@
   }
 </style>
 </head>
-<body>
+<body class="accueil">
 
-<input type="checkbox" id="menu" class="burger-ctrl" aria-label="Afficher le menu">
+<input type="checkbox" id="menu" class="burger-ctrl" data-i18n-aria="burger.aria" aria-label="Ouvrir le menu">
 
 <header class="entete">
   <div class="wrap">
@@ -145,10 +151,10 @@
             Español</button></li>
         </ul>
       </div>
-      <a href="/contact/" class="cta" data-i18n="nav.reserver">Réserver</a>
+      <a href="/contact/" class="cta" data-i18n="nav.reserver">Demander les dates</a>
     </div>
 
-    <label class="burger" for="menu" data-i18n-aria="burger.aria" aria-label="Ouvrir le menu"><i></i><i></i></label>
+    <label class="burger" for="menu" aria-hidden="true"><i></i><i></i></label>
   </div>
 </header>
 
@@ -159,7 +165,7 @@
   <a href="/#origines" data-i18n="nav.apropos" onclick="document.getElementById('menu').checked=false">À propos</a>
   <a href="/pricing/" data-i18n="nav.tarifs" onclick="document.getElementById('menu').checked=false">Tarifs</a>
   <a href="/contact/" data-i18n="nav.contact" onclick="document.getElementById('menu').checked=false">Contact</a>
-  <a href="/contact/" class="menu-mobile-cta" data-i18n="nav.reserver" onclick="document.getElementById('menu').checked=false">Réserver</a>
+  <a href="/contact/" class="menu-mobile-cta" data-i18n="nav.reserver" onclick="document.getElementById('menu').checked=false">Demander les dates</a>
   <div class="langues" role="group" aria-label="Choix de la langue">
     <button type="button" data-lang="fr"><svg class="flag" aria-hidden="true" viewBox="0 0 24 16"><rect width="24" height="16" fill="#fff"/><rect width="8" height="16" fill="#002654"/><rect x="16" width="8" height="16" fill="#CE1126"/></svg>FR</button><span class="sep">·</span>
     <button type="button" data-lang="en"><svg class="flag" aria-hidden="true" viewBox="0 0 24 16"><rect width="24" height="16" fill="#012169"/><path d="M0 0L24 16M24 0L0 16" stroke="#fff" stroke-width="3"/><path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.4"/><path d="M12 0V16M0 8H24" stroke="#fff" stroke-width="5"/><path d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="2.6"/></svg>EN</button><span class="sep">·</span>
@@ -186,7 +192,7 @@
     <article class="doc">
       <p class="surtitre">Informations légales</p>
       <h1>Conditions générales d'utilisation</h1>
-      <p class="maj"><span>Dernière mise à jour : 29 octobre 2026</span><button type="button" class="imprimer" onclick="window.print()" data-i18n="legal.imprimer">Imprimer</button></p>
+      <p class="maj"><span>Dernière mise à jour : 4 décembre 2026</span><button type="button" class="imprimer" onclick="window.print()" data-i18n="legal.imprimer">Imprimer</button></p>
       <p class="legal-avis" data-i18n="legal.avis"></p>
       <details class="sommaire" open>
     <summary data-i18n="legal.sommaire">Sommaire</summary>
@@ -204,22 +210,22 @@
     </ol>
   </details>
 
-<p class="chapo">Les présentes conditions générales d'utilisation (« CGU ») encadrent l'accès au site <strong>belardi-golfhouse.fr</strong> (le « Site ») et son utilisation. La vente des séjours relève des <a href="/cgv/">conditions générales de vente</a>.</p>
+<p class="chapo">Les présentes conditions générales d'utilisation (« CGU ») encadrent l'accès au site <strong>belardi-golfhouse.fr</strong> (le « Site ») et son utilisation. La vente des séjours relève des <a href="/cgv/">conditions générales de vente</a>.</p>
 
 <h2 id="objet">1. Objet et acceptation</h2>
 <p>Le Site présente les séjours de golf BELARDI Golf House et permet de nous adresser une demande d'information ou de devis. En naviguant sur le Site, vous acceptez les présentes CGU. L'éditeur est identifié dans les <a href="/mentions-legales/">mentions légales</a>.</p>
 
 <h2 id="acces">2. Accès au Site</h2>
-<p>Le Site est accessible gratuitement, sans création de compte. Les frais de connexion et l'équipement nécessaire restent à votre charge. Nous nous efforçons d'assurer un accès continu, sans pouvoir le garantir : le Site peut être interrompu pour maintenance, mise à jour ou en raison d'un incident technique, sans que notre responsabilité puisse être engagée.</p>
+<p>Le Site est accessible gratuitement, sans création de compte. Les frais de connexion et l'équipement nécessaire restent à votre charge. Nous nous efforçons d'assurer un accès continu, sans pouvoir le garantir : le Site peut être interrompu pour maintenance, mise à jour ou en raison d'un incident technique, sans que notre responsabilité puisse être engagée.</p>
 
 <h2 id="contenus">3. Informations publiées</h2>
-<p>Les descriptions des parcours, du programme, de l'hébergement et les tarifs sont fournies de bonne foi à titre indicatif. Elles ne constituent pas une offre ferme : seul le devis remis avant la réservation précise le contenu et le prix du séjour. Les fiches des golfs reprennent des informations publiques susceptibles d'évoluer ; reportez-vous au site de chaque golf pour les informations officielles.</p>
+<p>Les descriptions des parcours, du programme, de l'hébergement et les tarifs sont fournies de bonne foi à titre indicatif. Elles ne constituent pas une offre ferme : seul le devis remis avant la réservation précise le contenu et le prix du séjour. Les fiches des golfs reprennent des informations publiques susceptibles d'évoluer ; reportez-vous au site de chaque golf pour les informations officielles.</p>
 
 <h2 id="formulaire">4. Formulaire de contact</h2>
-<p>Le formulaire prépare un e-mail dans votre messagerie, que vous restez libre d'envoyer. Vous vous engagez à fournir des informations exactes et à ne pas utiliser le formulaire à des fins de prospection commerciale non sollicitée, d'envoi de contenus illicites ou de tentative de fraude. Le traitement de vos données est décrit dans la <a href="/confidentialite/">politique de confidentialité</a>.</p>
+<p>Le formulaire transmet votre message par e-mail, par l'intermédiaire du service FormSubmit. Vous vous engagez à fournir des informations exactes et à ne pas utiliser le formulaire à des fins de prospection commerciale non sollicitée, d'envoi de contenus illicites ou de tentative de fraude. Le traitement de vos données est décrit dans la <a href="/confidentialite/">politique de confidentialité</a>.</p>
 
 <h2 id="usage">5. Usage autorisé</h2>
-<p>Vous vous engagez à utiliser le Site conformément à sa destination et à la loi. Sont notamment interdits : toute tentative d'accès non autorisé ou d'altération du Site, l'extraction systématique de son contenu par des moyens automatisés à des fins commerciales, et toute utilisation susceptible d'en perturber le fonctionnement.</p>
+<p>Vous vous engagez à utiliser le Site conformément à sa destination et à la loi. Sont notamment interdits : toute tentative d'accès non autorisé ou d'altération du Site, l'extraction systématique de son contenu par des moyens automatisés à des fins commerciales, et toute utilisation susceptible d'en perturber le fonctionnement.</p>
 
 <h2 id="propriete">6. Propriété intellectuelle</h2>
 <p>Les contenus du Site sont protégés (voir les <a href="/mentions-legales/#propriete">mentions légales</a>). Vous pouvez partager le lien d'une page ou citer brièvement un contenu en indiquant sa source. Toute autre reproduction nécessite notre accord écrit.</p>
@@ -234,7 +240,7 @@
 <p>Pour signaler un contenu inexact, illicite ou une faille de sécurité, écrivez à <a href="mailto:contact@belardi-golfhouse.fr">contact@belardi-golfhouse.fr</a>. La procédure de signalement de vulnérabilité est décrite sur la page <a href="/securite/">Sécurité</a>.</p>
 
 <h2 id="modification">10. Modification et droit applicable</h2>
-<p>Nous pouvons faire évoluer les CGU à tout moment ; la version applicable est celle en ligne lors de votre visite. Les CGU sont soumises au droit français. Tout litige relatif à l'utilisation du Site relève, à défaut d'accord amiable, des juridictions françaises compétentes, sous réserve des règles protectrices dont bénéficient les consommateurs.</p>
+<p>Nous pouvons faire évoluer les CGU à tout moment ; la version applicable est celle en ligne lors de votre visite. Les CGU sont soumises au droit français. Tout litige relatif à l'utilisation du Site relève, à défaut d'accord amiable, des juridictions françaises compétentes, sous réserve des règles protectrices dont bénéficient les consommateurs.</p>
     </article>
   </div>
 </main>
@@ -248,8 +254,8 @@
           <b>Belardi</b>
           <span class="gh">GOLF HOUSE</span>
         </a>
-        <p class="pied-baseline" data-i18n="footer.accroche">Une semaine de golf tout compris sur la Côte basque, en petit groupe de six golfeurs.</p>
-        <a class="pied-cta" href="/contact/" data-i18n="footer.cta">Demander les prochaines dates</a>
+        <p class="pied-baseline" data-i18n="footer.accroche">Une semaine de golf tout compris sur la Côte basque, jusqu'à six golfeurs.</p>
+        <a class="pied-cta" href="/contact/" data-i18n="footer.cta">Demander les dates</a>
       </div>
 
       <nav class="pied-nav" data-i18n-aria="footer.nav.aria" aria-label="Plan du pied de page">
@@ -266,6 +272,7 @@
           <ul>
             <li><a href="/#concept" data-i18n="footer.concept">Le concept</a></li>
             <li><a href="/#origines" data-i18n="footer.origines">Nos origines</a></li>
+            <li><a href="/#questions" data-i18n="footer.faq">Questions fréquentes</a></li>
             <li><a href="/contact/" data-i18n="footer.contact">Contact</a></li>
             <li><a href="/plan-du-site/" data-i18n="footer.plan">Plan du site</a></li>
           </ul>

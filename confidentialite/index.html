@@ -24,12 +24,14 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#3E4A33">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#E6DCC8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1F251B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1411" media="(prefers-color-scheme: dark)">
 
 <link rel="preload" href="/assets/fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="preload" href="/assets/fonts/italiana-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/belardi.css">
+<link rel="stylesheet" href="/assets/css/style-maison.css">
 <style>
   .doc-legal{padding:var(--e5) 0 var(--e6);background:var(--bg)}
   .doc-grille{display:grid;grid-template-columns:220px minmax(0,1fr);gap:var(--e6);align-items:start}
@@ -80,6 +82,10 @@
   .formulaire p,.formulaire li{font-size:14.5px}
   .todo{background:rgba(160,87,58,.12);border:1px dashed rgba(160,87,58,.6);color:var(--fg);padding:0 .35rem;font-size:.92em;border-radius:0}
   .plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e4) var(--e5)}
+  /* Dans l'univers de l'accueil : titre principal en Italiana, intertitres en Jost pour rester lisibles */
+  .accueil .doc h1{font-family:var(--f-titre);font-weight:400;font-size:clamp(38px,4.6vw,58px);line-height:1.06;letter-spacing:.014em}
+  .accueil .doc h2{font-family:var(--f-sans);font-weight:400;letter-spacing:.01em;line-height:1.3}
+  .accueil .doc .plan h2{font-family:var(--f-titre);font-size:28px}
   .plan h2{margin-top:0!important}
   .plan ul{list-style:none;padding:0}
   @media(max-width:900px){
@@ -100,9 +106,9 @@
   }
 </style>
 </head>
-<body>
+<body class="accueil">
 
-<input type="checkbox" id="menu" class="burger-ctrl" aria-label="Afficher le menu">
+<input type="checkbox" id="menu" class="burger-ctrl" data-i18n-aria="burger.aria" aria-label="Ouvrir le menu">
 
 <header class="entete">
   <div class="wrap">
@@ -145,10 +151,10 @@
             Español</button></li>
         </ul>
       </div>
-      <a href="/contact/" class="cta" data-i18n="nav.reserver">Réserver</a>
+      <a href="/contact/" class="cta" data-i18n="nav.reserver">Demander les dates</a>
     </div>
 
-    <label class="burger" for="menu" data-i18n-aria="burger.aria" aria-label="Ouvrir le menu"><i></i><i></i></label>
+    <label class="burger" for="menu" aria-hidden="true"><i></i><i></i></label>
   </div>
 </header>
 
@@ -159,7 +165,7 @@
   <a href="/#origines" data-i18n="nav.apropos" onclick="document.getElementById('menu').checked=false">À propos</a>
   <a href="/pricing/" data-i18n="nav.tarifs" onclick="document.getElementById('menu').checked=false">Tarifs</a>
   <a href="/contact/" data-i18n="nav.contact" onclick="document.getElementById('menu').checked=false">Contact</a>
-  <a href="/contact/" class="menu-mobile-cta" data-i18n="nav.reserver" onclick="document.getElementById('menu').checked=false">Réserver</a>
+  <a href="/contact/" class="menu-mobile-cta" data-i18n="nav.reserver" onclick="document.getElementById('menu').checked=false">Demander les dates</a>
   <div class="langues" role="group" aria-label="Choix de la langue">
     <button type="button" data-lang="fr"><svg class="flag" aria-hidden="true" viewBox="0 0 24 16"><rect width="24" height="16" fill="#fff"/><rect width="8" height="16" fill="#002654"/><rect x="16" width="8" height="16" fill="#CE1126"/></svg>FR</button><span class="sep">·</span>
     <button type="button" data-lang="en"><svg class="flag" aria-hidden="true" viewBox="0 0 24 16"><rect width="24" height="16" fill="#012169"/><path d="M0 0L24 16M24 0L0 16" stroke="#fff" stroke-width="3"/><path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.4"/><path d="M12 0V16M0 8H24" stroke="#fff" stroke-width="5"/><path d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="2.6"/></svg>EN</button><span class="sep">·</span>
@@ -186,7 +192,7 @@
     <article class="doc">
       <p class="surtitre">Vos données</p>
       <h1>Politique de confidentialité</h1>
-      <p class="maj"><span>Dernière mise à jour : 29 octobre 2026</span><button type="button" class="imprimer" onclick="window.print()" data-i18n="legal.imprimer">Imprimer</button></p>
+      <p class="maj"><span>Dernière mise à jour : 4 décembre 2026</span><button type="button" class="imprimer" onclick="window.print()" data-i18n="legal.imprimer">Imprimer</button></p>
       <p class="legal-avis" data-i18n="legal.avis"></p>
       <details class="sommaire" open>
     <summary data-i18n="legal.sommaire">Sommaire</summary>
@@ -204,7 +210,7 @@
     </ol>
   </details>
 
-<p class="chapo">BELARDI Golf House organise des séjours de golf en petit groupe. Pour cela, nous avons besoin de quelques informations sur vous : qui vous êtes, comment vous joindre, votre niveau de jeu et ce qui est utile à votre confort pendant le séjour. Cette politique explique, conformément au Règlement général sur la protection des données (RGPD) et à la loi « Informatique et Libertés », quelles données nous traitons, pourquoi, combien de temps et quels sont vos droits.</p>
+<p class="chapo">BELARDI Golf House organise des séjours de golf en petit groupe. Pour cela, nous avons besoin de quelques informations sur vous : qui vous êtes, comment vous joindre, votre niveau de jeu et ce qui est utile à votre confort pendant le séjour. Cette politique explique, conformément au Règlement général sur la protection des données (RGPD) et à la loi « Informatique et Libertés », quelles données nous traitons, pourquoi, combien de temps et quels sont vos droits.</p>
 
 <div class="essentiel">
   <p class="essentiel-titre">L'essentiel</p>
@@ -213,16 +219,16 @@
     <li>Nous ne vendons ni ne louons jamais vos données.</li>
     <li>Le Site ne dépose aucun cookie publicitaire ni de mesure d'audience.</li>
     <li>Les informations de santé (allergies, contre-indications) ne sont recueillies qu'avec votre accord explicite et supprimées après le séjour.</li>
-    <li>Vous pouvez à tout moment accéder à vos données, les corriger ou les faire supprimer : <a href="mailto:contact@belardi-golfhouse.fr">contact@belardi-golfhouse.fr</a>.</li>
+    <li>Vous pouvez à tout moment accéder à vos données, les corriger ou les faire supprimer : <a href="mailto:contact@belardi-golfhouse.fr">contact@belardi-golfhouse.fr</a>.</li>
   </ul>
 </div>
 
 <h2 id="responsable">1. Responsable du traitement</h2>
-<p>Le responsable du traitement est <span class="todo">À COMPLÉTER — dénomination sociale</span>, exploitant la marque BELARDI Golf House, dont le siège est situé <span class="todo">À COMPLÉTER — adresse</span> (« Belardi », « nous »).</p>
-<p>Pour toute question relative à vos données : <a href="mailto:contact@belardi-golfhouse.fr">contact@belardi-golfhouse.fr</a>, en précisant en objet « Données personnelles ». Compte tenu de sa taille et de la nature de ses traitements, Belardi n'est pas tenue de désigner un délégué à la protection des données ; un référent interne traite vos demandes.</p>
+<p>Le responsable du traitement est Antoine Suire, porteur du projet BELARDI Golf House (« Belardi », « nous »), joignable à <a href="mailto:contact@belardi-golfhouse.fr">contact@belardi-golfhouse.fr</a>. Les coordonnées de la société exploitante, en cours de création, seront publiées ici avant l'ouverture des réservations.</p>
+<p>Pour toute question relative à vos données : <a href="mailto:contact@belardi-golfhouse.fr">contact@belardi-golfhouse.fr</a>, en précisant en objet « Données personnelles ». Compte tenu de sa taille et de la nature de ses traitements, Belardi n'est pas tenue de désigner un délégué à la protection des données ; un référent interne traite vos demandes.</p>
 
 <h2 id="donnees">2. Données que nous traitons</h2>
-<p>Selon votre relation avec nous, nous traitons les catégories suivantes :</p>
+<p>Selon votre relation avec nous, nous traitons les catégories suivantes :</p>
 <dl>
   <dt>Identité et coordonnées</dt>
   <dd>Nom, prénom, adresse e-mail, téléphone, adresse postale de facturation.</dd>
@@ -237,26 +243,26 @@
   <dt>Images de coaching</dt>
   <dd>Vidéos et photos de votre swing réalisées pendant les séances, pour l'analyse technique.</dd>
   <dt>Données de facturation</dt>
-  <dd>Devis, contrat, factures, montants et dates de paiement. Nous ne collectons ni ne conservons vos numéros de carte bancaire : les paiements passent par votre banque ou un prestataire de paiement agréé.</dd>
+  <dd>Devis, contrat, factures, montants et dates de paiement. Nous ne collectons ni ne conservons vos numéros de carte bancaire : les paiements passent par votre banque ou un prestataire de paiement agréé.</dd>
   <dt>Données techniques</dt>
   <dd>Lors de votre visite, notre hébergeur reçoit techniquement votre adresse IP et les informations de votre navigateur pour vous afficher les pages. Votre choix de langue est conservé dans votre navigateur (voir la <a href="/cookies/">politique cookies</a>).</dd>
 </dl>
-<p>Le formulaire de contact du Site ouvre votre propre messagerie : votre message nous parvient par e-mail et n'est pas stocké sur le Site. Les champs marqués comme obligatoires sont nécessaires pour vous répondre ; sans eux, nous ne pourrions pas traiter votre demande.</p>
+<p>Le formulaire de contact et le formulaire « Être prévenu des dates » transmettent votre message au service FormSubmit (formsubmit.co), qui nous l'achemine par e-mail ; le Site lui-même ne le conserve pas. Les champs marqués d'un astérisque sont nécessaires pour vous répondre ; sans eux, nous ne pourrions pas traiter votre demande. Le questionnaire facultatif « Étude 2027 » enregistre vos réponses dans un tableur privé Google Sheets ; la notice affichée dans le questionnaire précise les données collectées et leur durée de conservation.</p>
 
 <h2 id="finalites">3. Pourquoi nous les utilisons</h2>
-<div class="tableau">
+<div class="tableau" tabindex="0" role="region" aria-label="Finalités, bases légales et durées de conservation">
 <table>
   <thead><tr><th scope="col">Finalité</th><th scope="col">Base légale</th><th scope="col">Durée de conservation</th></tr></thead>
   <tbody>
     <tr><td>Répondre à vos questions et demandes de devis</td><td>Mesures précontractuelles prises à votre demande</td><td>3 ans après le dernier contact, puis suppression</td></tr>
-    <tr><td>Conclure et exécuter le contrat de séjour : réservation des départs, hébergement, repas, coaching, transferts</td><td>Exécution du contrat</td><td>Durée du contrat, puis 5 ans (prescription civile)</td></tr>
+    <tr><td>Conclure et exécuter le contrat de séjour : réservation des départs, hébergement, repas, coaching, transferts</td><td>Exécution du contrat</td><td>Durée du contrat, puis 5 ans (prescription civile)</td></tr>
     <tr><td>Facturation et comptabilité</td><td>Obligation légale</td><td>10 ans à compter de la clôture de l'exercice (article L.123-22 du Code de commerce)</td></tr>
     <tr><td>Adapter les repas et les séances à vos allergies ou contre-indications</td><td>Consentement explicite (article 9.2.a du RGPD)</td><td>Supprimées au plus tard 1 mois après la fin du séjour</td></tr>
     <tr><td>Contacter un proche en cas d'urgence pendant le séjour</td><td>Intérêt vital et exécution du contrat</td><td>Supprimées au plus tard 1 mois après la fin du séjour</td></tr>
     <tr><td>Analyse vidéo du swing pendant le coaching</td><td>Exécution du contrat</td><td>Remises au golfeur, puis supprimées de nos supports 3 mois après le séjour</td></tr>
     <tr><td>Utiliser des photos ou vidéos où vous êtes reconnaissable sur le Site ou nos réseaux</td><td>Consentement écrit, retirable à tout moment</td><td>Jusqu'au retrait du consentement, et au plus 5 ans</td></tr>
-    <tr><td>Protéger le formulaire de contact contre les robots (Google reCAPTCHA)</td><td>Consentement, recueilli par le clic d'activation</td><td>Cookies Google : jusqu'à 6 mois</td></tr>
-    <tr><td>Vous informer de nos prochaines dates, si vous l'avez demandé</td><td>Consentement (clients : intérêt légitime pour des séjours analogues, avec opposition possible à chaque envoi)</td><td>3 ans après le dernier contact</td></tr>
+    <tr><td>Mieux connaître les attentes des golfeurs (questionnaire facultatif « Étude 2027 »)</td><td>Consentement</td><td>Précisée dans la notice du questionnaire</td></tr>
+    <tr><td>Vous informer de nos prochaines dates, si vous l'avez demandé</td><td>Consentement (clients : intérêt légitime pour des séjours analogues, avec opposition possible à chaque envoi)</td><td>3 ans après le dernier contact</td></tr>
     <tr><td>Gérer vos demandes d'exercice de droits</td><td>Obligation légale</td><td>Durée de traitement, puis 5 ans (preuve)</td></tr>
     <tr><td>Constater, exercer ou défendre nos droits (réclamation, litige)</td><td>Intérêt légitime</td><td>Durée de la prescription applicable</td></tr>
   </tbody>
@@ -265,41 +271,39 @@
 <p>À l'expiration de ces durées, les données sont supprimées ou rendues anonymes. Nous ne prenons aucune décision fondée exclusivement sur un traitement automatisé et ne réalisons aucun profilage.</p>
 
 <h2 id="sante">4. Informations de santé</h2>
-<p>Un séjour sportif et gastronomique suppose parfois de connaître une allergie alimentaire ou une contre-indication physique. Ces informations relèvent des données de santé, protégées par l'article 9 du RGPD. Nous les recueillons uniquement si vous choisissez de nous les transmettre, avec votre accord explicite, et nous ne les communiquons qu'aux seules personnes qui en ont besoin : le cuisinier ou le restaurateur pour une allergie, le coach pour une contre-indication. Vous pouvez retirer votre accord à tout moment ; nous ne pourrons alors plus adapter les prestations concernées.</p>
+<p>Un séjour sportif et gastronomique suppose parfois de connaître une allergie alimentaire ou une contre-indication physique. Ces informations relèvent des données de santé, protégées par l'article 9 du RGPD. Nous les recueillons uniquement si vous choisissez de nous les transmettre, avec votre accord explicite, et nous ne les communiquons qu'aux seules personnes qui en ont besoin : le cuisinier ou le restaurateur pour une allergie, le coach pour une contre-indication. Vous pouvez retirer votre accord à tout moment ; nous ne pourrons alors plus adapter les prestations concernées.</p>
 <p>Nous ne demandons aucun certificat médical ni aucun dossier médical.</p>
 
 <h2 id="destinataires">5. Qui reçoit vos données</h2>
-<p>Vos données sont traitées par l'équipe de Belardi et, pour la seule part nécessaire à leur mission, par :</p>
+<p>Vos données sont traitées par l'équipe de Belardi et, pour la seule part nécessaire à leur mission, par :</p>
 <ul>
-  <li><strong>les prestataires du séjour</strong> : golfs (nom, index, numéro de licence pour la réservation des départs), hébergement, restaurateurs, enseignants de golf, transporteurs pour les transferts ;</li>
-  <li><strong>nos prestataires techniques</strong>, agissant comme sous-traitants : GitHub, Inc. (hébergement du Site), OVH SAS (nom de domaine), <span class="todo">À COMPLÉTER — fournisseur de messagerie (ex. OVH, Google Workspace, Microsoft 365)</span>, <span class="todo">À COMPLÉTER — banque ou prestataire de paiement</span> ;</li>
-  <li><strong>Google Ireland Ltd</strong>, pour la vérification anti-robot reCAPTCHA de la page Contact, uniquement si vous l'activez (voir la <a href="/cookies/">politique cookies</a>) ;</li>
-  <li><strong>nos conseils</strong> : expert-comptable, avocat, soumis au secret professionnel ;</li>
-  <li><strong>l'assureur ou le garant financier</strong>, en cas de sinistre ou de mise en jeu de la garantie ;</li>
+  <li><strong>les prestataires du séjour</strong> : golfs (nom, index, numéro de licence pour la réservation des départs), hébergement, restaurateurs, enseignants de golf, transporteurs pour les transferts ;</li>
+  <li><strong>nos prestataires techniques</strong>, agissant comme sous-traitants : GitHub, Inc. (hébergement du Site), OVH SAS (nom de domaine), FormSubmit (acheminement des formulaires du Site par e-mail), Google Ireland Ltd (questionnaire « Étude 2027 »), notre fournisseur de messagerie et, après l'ouverture des réservations, notre banque ou prestataire de paiement ;</li>
+  <li><strong>nos conseils</strong> : expert-comptable, avocat, soumis au secret professionnel ;</li>
+  <li><strong>l'assureur ou le garant financier</strong>, en cas de sinistre ou de mise en jeu de la garantie ;</li>
   <li><strong>les autorités</strong>, lorsque la loi l'exige.</li>
 </ul>
-<p>Lorsque vous interagissez avec notre compte Instagram, Meta Platforms Ireland Ltd traite vos données selon sa propre politique ; Belardi et Meta sont responsables conjoints des statistiques de fréquentation de la page.</p>
-<p>La carte interactive de la page « Les parcours » affiche des fonds de carte OpenStreetMap : leur chargement transmet votre adresse IP aux serveurs de la fondation OpenStreetMap (Royaume-Uni, pays reconnu comme offrant un niveau de protection adéquat par la Commission européenne).</p>
+<p>Lorsque vous interagissez avec notre compte Instagram, Meta Platforms Ireland Ltd traite vos données selon sa propre politique ; Belardi et Meta sont responsables conjoints des statistiques de fréquentation de la page.</p>
 
 <h2 id="transferts">6. Transferts hors de l'Union européenne</h2>
-<p>Notre hébergeur GitHub, Inc. est établi aux États-Unis ; les données recueillies par Google reCAPTCHA peuvent également y être traitées par Google LLC. Ces transferts sont encadrés par la décision d'adéquation de la Commission européenne relative au cadre de protection des données UE–États-Unis (Data Privacy Framework) et, à défaut, par les clauses contractuelles types de la Commission. Aucune autre donnée n'est transférée hors de l'Espace économique européen sans garanties équivalentes ; vous pouvez en obtenir copie sur demande.</p>
+<p>Notre hébergeur GitHub, Inc. est établi aux États-Unis ; le service FormSubmit, qui achemine les formulaires du Site, peut également traiter vos messages hors de l'Union européenne. Si vous préférez qu'aucune donnée ne transite par ce service, écrivez-nous directement par e-mail. Ces transferts sont encadrés, lorsque c'est possible, par la décision d'adéquation de la Commission européenne relative au cadre de protection des données UE–États-Unis (Data Privacy Framework) et, à défaut, par les clauses contractuelles types de la Commission. Aucune autre donnée n'est transférée hors de l'Espace économique européen sans garanties équivalentes ; vous pouvez en obtenir copie sur demande.</p>
 
 <h2 id="securite">7. Sécurité</h2>
 <p>Le Site est servi exclusivement en HTTPS. L'accès aux données est limité aux personnes qui en ont besoin, nos outils sont protégés par une authentification forte et les données de santé sont conservées séparément du reste du dossier. Les mesures prises sont détaillées sur la page <a href="/securite/">Sécurité</a>. En cas de violation de données présentant un risque pour vous, nous notifierons la CNIL dans les 72 heures et vous informerons si la loi l'exige.</p>
 
 <h2 id="droits">8. Vos droits</h2>
-<p>Vous disposez des droits suivants sur vos données :</p>
+<p>Vous disposez des droits suivants sur vos données :</p>
 <ul>
-  <li><strong>accès</strong> : savoir quelles données nous détenons et en obtenir copie ;</li>
-  <li><strong>rectification</strong> des données inexactes ou incomplètes ;</li>
-  <li><strong>effacement</strong>, sauf obligation légale de conservation ;</li>
-  <li><strong>limitation</strong> du traitement pendant l'examen d'une contestation ;</li>
-  <li><strong>opposition</strong> au traitement fondé sur notre intérêt légitime, et à tout moment à la prospection ;</li>
-  <li><strong>portabilité</strong> des données que vous nous avez fournies, dans un format structuré ;</li>
-  <li><strong>retrait de votre consentement</strong>, sans remettre en cause les traitements déjà réalisés ;</li>
+  <li><strong>accès</strong> : savoir quelles données nous détenons et en obtenir copie ;</li>
+  <li><strong>rectification</strong> des données inexactes ou incomplètes ;</li>
+  <li><strong>effacement</strong>, sauf obligation légale de conservation ;</li>
+  <li><strong>limitation</strong> du traitement pendant l'examen d'une contestation ;</li>
+  <li><strong>opposition</strong> au traitement fondé sur notre intérêt légitime, et à tout moment à la prospection ;</li>
+  <li><strong>portabilité</strong> des données que vous nous avez fournies, dans un format structuré ;</li>
+  <li><strong>retrait de votre consentement</strong>, sans remettre en cause les traitements déjà réalisés ;</li>
   <li><strong>directives post-mortem</strong> sur le sort de vos données après votre décès.</li>
 </ul>
-<p>Pour les exercer, écrivez à <a href="mailto:contact@belardi-golfhouse.fr">contact@belardi-golfhouse.fr</a>. Nous répondons dans un délai d'un mois, prolongeable de deux mois pour une demande complexe ; nous vous en informerons alors. En cas de doute raisonnable sur votre identité, nous pourrons vous demander un justificatif.</p>
+<p>Pour les exercer, écrivez à <a href="mailto:contact@belardi-golfhouse.fr">contact@belardi-golfhouse.fr</a>. Nous répondons dans un délai d'un mois, prolongeable de deux mois pour une demande complexe ; nous vous en informerons alors. En cas de doute raisonnable sur votre identité, nous pourrons vous demander un justificatif.</p>
 <p>Si vous estimez, après nous avoir contactés, que vos droits ne sont pas respectés, vous pouvez introduire une réclamation auprès de la CNIL — 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07 — <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">cnil.fr</a>.</p>
 <p>Vous pouvez également vous inscrire gratuitement sur la liste d'opposition au démarchage téléphonique Bloctel (<a href="https://www.bloctel.gouv.fr" rel="noopener">bloctel.gouv.fr</a>).</p>
 
@@ -321,8 +325,8 @@
           <b>Belardi</b>
           <span class="gh">GOLF HOUSE</span>
         </a>
-        <p class="pied-baseline" data-i18n="footer.accroche">Une semaine de golf tout compris sur la Côte basque, en petit groupe de six golfeurs.</p>
-        <a class="pied-cta" href="/contact/" data-i18n="footer.cta">Demander les prochaines dates</a>
+        <p class="pied-baseline" data-i18n="footer.accroche">Une semaine de golf tout compris sur la Côte basque, jusqu'à six golfeurs.</p>
+        <a class="pied-cta" href="/contact/" data-i18n="footer.cta">Demander les dates</a>
       </div>
 
       <nav class="pied-nav" data-i18n-aria="footer.nav.aria" aria-label="Plan du pied de page">
@@ -339,6 +343,7 @@
           <ul>
             <li><a href="/#concept" data-i18n="footer.concept">Le concept</a></li>
             <li><a href="/#origines" data-i18n="footer.origines">Nos origines</a></li>
+            <li><a href="/#questions" data-i18n="footer.faq">Questions fréquentes</a></li>
             <li><a href="/contact/" data-i18n="footer.contact">Contact</a></li>
             <li><a href="/plan-du-site/" data-i18n="footer.plan">Plan du site</a></li>
           </ul>

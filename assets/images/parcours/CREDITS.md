@@ -49,5 +49,5 @@ sont pas reprises sans leur accord.
 
 ## Anciennes photos d'illustration
 
-`links-dune-*`, `pinede-verte-*`, `collines-basques-*` et `vallee-boisee-*` (Unsplash)
-ne sont plus affichées depuis la refonte de novembre 2026.
+`links-dune-*`, `pinede-verte-*`, `collines-basques-*` et `vallee-boisee-*` (Unsplash),
+inutilisées depuis la refonte de novembre 2026, ont été retirées en décembre 2026.
