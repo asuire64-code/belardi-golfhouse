@@ -49,6 +49,7 @@ html:has(body.accueil){scrollbar-color:#646B5F #ECE7DF;background:#ECE7DF}
 }
 .accueil .nav-liens a:hover,.accueil .nav-liens a.is-hovered{color:var(--blanc)}
 .accueil .nav-liens a[aria-current="page"]{color:var(--encre)}
+.accueil .nav-liens a[aria-current="page"]:hover,.accueil .nav-liens a[aria-current="page"].is-hovered{color:var(--blanc)}
 .accueil .nav-actions .cta{
   border:1px solid var(--encre);color:var(--encre);
   font-weight:400;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;padding:13px 22px;
