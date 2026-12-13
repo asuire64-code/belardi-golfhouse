@@ -93,6 +93,8 @@ button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .faits li+li::before{content:"·";padding:0 14px;opacity:.7}
 .depart{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px}
 .mention{margin:18px 0 0;font-size:14px;opacity:.82}
+.mention+.mention{margin-top:8px;font-size:13px;opacity:.7}
+.deja{margin:0 0 18px;max-width:34em;padding:12px 16px;border-left:2px solid currentColor;font-size:14.5px;line-height:1.5;background:rgba(255,255,255,.08)}
 
 /* Parcours */
 .parcours{flex:1;display:flex;flex-direction:column;width:min(100%,800px);margin:0 auto;padding:26px 20px 0}
@@ -285,11 +287,13 @@ form{flex:1;display:flex;flex-direction:column}
       <h1 id="titre-accueil">Votre avis façonne nos premiers séjours.</h1>
       <p class="chapo">BELARDI Golf House prépare ses semaines de golf coachées sur la côte basque. Un parcours de dix-huit questions pour construire l’offre avec vous&nbsp;: hébergement, format, tarifs et programme.</p>
       <ul class="faits"><li>18 trous, 18 questions</li><li>6 minutes environ</li><li>Réponses confidentielles</li></ul>
+      <p class="deja" id="deja" role="note" hidden>Cet appareil a déjà servi à répondre à l’étude. Une seule participation par personne&nbsp;: si c’est déjà fait, merci de ne pas recommencer. S’il s’agit d’une autre personne, soyez la bienvenue.</p>
       <div class="depart">
         <button type="button" class="btn btn-clair" id="commencer">Commencer <span class="fleche" aria-hidden="true">→</span></button>
         <button type="button" class="lien-discret" id="recommencer" hidden>Recommencer à zéro</button>
       </div>
       <p class="mention">Aucune inscription. Vos réponses restent confidentielles · <button type="button" class="lien" data-confidentialite>Politique de confidentialité</button></p>
+      <p class="mention">Pour garantir une seule participation par personne, quelques données techniques de navigation sont enregistrées avec vos réponses&nbsp;: le détail est dans la politique.</p>
     </div>
   </section>
 
@@ -338,22 +342,25 @@ form{flex:1;display:flex;flex-direction:column}
     <h3>Pourquoi</h3>
     <p>Réaliser une étude de marché pour construire l’offre de séjours BELARDI&nbsp;: hébergement, format, tarifs et programme. Si vous le demandez, vous prévenir de l’ouverture des réservations ou vous proposer un échange de 15 minutes.</p>
     <h3>Sur quelle base</h3>
-    <p>Votre consentement, donné en cochant la case à la fin du questionnaire. Vous pouvez le retirer à tout moment.</p>
+    <p>Pour vos réponses et vos coordonnées&nbsp;: votre consentement, donné en cochant la case à la fin du questionnaire. Vous pouvez le retirer à tout moment. Pour les données techniques de participation décrites ci-dessous&nbsp;: notre intérêt légitime à garantir la sincérité de l’étude (une personne, une participation). Vous pouvez vous y opposer en écrivant à l’adresse indiquée plus bas.</p>
     <h3>Quelles données</h3>
     <ul>
       <li>Vos réponses au questionnaire.</li>
       <li>Vos nom et prénom, obligatoires pour valider votre participation.</li>
       <li>Si vous le souhaitez&nbsp;: votre e-mail et vos commentaires libres.</li>
-      <li>La provenance du lien et le type d’appareil, sans cookie ni adresse IP.</li>
+      <li>La provenance du lien et le type d’appareil.</li>
+      <li>Des données techniques de participation, pour garantir une seule participation par personne et la qualité des résultats&nbsp;: un identifiant aléatoire propre à votre navigateur, le nombre de visites et d’envois depuis cet appareil, le système et le navigateur utilisés, la taille de l’écran, la langue et le fuseau horaire, le temps passé sur chaque question, le nombre de retours en arrière, de modifications et de copier-coller, et la manière dont vos nom et prénom ont été saisis (tapés, collés ou remplis automatiquement).</li>
+      <li>Pendant votre parcours, l’étape atteinte est transmise, sans vos réponses, pour mesurer où les participants s’arrêtent.</li>
+      <li>Nous n’enregistrons ni votre adresse IP ni votre position, et nous ne déposons aucun cookie. L’identifiant et la progression sont gardés dans le stockage local de votre navigateur.</li>
     </ul>
-    <p>Votre progression est gardée uniquement dans votre navigateur pour vous permettre de reprendre plus tard. Rien n’est transmis avant que vous envoyiez vos réponses.</p>
+    <p>Votre progression est gardée dans votre navigateur pour vous permettre de reprendre plus tard. Avant l’envoi, seules l’étape atteinte et les données techniques ci-dessus sont transmises, jamais vos réponses. Ces mesures servent uniquement à contrôler la fiabilité de l’étude, jamais à vous suivre en dehors de ce questionnaire.</p>
     <h3>Qui y a accès</h3>
     <p>Uniquement Antoine Suire. Les réponses sont stockées dans un tableur Google Sheets (Google), utilisé comme outil d’hébergement. Google peut traiter ces données hors de l’Union européenne, notamment aux États-Unis, dans le cadre du Data Privacy Framework UE–États-Unis. Vos données ne sont jamais vendues, cédées ni publiées. Les résultats de l’étude ne sont exploités que de façon globale et anonyme.</p>
     <h3>Combien de temps</h3>
-    <p>Vos réponses nominatives sont conservées jusqu’à la fin de l’étude, au plus tard le 31 décembre 2027, puis anonymisées. Si vous demandez à être recontacté, votre e-mail est conservé au plus trois ans après notre dernier échange.</p>
+    <p>Vos réponses nominatives et les données techniques associées sont conservées jusqu’à la fin de l’étude, au plus tard le 31 décembre 2027, puis supprimées ou anonymisées. Si vous demandez à être recontacté, votre e-mail est conservé au plus trois ans après notre dernier échange.</p>
     <h3>Vos droits</h3>
     <p>Vous pouvez accéder à vos données, les rectifier, les effacer, en limiter l’usage, vous y opposer, les récupérer ou retirer votre consentement&nbsp;: écrivez à <a href="mailto:contact@belardi-golfhouse.fr">contact@belardi-golfhouse.fr</a>. Réponse sous un mois. Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la CNIL (<a href="https://www.cnil.fr/">cnil.fr</a>).</p>
-    <p class="date">Version du 2 décembre 2026.</p>
+    <p class="date">Version du 13 décembre 2026.</p>
   </div>
 </dialog>
 
@@ -398,14 +405,97 @@ function appareil() {
   const ua = navigator.userAgent;
   return /iPad|Tablet/i.test(ua) ? 'Tablette' : /Mobi|Android|iPhone/i.test(ua) ? 'Mobile' : 'Ordinateur';
 }
-function neuf() { return {v: 2, id: nouvelId(), debut: Date.now(), etape: 0, r: {}, src: provenance(), envoye: false}; }
+function trVide() { return {t: {}, ret: 0, mod: 0, col: 0, pau: 0, masque: 0, inactif: 0, rep: 0, fr: 0, au: 0, max: -1}; }
+function neuf() { return {v: 2, id: nouvelId(), debut: Date.now(), etape: 0, r: {}, src: provenance(), envoye: false, tr: trVide()}; }
 function charger() {
-  try { const x = JSON.parse(localStorage.getItem(CLE)); if (x && x.v === 2 && x.r && typeof x.etape === 'number') return x; } catch (e) {}
+  try { const x = JSON.parse(localStorage.getItem(CLE)); if (x && x.v === 2 && x.r && typeof x.etape === 'number') { x.tr = Object.assign(trVide(), x.tr || {}); return x; } } catch (e) {}
   return null;
 }
 function garder() { try { localStorage.setItem(CLE, JSON.stringify(S)); } catch (e) {} }
 let S = charger() || neuf();
 if (S.etape >= ETAPES.length || S.etape < 0) S.etape = 0;
+
+/* ---------- Mesures techniques de la participation (annoncées dans la politique de confidentialité) ---------- */
+const CLE_APP = 'belardi-etude-appareil';
+const sec = ms => Math.round((ms || 0) / 1000);
+const T = {depuis: 0, geste: Date.now(), cache: 0, repCompte: false};
+let appRec = null;
+function lireAppareil() {
+  try { const x = JSON.parse(localStorage.getItem(CLE_APP)); if (x && typeof x.did === 'string') return x; } catch (e) {}
+  return null;
+}
+function gardeAppareil() { try { localStorage.setItem(CLE_APP, JSON.stringify(appRec)); } catch (e) {} }
+function appareilRec() {
+  if (appRec) return appRec;
+  appRec = lireAppareil() || {did: nouvelId(), visites: 0, envois: 0};
+  appRec.visites = (appRec.visites || 0) + 1;
+  gardeAppareil();
+  return appRec;
+}
+function cleT(e) { return e.n ? 't_' + e.n : e.type === 'concept' ? 't_concept' : 't_contact'; }
+function osNom() {
+  const u = navigator.userAgent;
+  if (/iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1)) return 'iOS';
+  return /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows' : /Mac OS X|Macintosh/.test(u) ? 'macOS' : /CrOS/.test(u) ? 'ChromeOS' : /Linux/.test(u) ? 'Linux' : 'Autre';
+}
+function navNom() {
+  const u = navigator.userAgent;
+  return /Edg\//.test(u) ? 'Edge' : /OPR\/|Opera/.test(u) ? 'Opera' : /SamsungBrowser/.test(u) ? 'Samsung Internet' : /Firefox|FxiOS/.test(u) ? 'Firefox' : /CriOS|Chrome\//.test(u) ? 'Chrome' : /Safari\//.test(u) ? 'Safari' : 'Autre';
+}
+function tailleEcran() {
+  const a = Math.round(screen.width || innerWidth), b = Math.round(screen.height || innerHeight);
+  return Math.min(a, b) + '×' + Math.max(a, b);
+}
+function fuseau() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } }
+
+// Verse dans la question affichée le temps actif écoulé ; au-delà de 45 s sans geste, le temps est compté comme inactif.
+function tic() {
+  const now = Date.now();
+  if (T.depuis && !ui.questions.hidden) {
+    const d = Math.max(0, now - T.depuis);
+    const inactif = Math.max(0, Math.min(d, now - T.geste - 45000));
+    const k = cleT(ETAPES[S.etape]);
+    S.tr.t[k] = (S.tr.t[k] || 0) + (d - inactif);
+    S.tr.inactif += inactif;
+  }
+  T.depuis = (ui.questions.hidden || document.hidden) ? 0 : now;
+}
+['pointerdown', 'keydown', 'touchstart', 'scroll', 'input'].forEach(n => document.addEventListener(n, () => { T.geste = Date.now(); }, {passive: true, capture: true}));
+document.addEventListener('visibilitychange', () => {
+  const now = Date.now();
+  if (document.hidden) { tic(); T.cache = now; garder(); clearTimeout(pingMinuterie); ping(); }
+  else { if (T.cache) { S.tr.masque += now - T.cache; S.tr.pau++; T.cache = 0; garder(); } T.geste = now; T.depuis = ui.questions.hidden ? 0 : now; }
+});
+window.addEventListener('pagehide', () => { tic(); garder(); ping(); });
+
+// Étape atteinte, sans aucune réponse : sert à mesurer où les participants s'arrêtent.
+let pingEnvoye = -2;
+let pingMinuterie = 0;
+function ping() {
+  if (S.envoye || S.tr.max < 0 || S.tr.max === pingEnvoye || !/^https:\/\/script\.google\.com\//.test(ENDPOINT)) return;
+  pingEnvoye = S.tr.max;
+  const p = {kind: 'ping', sid: S.id, did: appareilRec().did, source: S.src, appareil: appareil(), etape: S.tr.max};
+  try { fetch(ENDPOINT, {method: 'POST', body: new URLSearchParams({payload: JSON.stringify(p)}), mode: 'no-cors', keepalive: true}).catch(() => {}); } catch (e) {}
+}
+function planPing() { clearTimeout(pingMinuterie); pingMinuterie = setTimeout(ping, 4000); }
+
+// Écoute en phase de capture : la valeur précédente est encore dans S.r.
+ui.form.addEventListener('change', ev => {
+  const i = ev.target, e = ETAPES[S.etape];
+  if (!e || !i || !i.name || i.id === 'site-web') return;
+  if (i.type === 'radio' && S.r[i.name] && S.r[i.name] !== i.value) S.tr.mod++;
+  else if (i.type === 'checkbox' && e.type === 'multi' && !i.checked) S.tr.mod++;
+}, true);
+ui.form.addEventListener('pointerdown', ev => {
+  const t = ev.target;
+  if (t && t.type === 'range' && typeof S.r[t.dataset.k] === 'number') S.tr.mod++;
+}, true);
+ui.form.addEventListener('paste', () => { S.tr.col++; }, true);
+ui.form.addEventListener('input', ev => {
+  const t = ev.target;
+  if (!t || (t.id !== 'prenom' && t.id !== 'nom')) return;
+  if (/^(insertText|insertCompositionText|deleteContent|insertLineBreak)/.test(ev.inputType || '')) S.tr.fr++; else S.tr.au++;
+}, true);
 
 /* ---------- Lecture des réponses ---------- */
 function contact() { return S.r.contact || {}; }
@@ -613,10 +703,14 @@ async function aller(index, sens) {
   if (!reduit && el.childElementCount) {
     try { await el.animate([{opacity: 1, transform: 'translateX(0)'}, {opacity: 0, transform: 'translateX(' + (-26 * sens) + 'px)'}], {duration: 190, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards'}).finished; } catch (err) {}
   }
+  tic();
   S.etape = index;
+  S.tr.max = Math.max(S.tr.max, index);
   garder();
   el.inert = false;
   rendreEtape();
+  T.depuis = document.hidden ? 0 : Date.now();
+  planPing();
   clearTimeout(minuterie);
   el.getAnimations().forEach(a => a.cancel());
   if (!reduit) {
@@ -653,6 +747,7 @@ function precedent() {
   if (verrou || envoiEnCours) return;
   clearTimeout(minuterie);
   if (S.etape === 0) { montrer('accueil'); return; }
+  S.tr.ret++;
   aller(S.etape - 1, -1);
 }
 function avancerBientot() {
@@ -746,7 +841,18 @@ async function envoyer() {
   ui.suivant.textContent = 'Envoi en cours…';
   const c = contact();
   const net = x => Array.isArray(x) ? x.map(net) : (typeof x === 'number' ? x : String(x == null ? '' : x).replace(/[  ]/g, ' ').trim());
+  tic();
+  const rec = appareilRec();
+  const tr = S.tr;
   const p = {id: S.id, source: S.src, appareil: appareil(), duree_s: Math.round((Date.now() - S.debut) / 1000), hp: $('#site-web').value};
+  p.did = rec.did; p.visites = rec.visites || 1; p.envois_appareil = rec.envois || 0;
+  p.os = osNom(); p.navigateur = navNom(); p.ecran = tailleEcran(); p.langue = navigator.language || ''; p.fuseau = fuseau();
+  p.auto = navigator.webdriver ? 'Oui' : 'Non';
+  p.temps_actif_s = sec(Object.values(tr.t).reduce((a, b) => a + b, 0)); p.temps_inactif_s = sec(tr.inactif); p.temps_masque_s = sec(tr.masque);
+  p.pauses = tr.pau; p.retours = tr.ret; p.modifs = tr.mod; p.collages = tr.col; p.reprises = tr.rep;
+  const lg = ((c.prenom || '').trim() + (c.nom || '').trim()).length;
+  p.saisie_nom = lg < 2 ? '' : (tr.fr >= Math.ceil(lg * 0.5) ? 'Frappée' : 'Collée ou auto-remplie');
+  ETAPES.forEach(e => { p[cleT(e)] = sec(tr.t[cleT(e)]); });
   ETAPES.forEach(e => {
     if (e.type === 'duo') e.parts.forEach(x => { p[x.k] = net(S.r[x.k] || ''); });
     else if (e.type === 'curseurs') e.items.forEach(x => { p[x.k] = typeof S.r[x.k] === 'number' ? S.r[x.k] : ''; });
@@ -763,6 +869,8 @@ async function envoyer() {
   try {
     await poster(p);
     S.envoye = true;
+    rec.envois = (rec.envois || 0) + 1;
+    gardeAppareil();
     S.r = {contact: {prenom: (c.prenom || '').trim(), alerte: !!(c.alerte && c.email)}};
     garder();
     montrer('fin');
@@ -782,11 +890,22 @@ function entree(el) {
   el.animate([{opacity: 0, transform: 'translateY(16px)'}, {opacity: 1, transform: 'none'}], {duration: 620, easing: 'cubic-bezier(.22,1,.36,1)'});
 }
 function montrer(ecran) {
+  tic();
   ui.accueil.hidden = ecran !== 'accueil';
   ui.questions.hidden = ecran !== 'questions';
   ui.fin.hidden = ecran !== 'fin';
   ui.pied.hidden = ecran === 'questions';
+  T.depuis = (ecran === 'questions' && !document.hidden) ? Date.now() : 0;
+  if (ecran === 'questions') {
+    appareilRec();
+    if (S.tr.max >= 0 && !T.repCompte) S.tr.rep++;
+    T.repCompte = true;
+    S.tr.max = Math.max(S.tr.max, S.etape);
+    ping();
+  }
   if (ecran === 'accueil') {
+    const deja = lireAppareil();
+    $('#deja').hidden = !(deja && deja.envois > 0 && !S.envoye);
     const enCours = !S.envoye && (S.etape > 0 || Object.keys(S.r).length > 0);
     ui.commencer.innerHTML = (enCours ? 'Reprendre au trou ' + numeroAffiche(S.etape) : 'Commencer') + ' <span class="fleche" aria-hidden="true">→</span>';
     ui.recommencer.hidden = !enCours;
