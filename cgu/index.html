@@ -190,12 +190,12 @@
       </ul>
     </aside>
 
-    <article class="doc">
-      <p class="surtitre">Informations légales</p>
-      <h1>Conditions générales d'utilisation</h1>
-      <p class="maj"><span>Dernière mise à jour : 4 décembre 2026</span><button type="button" class="imprimer" onclick="window.print()" data-i18n="legal.imprimer">Imprimer</button></p>
+    <article class="doc" data-doc="cgu">
+      <p class="surtitre" data-doc-part="surtitre">Informations légales</p>
+      <h1 data-doc-part="titre">Conditions générales d'utilisation</h1>
+      <p class="maj"><span data-doc-part="maj">Dernière mise à jour : 4 décembre 2026</span><button type="button" class="imprimer" onclick="window.print()" data-i18n="legal.imprimer">Imprimer</button></p>
       <p class="legal-avis" data-i18n="legal.avis"></p>
-      <details class="sommaire" open>
+      <div data-doc-part="sommaire"><details class="sommaire" open>
     <summary data-i18n="legal.sommaire">Sommaire</summary>
     <ol>
       <li><a href="#objet">1. Objet et acceptation</a></li>
@@ -209,8 +209,9 @@
       <li><a href="#signalement">9. Signalement</a></li>
       <li><a href="#modification">10. Modification et droit applicable</a></li>
     </ol>
-  </details>
+  </details></div>
 
+      <div data-doc-part="corps">
 <p class="chapo">Les présentes conditions générales d'utilisation (« CGU ») encadrent l'accès au site <strong>belardi-golfhouse.fr</strong> (le « Site ») et son utilisation. La vente des séjours relève des <a href="/cgv/">conditions générales de vente</a>.</p>
 
 <h2 id="objet">1. Objet et acceptation</h2>
@@ -242,6 +243,7 @@
 
 <h2 id="modification">10. Modification et droit applicable</h2>
 <p>Nous pouvons faire évoluer les CGU à tout moment ; la version applicable est celle en ligne lors de votre visite. Les CGU sont soumises au droit français. Tout litige relatif à l'utilisation du Site relève, à défaut d'accord amiable, des juridictions françaises compétentes, sous réserve des règles protectrices dont bénéficient les consommateurs.</p>
+      </div>
     </article>
   </div>
 </main>

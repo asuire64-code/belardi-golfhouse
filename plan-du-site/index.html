@@ -190,13 +190,14 @@
       </ul>
     </aside>
 
-    <article class="doc">
-      <p class="surtitre">Navigation</p>
-      <h1>Plan du site</h1>
-      <p class="maj"><span>Dernière mise à jour : 4 décembre 2026</span><button type="button" class="imprimer" onclick="window.print()" data-i18n="legal.imprimer">Imprimer</button></p>
+    <article class="doc" data-doc="plan-du-site">
+      <p class="surtitre" data-doc-part="surtitre">Navigation</p>
+      <h1 data-doc-part="titre">Plan du site</h1>
+      <p class="maj"><span data-doc-part="maj">Dernière mise à jour : 4 décembre 2026</span><button type="button" class="imprimer" onclick="window.print()" data-i18n="legal.imprimer">Imprimer</button></p>
       <p class="legal-avis" data-i18n="legal.avis"></p>
+      <div data-doc-part="sommaire"></div>
 
-
+      <div data-doc-part="corps">
 <div class="plan">
   <section>
     <h2 id="sejour">Le séjour</h2>
@@ -247,6 +248,7 @@
     </ul>
   </section>
 </div>
+      </div>
     </article>
   </div>
 </main>

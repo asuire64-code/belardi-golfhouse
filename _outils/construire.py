@@ -4,12 +4,16 @@
 Usage (depuis la racine du dépôt) :  python3 _outils/construire.py
 
 - _outils/footer.html          : pied de page unique, recopié dans toutes les pages
-- _outils/pages/<slug>.html    : contenu de chaque page légale (sections <h2 id="...">)
+- _outils/pages/<slug>.html    : contenu de chaque page légale en français (sections <h2 id="...">)
+- _outils/pages/<slug>.en.html, <slug>.es.html : traductions du contenu (mêmes <h2 id="..."> que le français)
+- TRADUCTIONS ci-dessous       : titre, surtitre, description et date de chaque page en anglais et en espagnol
+- assets/legal/<slug>.<langue>.json : fragments générés, chargés par i18n.js au changement de langue
 - PAGES ci-dessous             : titre, description et date de mise à jour
 
 Le dossier _outils n'est pas publié par GitHub Pages (préfixe « _ »).
 """
 import html
+import json
 import re
 from pathlib import Path
 
@@ -44,6 +48,63 @@ PAGES = [
      "Plan du site BELARDI Golf House : toutes les pages du séjour et les informations légales.",
      "4 décembre 2026", False),
 ]
+
+LANGUES = ("en", "es")
+MAJ = {"fr": "Dernière mise à jour : 4 décembre 2026",
+       "en": "Last updated: December 4, 2026",
+       "es": "Última actualización: 4 de diciembre de 2026"}
+
+# slug -> langue -> (titre H1, surtitre, description)
+TRADUCTIONS = {
+    "mentions-legales": {
+        "en": ("Legal notice", "Legal information",
+               "Legal notice of BELARDI Golf House: publisher, host, registration, financial guarantee and intellectual property."),
+        "es": ("Aviso legal", "Información legal",
+               "Aviso legal de BELARDI Golf House: editor, alojamiento web, inscripción, garantía financiera y propiedad intelectual."),
+    },
+    "cgv": {
+        "en": ("General terms of sale", "Booking",
+               "General terms of sale of BELARDI Golf House golf stays: booking, payment, cancellation, insurance and traveller rights."),
+        "es": ("Condiciones generales de venta", "Reserva",
+               "Condiciones generales de venta de las estancias de golf de BELARDI Golf House: reserva, pago, cancelación, seguros y derechos del viajero."),
+    },
+    "cgu": {
+        "en": ("General terms of use", "Legal information",
+               "General terms of use of the website belardi-golfhouse.fr."),
+        "es": ("Condiciones generales de uso", "Información legal",
+               "Condiciones generales de uso del sitio belardi-golfhouse.fr."),
+    },
+    "confidentialite": {
+        "en": ("Privacy policy", "Your data",
+               "How BELARDI Golf House collects, uses and protects your personal data, and how to exercise your rights."),
+        "es": ("Política de privacidad", "Sus datos",
+               "Cómo recoge, utiliza y protege BELARDI Golf House sus datos personales, y cómo ejercer sus derechos."),
+    },
+    "cookies": {
+        "en": ("Cookie policy", "Your data",
+               "The trackers used on belardi-golfhouse.fr: no advertising cookies and no audience measurement."),
+        "es": ("Política de cookies", "Sus datos",
+               "Los rastreadores utilizados en belardi-golfhouse.fr: ninguna cookie publicitaria ni de medición de audiencia."),
+    },
+    "securite": {
+        "en": ("Security", "Your data",
+               "How BELARDI Golf House protects your data and payments, and how to recognise a fraud attempt."),
+        "es": ("Seguridad", "Sus datos",
+               "Cómo protege BELARDI Golf House sus datos y sus pagos, y cómo reconocer un intento de fraude."),
+    },
+    "accessibilite": {
+        "en": ("Accessibility", "Legal information",
+               "Digital accessibility commitment of the BELARDI Golf House website."),
+        "es": ("Accesibilidad", "Información legal",
+               "Compromiso de accesibilidad digital del sitio de BELARDI Golf House."),
+    },
+    "plan-du-site": {
+        "en": ("Site map", "Navigation",
+               "BELARDI Golf House site map: all the stay pages and the legal information."),
+        "es": ("Mapa del sitio", "Navegación",
+               "Mapa del sitio de BELARDI Golf House: todas las páginas de la estancia y la información legal."),
+    },
+}
 
 # Liste latérale des documents (ordre d'affichage)
 DOCS = [("mentions-legales", "footer.mentions", "Mentions légales"),
@@ -185,11 +246,11 @@ def tete_html(slug, titre, desc):
 </head>"""
 
 
-def sommaire(corps):
+def sommaire(corps, libelle="Sommaire"):
     items = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', corps)
     lis = "\n".join(f'      <li><a href="#{i}">{re.sub("<[^>]+>", "", t)}</a></li>' for i, t in items)
     return f"""<details class="sommaire" open>
-    <summary data-i18n="legal.sommaire">Sommaire</summary>
+    <summary data-i18n="legal.sommaire">{libelle}</summary>
     <ol>
 {lis}
     </ol>
@@ -223,14 +284,16 @@ def page_legale(slug, titre, surtitre, desc, maj, avec_sommaire):
       </ul>
     </aside>
 
-    <article class="doc">
-      <p class="surtitre">{surtitre}</p>
-      <h1>{titre}</h1>
-      <p class="maj"><span>Dernière mise à jour : {maj}</span><button type="button" class="imprimer" onclick="window.print()" data-i18n="legal.imprimer">Imprimer</button></p>
+    <article class="doc" data-doc="{slug}">
+      <p class="surtitre" data-doc-part="surtitre">{surtitre}</p>
+      <h1 data-doc-part="titre">{titre}</h1>
+      <p class="maj"><span data-doc-part="maj">Dernière mise à jour : {maj}</span><button type="button" class="imprimer" onclick="window.print()" data-i18n="legal.imprimer">Imprimer</button></p>
       <p class="legal-avis" data-i18n="legal.avis"></p>
-      {som}
+      <div data-doc-part="sommaire">{som}</div>
 
+      <div data-doc-part="corps">
 {corps}
+      </div>
     </article>
   </div>
 </main>
@@ -245,6 +308,29 @@ def page_legale(slug, titre, surtitre, desc, maj, avec_sommaire):
 </body>
 </html>
 """
+
+
+def ecrire_fragments(slug, titre, surtitre, desc, maj, avec_sommaire):
+    """Un fragment JSON par langue : i18n.js le charge quand le visiteur change de langue."""
+    dossier = RACINE / "assets" / "legal"
+    dossier.mkdir(parents=True, exist_ok=True)
+    for lg in LANGUES:
+        t, sur, d = TRADUCTIONS[slug][lg]
+        corps = lire(OUTILS / "pages" / f"{slug}.{lg}.html").strip()
+        ids_fr = re.findall(r'<h2 id="([^"]+)"', lire(OUTILS / "pages" / f"{slug}.html"))
+        ids_lg = re.findall(r'<h2 id="([^"]+)"', corps)
+        assert ids_fr == ids_lg, f"{slug}.{lg} : les ancres ne correspondent pas au français"
+        fragment = {
+            "titre": t,
+            "surtitre": sur,
+            "maj": MAJ[lg],
+            "documentTitle": f"{t} — BELARDI Golf House",
+            "description": d,
+            "sommaire": sommaire(corps, {"en": "Contents", "es": "Índice"}[lg]) if avec_sommaire else "",
+            "corps": corps,
+        }
+        (dossier / f"{slug}.{lg}.json").write_text(
+            json.dumps(fragment, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
 def synchroniser(page):
@@ -280,6 +366,7 @@ if __name__ == "__main__":
         d.mkdir(exist_ok=True)
         page = re.sub(r"[ \t]+\n", "\n", page_legale(slug, *meta))  # pas d'espaces en fin de ligne
         (d / "index.html").write_text(page, encoding="utf-8")
+        ecrire_fragments(slug, *meta)
     legales = {s for s, *_ in PAGES}
     # L'Étude 2027 garde son pied de page réduit (questionnaire sans menu ni pied complet)
     a_part = {"etude"}

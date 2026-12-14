@@ -190,12 +190,12 @@
       </ul>
     </aside>
 
-    <article class="doc">
-      <p class="surtitre">Vos données</p>
-      <h1>Politique de confidentialité</h1>
-      <p class="maj"><span>Dernière mise à jour : 4 décembre 2026</span><button type="button" class="imprimer" onclick="window.print()" data-i18n="legal.imprimer">Imprimer</button></p>
+    <article class="doc" data-doc="confidentialite">
+      <p class="surtitre" data-doc-part="surtitre">Vos données</p>
+      <h1 data-doc-part="titre">Politique de confidentialité</h1>
+      <p class="maj"><span data-doc-part="maj">Dernière mise à jour : 4 décembre 2026</span><button type="button" class="imprimer" onclick="window.print()" data-i18n="legal.imprimer">Imprimer</button></p>
       <p class="legal-avis" data-i18n="legal.avis"></p>
-      <details class="sommaire" open>
+      <div data-doc-part="sommaire"><details class="sommaire" open>
     <summary data-i18n="legal.sommaire">Sommaire</summary>
     <ol>
       <li><a href="#responsable">1. Responsable du traitement</a></li>
@@ -209,8 +209,9 @@
       <li><a href="#mineurs">9. Mineurs</a></li>
       <li><a href="#modifications">10. Évolution de cette politique</a></li>
     </ol>
-  </details>
+  </details></div>
 
+      <div data-doc-part="corps">
 <p class="chapo">BELARDI Golf House organise des séjours de golf en petit groupe. Pour cela, nous avons besoin de quelques informations sur vous : qui vous êtes, comment vous joindre, votre niveau de jeu et ce qui est utile à votre confort pendant le séjour. Cette politique explique, conformément au Règlement général sur la protection des données (RGPD) et à la loi « Informatique et Libertés », quelles données nous traitons, pourquoi, combien de temps et quels sont vos droits.</p>
 
 <div class="essentiel">
@@ -315,6 +316,7 @@
 
 <h2 id="modifications">10. Évolution de cette politique</h2>
 <p>Cette politique peut évoluer, notamment si nous ajoutons de nouveaux services au Site. La date de mise à jour figure en haut de page. En cas de changement important, nous vous en informerons par e-mail si vous êtes client.</p>
+      </div>
     </article>
   </div>
 </main>
