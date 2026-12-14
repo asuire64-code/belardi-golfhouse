@@ -243,6 +243,7 @@ def tete_html(slug, titre, desc):
 <link rel="stylesheet" href="/assets/css/style-maison.css">
 {STYLE_LEGAL}
 <link rel="stylesheet" href="/assets/css/arrondis.css">
+<link rel="stylesheet" href="/assets/css/luxe.css">
 </head>"""
 
 

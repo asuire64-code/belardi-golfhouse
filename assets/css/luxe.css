@@ -1,0 +1,132 @@
+/* =====================================================================
+   BELARDI — direction « luxe éditorial » (décembre 2026)
+   Chargée en dernier sur toutes les pages. Principe : moins d'objets,
+   plus d'air. Filets fins au lieu de cartes, chiffres en Italiana,
+   icônes au trait sans pastille, une seule couleur d'accent.
+   ===================================================================== */
+:root{--or:#A8875A;--or-doux:rgba(168,135,90,.55)}
+
+/* ---------- Chiffres clés : un bandeau à filets ---------- */
+html body.accueil .mot-chiffres,
+html body.accueil .pg-reperes,
+html body.accueil .pv-reperes{
+  gap:0;border:0;border-top:1px solid var(--filet);border-bottom:1px solid var(--filet);
+}
+html body.accueil .mot-chiffres{grid-template-columns:repeat(3,minmax(0,1fr))}
+html body.accueil .pg-reperes{grid-template-columns:repeat(4,minmax(0,1fr))}
+html body.accueil .pv-reperes{grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:0}
+html body.accueil .mot-chiffres li,
+html body.accueil .pg-reperes li,
+html body.accueil .pv-reperes li{
+  display:flex!important;flex-direction:column;align-items:flex-start;gap:0;
+  background:none;border-radius:0;box-shadow:none;
+  padding:clamp(26px,3vw,42px) clamp(18px,2.4vw,36px)!important;
+  border:0!important;border-left:1px solid var(--filet)!important;
+}
+html body.accueil .mot-chiffres li:first-child,
+html body.accueil .pg-reperes li:first-child,
+html body.accueil .pv-reperes li:nth-child(odd){border-left:0!important;padding-left:0!important}
+html body.accueil .pv-reperes li{border-bottom:1px solid var(--filet)!important}
+html body.accueil .mot-chiffres .chiffre-ico,
+html body.accueil .pg-reperes .chiffre-ico,
+html body.accueil .pv-reperes .chiffre-ico{
+  display:block;width:24px;height:24px;aspect-ratio:auto;margin:0 0 18px;
+  background:none!important;box-shadow:none;border-radius:0;color:var(--or);
+}
+html body.accueil .mot-chiffres .chiffre-ico svg,
+html body.accueil .pg-reperes .chiffre-ico svg,
+html body.accueil .pv-reperes .chiffre-ico svg{width:100%;height:100%;stroke-width:1.2}
+html body.accueil .mot-chiffres strong,
+html body.accueil .pg-reperes strong,
+html body.accueil .pv-reperes strong{
+  font-family:var(--f-titre);font-weight:400;letter-spacing:.01em;line-height:1;white-space:nowrap;
+  font-size:clamp(40px,4vw,62px);color:var(--encre);
+}
+html body.accueil .pv-reperes strong{font-size:clamp(36px,3.2vw,52px)}
+html body.accueil .mot-chiffres span:not(.chiffre-ico),
+html body.accueil .pg-reperes span:not(.chiffre-ico),
+html body.accueil .pv-reperes span:not(.chiffre-ico){
+  margin-top:14px;font-size:11px;line-height:1.6;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--encre-douce);max-width:28ch;
+}
+@media (max-width:1100px){
+  html body.accueil .pg-reperes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body.accueil .pg-reperes li:nth-child(3){border-left:0!important;padding-left:0!important}
+  html body.accueil .pg-reperes li:nth-child(n+3){border-top:1px solid var(--filet)!important}
+}
+@media (max-width:760px){
+  html body.accueil .mot-chiffres{grid-template-columns:repeat(3,minmax(0,1fr))}
+  html body.accueil .mot-chiffres li{padding:24px 10px!important}
+  html body.accueil .mot-chiffres li:first-child{padding-left:0!important}
+  html body.accueil .mot-chiffres strong,html body.accueil .pg-reperes strong{font-size:40px}
+  html body.accueil .mot-chiffres span:not(.chiffre-ico){letter-spacing:.12em;font-size:10px}
+  html body.accueil .pv-reperes strong{font-size:34px}
+}
+
+/* ---------- Les quatre temps : le chiffre seul, souligné d'un filet ---------- */
+html body.accueil .etape-num .chiffre-ico{display:none}
+html body.accueil .etape-num{
+  display:block;margin-top:22px;padding-top:16px;border-top:1px solid var(--filet);
+  font-family:var(--f-titre);font-size:clamp(26px,2vw,32px);color:var(--or);letter-spacing:.04em;
+}
+
+/* ---------- Questions fréquentes : une liste à filets ---------- */
+html body.accueil .faq-liste{gap:0;border-top:1px solid var(--filet)}
+html body.accueil .faq-item{background:none;border-radius:0;padding-inline:0;box-shadow:none!important;border-bottom:1px solid var(--filet)}
+html body.accueil .faq-item summary{padding-block:22px;font-size:16px;letter-spacing:.01em}
+
+/* ---------- Listes « compris » : filets et coche au trait ---------- */
+html body.accueil .pg-inclus ul,
+html body.accueil .tf-partout ul{gap:0;border-top:1px solid var(--filet)}
+html body.accueil .pg-inclus li,
+html body.accueil .tf-partout li{background:none;border-radius:0;padding:18px 0;border-bottom:1px solid var(--filet)}
+html body.accueil .coche{width:22px;height:22px;background:none;color:var(--or);border-radius:0}
+html body.accueil .coche svg{width:22px;height:22px}
+
+/* ---------- Prix d'appel : sans carte, entre deux filets ---------- */
+html body.accueil .prix-appel .grille{background:none;border-radius:0;border-top:1px solid var(--filet);border-bottom:1px solid var(--filet);padding-inline:0}
+html body.accueil .prix-appel-chiffre{font-family:var(--f-titre);font-weight:400;letter-spacing:.01em}
+
+/* ---------- Signature du fondateur : un filet au lieu d'une pastille ---------- */
+html body.accueil .mot-signature{background:none;padding:0;gap:14px;color:var(--encre-douce)}
+html body.accueil .mot-signature::before{content:"";width:40px;height:1px;border-radius:0;background:var(--or)}
+
+/* ---------- Fiche technique d'un golf : filets, icônes au trait ---------- */
+html body.accueil .pv-specs{gap:0;border-top:1px solid var(--filet)}
+html body.accueil .pv-specs div{background:none;border-radius:0;padding:22px 0!important;border-bottom:1px solid var(--filet)!important}
+html body.accueil .pv-specs div:nth-child(even){padding-left:24px!important;border-left:1px solid var(--filet)!important}
+html body.accueil .pv-specs dt .chiffre-ico{width:20px;height:20px;background:none!important;box-shadow:none;color:var(--or)}
+html body.accueil .pv-specs dd{font-family:var(--f-titre);font-weight:400}
+
+/* ---------- Cartes des golfs : photo monochrome, texte sobre ---------- */
+html body.accueil .pv-carte a::before{background:linear-gradient(to top,rgba(12,18,14,.86) 0%,rgba(12,18,14,.25) 46%,rgba(12,18,14,0) 70%)}
+html body.accueil .pv-carte-num{font-family:var(--f-titre);font-size:clamp(24px,2vw,30px);color:rgba(251,248,238,.9)}
+html body.accueil .pv-carte-badge{border-color:var(--or-doux);color:#E9DCC4;border-radius:999px}
+html body.accueil .pv-carte-specs{border-top-color:rgba(251,248,238,.22)}
+html body.accueil .pv-carte--sans-photo a{background:radial-gradient(120% 90% at 30% 20%,#2E4A3B 0%,#1B2C23 60%,#14211A 100%)}
+html body.accueil .pv-carte--sans-photo a::after{
+  content:"";position:absolute;inset:14px;border:1px solid rgba(168,135,90,.38);border-radius:calc(var(--r-l, 22px) - 8px);pointer-events:none;
+}
+html body.accueil .pv-carte--sans-photo a::before{background:none}
+
+/* ---------- Tarifs : Signature mise en avant ---------- */
+html body.accueil .tf-formule:not(.tf-formule--conseil){background:none;border:1px solid var(--filet)!important;box-shadow:none}
+html body.accueil .tf-formule--conseil{position:relative;box-shadow:0 34px 80px rgba(20,33,26,.28);outline:1px solid var(--or-doux);outline-offset:-10px}
+html body.accueil .tf-formule--conseil .tf-conseil{
+  position:absolute;top:0;left:50%;transform:translate(-50%,-50%);margin:0;white-space:nowrap;
+  padding:9px 20px;border-radius:999px;background:var(--or);color:#FBF8EE;
+  font-size:10.5px;letter-spacing:.24em;font-weight:500;box-shadow:0 10px 24px rgba(168,135,90,.35);
+}
+html body.accueil .tf-formule--conseil .bouton{background:var(--ivoire);color:var(--vert);border-color:var(--ivoire)}
+html body.accueil .tf-formule--conseil .bouton:hover{background:transparent;color:var(--ivoire)}
+@media (min-width:1101px){
+  html body.accueil .tf-formule--conseil{transform:translateY(-18px)}
+}
+@media (max-width:1100px){
+  html body.accueil .tf-formule--conseil{order:-1;margin-top:18px!important}
+}
+
+/* ---------- Contact : la petite photo ne mange plus la grande ---------- */
+html body.accueil .contact-capsule .carte-arriere{height:74%}
+html body.accueil .contact-capsule .carte-avant{width:56%;height:30%;bottom:0;left:0}
+html body.accueil .pv-voisin--sans-photo a{background:radial-gradient(120% 90% at 30% 20%,#2E4A3B 0%,#1B2C23 60%,#14211A 100%)}
