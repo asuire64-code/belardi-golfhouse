@@ -63,3 +63,12 @@ Texte courant : Jost 300, 16 px, interligne 1,65. Titres : interligne 1,06, inte
 
 - Remplacer les photos d'illustration (Unsplash) par de vraies photos de la maison et des séjours dès qu'elles existent : mêmes noms de fichiers et mêmes tailles, voir les `CREDITS.md` de `assets/images/`.
 - Refaire `og-image.png` avec la palette du site (vert et greige) lors du prochain shooting.
+
+## Formes arrondies (décembre 2026)
+
+Le site suit désormais les formes rondes du logo et de la pilule du menu
+(`assets/css/arrondis.css`) : cartes et cellules à 20–36 px, photos à 28 px,
+arches conservées avec des coins bas arrondis, boutons et étiquettes en pilule.
+Seules les photos plein écran (ouvertures, grandes bandes) restent à angle droit.
+Les chiffres clés s'accompagnent d'une icône au trait (`icones.svg`) posée dans
+une pastille verte.

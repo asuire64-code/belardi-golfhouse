@@ -1,0 +1,252 @@
+/* ================================================================
+   Arrondis (décembre 2026)
+   Couche finale, chargée en dernier sur toutes les pages : elle donne au site
+   les formes rondes et gourmandes du logo Belardi et de la pilule du menu.
+   - Encadrés, cellules, cartes et photos : coins arrondis.
+   - Photos plein écran (ouvertures, grandes bandes) : inchangées.
+   - Chiffres clés : plus grands, avec une icône au trait, sans filets.
+   - Apparitions au défilement : un fondu doux, sans effet de rideau.
+   Les icônes viennent de /assets/brand/icones.svg.
+   ================================================================ */
+
+body.accueil{
+  --r-s:12px; --r-m:20px; --r-l:28px; --r-xl:36px; --r-pilule:999px;
+  --pastille:rgba(35,58,46,.08);
+  --carte-douce:rgba(255,255,255,.62);
+}
+@media (prefers-color-scheme: dark){
+  body.accueil{--pastille:rgba(238,232,218,.08);--carte-douce:rgba(255,255,255,.04)}
+}
+
+/* ---------------- Boutons, liens d'action, champs ---------------- */
+body.accueil .bouton,
+body.accueil .pied-cta,
+body.accueil .tf-saisons,
+body.accueil .pv-retour,
+body.accueil .pv-revoir,
+body.accueil .pv-passer,
+body.accueil .pv-carte-badge,
+body.accueil .etiquette{border-radius:var(--r-pilule)}
+body.accueil .bouton::before{border-radius:inherit}
+body.accueil .tf-saisons{overflow:hidden}
+body.accueil .tf-saison{border-radius:var(--r-pilule)}
+body.accueil .tf-saison + .tf-saison{border-left:0}
+body.accueil .tf-saisons{padding:4px;gap:4px;border-color:var(--filet)}
+body.accueil .tf-saison{padding:12px 20px}
+body.accueil .pied-reseaux a,
+body.accueil .pv-galerie-fleche,
+body.accueil .pv-visionneuse-btn{border-radius:50%}
+body.accueil .etiquette{padding:8px 14px;background:var(--carte-douce);border-color:transparent}
+
+/* Liste d'attente : un champ en pilule, le bouton plein à l'intérieur */
+body.accueil .form-ligne{
+  border:1px solid var(--filet);border-radius:var(--r-pilule);padding:5px 5px 5px 24px;align-items:center;background:var(--blanc);
+}
+body.accueil .form-ligne:focus-within{box-shadow:0 0 0 3px var(--pastille)}
+body.accueil .form-ligne input{padding:12px 0}
+body.accueil .form-ligne button{
+  border-radius:var(--r-pilule);padding:14px 22px;margin-left:12px;text-decoration:none;
+  background:var(--encre);color:var(--blanc);transition:opacity .3s ease;
+}
+body.accueil .form-ligne button:hover{opacity:.88}
+body.accueil .attente:not(.attente--clair) .form-ligne{border-color:rgba(251,248,238,.5);background:transparent}
+body.accueil .attente:not(.attente--clair) .form-ligne:focus-within{box-shadow:0 0 0 3px rgba(251,248,238,.16)}
+body.accueil .attente:not(.attente--clair) .form-ligne button{background:var(--ivoire);color:var(--vert)}
+body.accueil .attente--clair{border-top:0}
+body.accueil .tf-groupes + .attente{margin-top:0}
+body.accueil .attente--clair .attente-form .form-ligne{border-color:var(--filet);background:var(--blanc)}
+body.accueil .attente--clair .form-ligne:focus-within{box-shadow:0 0 0 3px var(--pastille)}
+body.accueil .attente--clair .form-ligne button{background:var(--encre);color:var(--blanc)}
+@media (max-width:480px){
+  body.accueil .form-ligne{flex-direction:column;align-items:stretch;border-radius:var(--r-l);padding:6px}
+  body.accueil .form-ligne input{padding:14px 16px}
+  body.accueil .form-ligne button{margin:0}
+}
+
+/* ---------------- Photos dans la page (hors fonds plein écran) ---------------- */
+body.accueil .cadre{border-radius:var(--r-l)}
+/* Les arches gardent leur courbe et gagnent des coins bas arrondis */
+body.accueil .promesse-photo .cadre,
+body.accueil .pg-fin-photo .cadre,
+body.accueil .pv-club-photo .cadre{border-radius:50% 50% var(--r-l) var(--r-l) / 31% 31% var(--r-l) var(--r-l)}
+
+/* ---------------- Chiffres clés : icône, gros chiffre, sans filets ---------------- */
+body.accueil .reperes{border-bottom:0}
+body.accueil .mot-chiffres,
+body.accueil .pg-reperes,
+body.accueil .pv-reperes{border:0;gap:clamp(12px,1.6vw,20px)}
+body.accueil .mot-chiffres li,
+body.accueil .pg-reperes li,
+body.accueil .pv-reperes li{
+  display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:clamp(16px,1.6vw,22px);align-items:center;
+  padding:clamp(20px,2.2vw,30px) clamp(20px,2.2vw,30px)!important;border:0!important;
+  background:var(--blanc);border-radius:var(--r-l);
+}
+body.accueil .chiffre-ico{
+  grid-row:1 / span 2;display:grid;place-items:center;width:clamp(52px,4.6vw,64px);aspect-ratio:1;border-radius:50%;
+  background:var(--vert);color:var(--ivoire);box-shadow:0 8px 20px rgba(35,58,46,.18);
+}
+@media (prefers-color-scheme: dark){ body.accueil .chiffre-ico{background:#2E4A3B} }
+body.accueil .chiffre-ico svg{width:60%;height:60%}
+body.accueil .mot-chiffres strong,
+body.accueil .pg-reperes strong,
+body.accueil .pv-reperes strong{font-size:clamp(46px,4.8vw,72px);font-weight:300;line-height:.95;letter-spacing:-.01em}
+body.accueil .mot-chiffres span:not(.chiffre-ico),
+body.accueil .pg-reperes span:not(.chiffre-ico),
+body.accueil .pv-reperes span:not(.chiffre-ico){margin-top:6px;font-size:14.5px;line-height:1.4;max-width:22ch}
+body.accueil .reperes{padding-block:clamp(28px,3.4vw,48px)}
+body.accueil .pg-reperes{padding-block:clamp(28px,3.4vw,48px)}
+body.accueil .pg-reperes strong{font-size:clamp(40px,4vw,62px)}
+body.accueil .pv-reperes{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.accueil .pv-reperes li{grid-template-columns:1fr;row-gap:14px;align-items:start}
+body.accueil .pv-reperes .chiffre-ico{grid-row:auto;width:46px}
+body.accueil .pv-reperes strong{font-size:clamp(36px,3.2vw,50px)}
+@media (max-width:1100px){
+  body.accueil .pg-reperes li{border-top:0!important}
+}
+@media (max-width:760px){
+  body.accueil .mot-chiffres{grid-template-columns:1fr}
+  body.accueil .pg-reperes{grid-template-columns:1fr 1fr}
+  body.accueil .pg-reperes li,body.accueil .pv-reperes li{grid-template-columns:1fr;row-gap:12px}
+  body.accueil .pg-reperes .chiffre-ico,body.accueil .pv-reperes .chiffre-ico{grid-row:auto;width:46px}
+}
+
+/* ---------------- Accueil ---------------- */
+/* Les quatre temps : pastille numérotée et icône, sans filet */
+body.accueil .etape-num{
+  display:flex;align-items:center;gap:12px;border-bottom:0;padding-bottom:0;
+  font-size:clamp(26px,2.2vw,32px);
+}
+body.accueil .etape-num .chiffre-ico{width:46px}
+body.accueil .etape-photo{border-radius:var(--r-l)}
+
+/* Le mot d'accueil : la définition en clair, un petit dessin à la place de l'italique */
+body.accueil .mot-dessin{display:block;width:min(100%,360px);margin-top:clamp(18px,2vw,28px);color:var(--vert)}
+@media (prefers-color-scheme: dark){ body.accueil .mot-dessin{color:var(--encre)} }
+body.accueil .mot-phonetique{font-size:13px;letter-spacing:.18em}
+body.accueil .mot-signature{
+  display:inline-flex;align-items:center;gap:12px;
+  font-family:var(--f-sans);font-style:normal;font-weight:400;font-size:13px;letter-spacing:.18em;text-transform:uppercase;
+  padding:10px 18px 10px 10px;border-radius:var(--r-pilule);background:var(--blanc);color:var(--encre);
+}
+body.accueil .mot-signature::before{
+  content:"A";display:grid;place-items:center;width:34px;height:34px;border-radius:50%;
+  background:var(--vert);color:var(--ivoire);font-family:var(--f-titre);font-size:18px;letter-spacing:0;
+}
+
+/* Prix d'appel : une carte, plus de filets */
+body.accueil .prix-appel .grille{
+  border:0;background:var(--blanc);border-radius:var(--r-xl);
+  padding:clamp(32px,4vw,56px) clamp(24px,4vw,64px);margin-inline:var(--marge);max-width:calc(var(--large) - 2 * var(--marge));
+}
+@media (min-width:1241px){ body.accueil .prix-appel .grille{margin-inline:auto} }
+body.accueil .prix-appel-chiffre{font-family:var(--f-sans);font-weight:300;letter-spacing:-.01em}
+
+/* Questions fréquentes : des cartes */
+body.accueil .faq-liste{border-top:0;display:grid;gap:10px}
+body.accueil .faq-item{border-bottom:0;background:var(--blanc);border-radius:var(--r-m);padding-inline:clamp(18px,2vw,26px);transition:box-shadow .4s ease}
+body.accueil .faq-item[open]{box-shadow:0 14px 34px rgba(31,42,35,.07)}
+body.accueil .faq-item summary{padding-block:20px}
+
+/* La journée type : pastilles du fil plus douces */
+body.accueil .fil li::before{width:11px;height:11px;left:-6px;background:var(--ivoire);border:0}
+
+/* ---------------- Programme ---------------- */
+body.accueil .pg-carte{border-radius:var(--r-xl);border:0}
+body.accueil .pg-jour:nth-child(odd) .pg-carte{box-shadow:0 1px 0 rgba(31,42,35,.04)}
+body.accueil .pg-carte-photo{border-radius:calc(var(--r-xl) - 10px);margin:10px}
+body.accueil .pg-jour:nth-child(even) .pg-carte-photo{margin:10px 10px 10px 0}
+body.accueil .pg-jour:nth-child(odd) .pg-carte-photo{margin:10px 0 10px 10px}
+@media (max-width:760px){
+  body.accueil .pg-jour .pg-carte-photo{margin:8px 8px 0!important;border-radius:calc(var(--r-xl) - 12px)}
+}
+body.accueil .pg-credit-photo{
+  position:absolute;right:12px;bottom:12px;z-index:1;padding:5px 10px;border-radius:var(--r-pilule);
+  background:rgba(14,19,13,.5);color:rgba(251,248,238,.92);font-size:11px;letter-spacing:.03em;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+body.accueil .pg-credit-photo a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+
+/* Listes « compris » : lignes devenues cellules arrondies, avec coche */
+body.accueil .pg-inclus ul,
+body.accueil .tf-partout ul{border-top:0;display:grid;gap:10px}
+body.accueil .pg-inclus li,
+body.accueil .tf-partout li{
+  display:flex;align-items:flex-start;gap:14px;border-bottom:0;
+  padding:16px 22px 16px 16px;background:var(--blanc);border-radius:var(--r-m);
+}
+body.accueil .coche{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pastille);color:var(--vert)}
+@media (prefers-color-scheme: dark){ body.accueil .coche{color:var(--encre)} }
+body.accueil .coche svg{width:20px;height:20px}
+
+/* ---------------- Tarifs ---------------- */
+body.accueil .tf-grille{border:0;gap:clamp(14px,1.6vw,22px);align-items:stretch}
+body.accueil .tf-formule{background:var(--blanc);border-radius:var(--r-xl);border:0!important}
+body.accueil .tf-formule--conseil{background:var(--vert);margin-block:0;padding-block:clamp(32px,3.4vw,52px);box-shadow:0 26px 60px rgba(35,58,46,.22)}
+body.accueil .tf-grille{grid-template-rows:repeat(4,auto)}
+body.accueil .tf-formule{grid-row:span 4}
+@media (max-width:1100px){
+  body.accueil .tf-grille{grid-template-rows:none}
+  body.accueil .tf-formule{grid-row:auto;display:flex;flex-direction:column}
+}
+/* Avec le choix de la saison, la ligne « En haute / basse saison » fait doublon */
+.tf-avec-saisons .tf-autre{display:none!important}
+body.accueil .tf-table{border-collapse:separate;border-spacing:0;background:var(--blanc);border-radius:var(--r-xl);overflow:hidden}
+body.accueil .tf-table thead th,body.accueil .tf-table thead td{padding-top:26px}
+body.accueil .tf-table th:first-child,body.accueil .tf-table td:first-child{padding-left:clamp(18px,2.4vw,32px)}
+body.accueil .tf-table tbody tr:last-child th,body.accueil .tf-table tbody tr:last-child td{border-bottom:0}
+body.accueil .tf-table thead th{border-bottom-color:var(--filet)}
+@media (max-width:760px){
+  body.accueil .tf-table{background:transparent;border-radius:0;overflow:visible}
+  body.accueil .tf-table tbody tr{background:var(--blanc);border-radius:var(--r-m);border:0;padding:14px 16px;margin-top:8px}
+  body.accueil .tf-table th:first-child,body.accueil .tf-table td:first-child{padding-left:0}
+}
+
+/* ---------------- Parcours ---------------- */
+body.accueil .pv-carte a,
+body.accueil .pv-voisin a{border-radius:var(--r-l)}
+body.accueil .pv-carte-visee i{border-radius:4px}
+body.accueil .pv-carte-visee i:nth-child(1){border-top-left-radius:12px}
+body.accueil .pv-carte-visee i:nth-child(2){border-top-right-radius:12px}
+body.accueil .pv-carte-visee i:nth-child(3){border-bottom-left-radius:12px}
+body.accueil .pv-carte-visee i:nth-child(4){border-bottom-right-radius:12px}
+body.accueil .pv-rail-barre{height:3px;border-radius:3px}
+body.accueil .pv-rail-barre i{top:0;border-radius:3px}
+body.accueil .pv-galerie-progres{height:3px;border-radius:3px}
+body.accueil .pv-galerie-progres i{border-radius:3px}
+body.accueil .pv-galerie-ouvrir{border-radius:var(--r-l)}
+body.accueil .pv-visionneuse img{border-radius:var(--r-m)}
+/* Fiche technique : quatre cellules arrondies, une icône par mesure */
+body.accueil .pv-specs{border-top:0;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+body.accueil .pv-specs div{
+  padding:20px 22px!important;border:0!important;background:var(--blanc);border-radius:var(--r-m);
+}
+body.accueil .pv-specs dt{display:flex;align-items:center;gap:10px}
+body.accueil .pv-specs dt .chiffre-ico{width:32px}
+body.accueil .pv-specs dd{font-size:clamp(30px,2.6vw,40px)}
+body.accueil .pv-specs-coord{padding-left:4px}
+
+/* ---------------- Contact ---------------- */
+body.accueil .contact-capsule .carte{border-radius:var(--r-l)}
+body.accueil .champ input,
+body.accueil .champ textarea,
+body.accueil .champ select,
+body.accueil .champ-tel,
+body.accueil .indicatif-panneau{border-radius:14px}
+body.accueil .champ-tel{overflow:visible}
+body.accueil .indicatif-trigger{border-radius:14px 0 0 14px}
+body.accueil .indicatif-recherche,body.accueil .indicatif-option{border-radius:10px}
+body.accueil .contact-cta,
+body.accueil .captcha-activer{border-radius:var(--r-pilule)}
+body.accueil .contact-cta::before{border-radius:inherit}
+body.accueil .contact-coords .icone-coord{border-radius:50%}
+
+/* ---------------- Apparitions : un fondu doux, plus de rideau ---------------- */
+@media (prefers-reduced-motion: no-preference){
+  .js-revele body.accueil [data-revele]{transform:translateY(14px);transition:opacity 1.6s cubic-bezier(.33,0,.2,1) var(--d,0ms),transform 1.8s var(--sortie) var(--d,0ms)}
+  .js-revele body.accueil [data-revele].est-revele{transform:none}
+  .js-revele body.accueil [data-revele] .cadre img,
+  .js-revele body.accueil .pg-jour[data-revele] .pg-carte-photo img{clip-path:none;scale:1.04;opacity:0;transition:opacity 1.8s ease calc(var(--d,0ms) + 150ms),scale 2.4s var(--sortie) calc(var(--d,0ms) + 150ms)}
+  .js-revele body.accueil [data-revele].est-revele .cadre img,
+  .js-revele body.accueil .pg-jour[data-revele].est-revele .pg-carte-photo img{clip-path:none;scale:1;opacity:1}
+}
