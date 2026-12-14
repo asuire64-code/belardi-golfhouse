@@ -190,12 +190,12 @@
       </ul>
     </aside>
 
-    <article class="doc">
-      <p class="surtitre">Informations légales</p>
-      <h1>Mentions légales</h1>
-      <p class="maj"><span>Dernière mise à jour : 4 décembre 2026</span><button type="button" class="imprimer" onclick="window.print()" data-i18n="legal.imprimer">Imprimer</button></p>
+    <article class="doc" data-doc="mentions-legales">
+      <p class="surtitre" data-doc-part="surtitre">Informations légales</p>
+      <h1 data-doc-part="titre">Mentions légales</h1>
+      <p class="maj"><span data-doc-part="maj">Dernière mise à jour : 4 décembre 2026</span><button type="button" class="imprimer" onclick="window.print()" data-i18n="legal.imprimer">Imprimer</button></p>
       <p class="legal-avis" data-i18n="legal.avis"></p>
-      <details class="sommaire" open>
+      <div data-doc-part="sommaire"><details class="sommaire" open>
     <summary data-i18n="legal.sommaire">Sommaire</summary>
     <ol>
       <li><a href="#editeur">Éditeur du site</a></li>
@@ -206,8 +206,9 @@
       <li><a href="#mediation">Médiation de la consommation</a></li>
       <li><a href="#credits">Crédits</a></li>
     </ol>
-  </details>
+  </details></div>
 
+      <div data-doc-part="corps">
 <p class="chapo">Informations publiées conformément à l'article 6 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (LCEN).</p>
 
 <h2 id="editeur">Éditeur du site</h2>
@@ -255,6 +256,7 @@
   <li>Photos des golfs : <a href="https://commons.wikimedia.org" rel="noopener">Wikimedia Commons</a> — Thomon, Tibauk, Harrieta171, Seignossetourism et KaiKemmann (licences CC BY-SA 1.0 et 4.0), cartes postales anciennes dans le domaine public. Auteur et licence sont cités sous chaque photo.</li>
   <li>Vues aériennes : © IGN – Géoplateforme, orthophotographies, sous Licence Ouverte Etalab 2.0.</li>
 </ul>
+      </div>
     </article>
   </div>
 </main>

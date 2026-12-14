@@ -190,12 +190,12 @@
       </ul>
     </aside>
 
-    <article class="doc">
-      <p class="surtitre">Réservation</p>
-      <h1>Conditions générales de vente</h1>
-      <p class="maj"><span>Dernière mise à jour : 4 décembre 2026</span><button type="button" class="imprimer" onclick="window.print()" data-i18n="legal.imprimer">Imprimer</button></p>
+    <article class="doc" data-doc="cgv">
+      <p class="surtitre" data-doc-part="surtitre">Réservation</p>
+      <h1 data-doc-part="titre">Conditions générales de vente</h1>
+      <p class="maj"><span data-doc-part="maj">Dernière mise à jour : 4 décembre 2026</span><button type="button" class="imprimer" onclick="window.print()" data-i18n="legal.imprimer">Imprimer</button></p>
       <p class="legal-avis" data-i18n="legal.avis"></p>
-      <details class="sommaire" open>
+      <div data-doc-part="sommaire"><details class="sommaire" open>
     <summary data-i18n="legal.sommaire">Sommaire</summary>
     <ol>
       <li><a href="#organisateur">1. Organisateur</a></li>
@@ -222,8 +222,9 @@
       <li><a href="#droit">22. Droit applicable et litiges</a></li>
       <li><a href="#formulaire">Annexe — Formulaire d'information standard</a></li>
     </ol>
-  </details>
+  </details></div>
 
+      <div data-doc-part="corps">
 <p class="chapo">Les présentes conditions générales de vente (« CGV ») régissent la vente des séjours de golf BELARDI Golf House. Le séjour associant hébergement, repas, parcours et enseignement pour un prix global, il constitue un <strong>forfait touristique</strong> au sens de l'article L.211-2 du Code du tourisme : vous bénéficiez à ce titre de l'ensemble des droits prévus par les articles L.211-1 et suivants et R.211-1 et suivants de ce code, rappelés dans le <a href="#formulaire">formulaire d'information standard</a> en fin de page.</p>
 
 <div class="essentiel">
@@ -367,6 +368,7 @@
 <p>L'organisateur souscrira une protection contre l'insolvabilité avant l'ouverture des réservations ; le nom et les coordonnées de cet organisme figureront dans chaque devis. Les voyageurs pourront prendre contact avec lui si des services leur sont refusés en raison de l'insolvabilité de l'organisateur.</p>
 <p>Directive (UE) 2015/2302 transposée en droit national : articles L.211-1 et suivants du <a href="https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074073/" rel="noopener">Code du tourisme</a> (Légifrance) ; texte de la directive sur <a href="https://eur-lex.europa.eu/eli/dir/2015/2302/oj?locale=fr" rel="noopener">EUR-Lex</a>.</p>
 </div>
+      </div>
     </article>
   </div>
 </main>

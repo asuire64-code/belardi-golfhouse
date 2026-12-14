@@ -253,3 +253,54 @@ body.accueil .contact-coords .icone-coord{border-radius:50%}
 
 /* Accueil : la photo des golfs enchaîne directement sur la bande verte, sans bande vide entre les deux */
 body.accueil main > .golfs + .journee{margin-top:0}
+
+/* ---------------- Pages légales : mentions, CGV, CGU, confidentialité, cookies, sécurité, accessibilité, plan ---------------- */
+/* Le texte tient dans une grande carte blanche aux coins doux ; le menu latéral devient une colonne de pastilles. */
+body.accueil .doc{
+  max-width:820px;
+  padding:clamp(24px,4vw,56px);
+  background:var(--surface);
+  border-radius:var(--r-xl);
+  box-shadow:0 1px 0 rgba(35,58,46,.04),0 18px 44px -26px rgba(35,58,46,.22);
+}
+body.accueil .doc-grille{grid-template-columns:240px minmax(0,1fr);align-items:start}
+body.accueil .doc-aside ul{border-left:0;display:flex;flex-direction:column;gap:6px}
+body.accueil .doc-aside a{
+  margin-left:0;padding:9px 16px;border:1px solid transparent;border-radius:var(--r-pilule);
+  transition:background-color .25s ease,color .25s ease,border-color .25s ease;
+}
+body.accueil .doc-aside a:hover{background:var(--surface);color:var(--fg)}
+body.accueil .doc-aside a[aria-current="page"]{background:var(--surface);border-color:var(--bord);border-left-color:var(--bord);box-shadow:var(--carte-ombre,0 8px 20px -14px rgba(35,58,46,.35))}
+body.accueil .doc .imprimer{
+  padding:7px 16px;border:1px solid var(--bord);border-radius:var(--r-pilule);text-decoration:none;
+  transition:background-color .25s ease,border-color .25s ease;
+}
+body.accueil .doc .imprimer:hover{background:var(--pastille);border-color:var(--accent)}
+body.accueil .legal-avis{border-left:0;border-radius:var(--r-m);background:var(--pastille);padding:14px 20px}
+body.accueil .sommaire{border:1px solid var(--bord);border-radius:var(--r-l);padding:0 clamp(16px,2.4vw,28px);background:transparent}
+body.accueil .sommaire summary{border-radius:var(--r-l)}
+body.accueil .essentiel{border-top:0;border-radius:var(--r-l);background:var(--pastille);padding:clamp(18px,2.4vw,32px) clamp(18px,3vw,40px)}
+body.accueil .tableau{border-radius:var(--r-m);border:1px solid var(--bord)}
+body.accueil .tableau th{background:var(--pastille)}
+body.accueil .formulaire{border-radius:var(--r-l);background:transparent}
+body.accueil .doc code{border-radius:8px;padding:2px 8px;background:var(--pastille)}
+body.accueil .doc dl{border-top:0}
+body.accueil .doc dt{margin-top:var(--e2);padding:12px 18px 0;background:var(--pastille);border-radius:var(--r-m) var(--r-m) 0 0}
+body.accueil .doc dd{margin:0 0 0;padding:2px 18px 14px;background:var(--pastille);border-bottom:0;border-radius:0 0 var(--r-m) var(--r-m)}
+body.accueil .todo{border-radius:8px}
+body.accueil .doc .plan > div,body.accueil .doc .plan > section{padding:clamp(18px,2.4vw,28px);background:var(--pastille);border-radius:var(--r-l)}
+body.accueil .doc .plan ul a{text-decoration:none}
+@media(max-width:900px){
+  body.accueil .doc-grille{grid-template-columns:1fr}
+  body.accueil .doc{border-radius:var(--r-l);padding:22px 18px}
+}
+@media print{
+  body.accueil .doc{box-shadow:none;border-radius:0;padding:0;background:none}
+}
+
+/* Pages légales : le texte s'efface le temps de charger la traduction, puis réapparaît en fondu */
+body.accueil .doc [data-doc-part]{transition:opacity .25s ease}
+body.accueil .doc[aria-busy="true"] [data-doc-part="corps"],
+body.accueil .doc[aria-busy="true"] [data-doc-part="sommaire"]{opacity:0}
+@media (prefers-reduced-motion: reduce){body.accueil .doc [data-doc-part]{transition:none}}
+body.accueil .doc[data-doc="plan-du-site"] .legal-avis{display:none}

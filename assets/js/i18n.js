@@ -871,7 +871,7 @@
       "footer.cookies": "Cookies",
       "footer.securite": "Security",
       "footer.accessibilite": "Accessibility",
-      "legal.avis": "This document is published in French, the language of the contract. The French version is the only legally binding one; feel free to ask us any question in English.",
+      "legal.avis": "This document is translated for information only. The French version, the language of the contract, is the only legally binding one; feel free to ask us any question in English.",
       "legal.docs": "Legal information",
       "legal.sommaire": "Contents",
       "legal.imprimer": "Print",
@@ -1361,7 +1361,7 @@
       "footer.cookies": "Cookies",
       "footer.securite": "Seguridad",
       "footer.accessibilite": "Accesibilidad",
-      "legal.avis": "Este documento se publica en francés, idioma del contrato. Solo la versión francesa es jurídicamente vinculante; puede hacernos cualquier pregunta en español.",
+      "legal.avis": "Este documento se traduce solo a título informativo. Únicamente la versión francesa, idioma del contrato, es jurídicamente vinculante; puede hacernos cualquier pregunta en español.",
       "legal.docs": "Información legal",
       "legal.sommaire": "Índice",
       "legal.imprimer": "Imprimir",
@@ -1488,6 +1488,73 @@
     return "fr";
   }
 
+  // Pages légales : le texte français est dans la page ; l'anglais et l'espagnol sont des
+  // fragments JSON (assets/legal/<page>.<langue>.json) générés par _outils/construire.py
+  // et chargés au changement de langue. Le français reste affiché si le chargement échoue.
+  var docOrigine = null;
+  var docFragments = {};
+
+  function docParties(doc){
+    var parties = {};
+    doc.querySelectorAll("[data-doc-part]").forEach(function(el){ parties[el.getAttribute("data-doc-part")] = el; });
+    return parties;
+  }
+
+  function docAppliquer(doc, parties, lang, fragment){
+    var sommaireOuvert = null;
+    var details = doc.querySelector(".sommaire");
+    if (details) sommaireOuvert = details.open;
+
+    if (!docOrigine){
+      docOrigine = {title: document.title, description: ""};
+      var meta = document.querySelector('meta[name="description"]');
+      if (meta) docOrigine.description = meta.getAttribute("content") || "";
+      Object.keys(parties).forEach(function(k){ docOrigine[k] = parties[k].innerHTML; });
+    }
+    var source = fragment || docOrigine;
+    ["titre", "surtitre", "maj", "sommaire", "corps"].forEach(function(k){
+      if (parties[k] && source[k] !== undefined) parties[k].innerHTML = source[k];
+    });
+    document.title = fragment ? fragment.documentTitle : docOrigine.title;
+    var metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute("content", fragment ? fragment.description : docOrigine.description);
+
+    var d = doc.querySelector(".sommaire");
+    if (d && sommaireOuvert !== null) d.open = sommaireOuvert;
+    var libelle = d && d.querySelector("summary");
+    if (libelle && DICT[lang] && DICT[lang]["legal.sommaire"]) libelle.textContent = DICT[lang]["legal.sommaire"];
+    if (location.hash){
+      var cible = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (cible) cible.scrollIntoView();
+    }
+  }
+
+  function docLangue(lang){
+    var doc = document.querySelector(".doc[data-doc]");
+    if (!doc) return;
+    var parties = docParties(doc);
+    if (lang === "fr"){
+      if (docOrigine) docAppliquer(doc, parties, "fr", null);
+      doc.removeAttribute("aria-busy");
+      return;
+    }
+    var cle = doc.getAttribute("data-doc") + "." + lang;
+    if (docFragments[cle]){
+      docAppliquer(doc, parties, lang, docFragments[cle]);
+      doc.removeAttribute("aria-busy");
+      return;
+    }
+    doc.setAttribute("aria-busy", "true");
+    fetch("/assets/legal/" + cle + ".json")
+      .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(fragment){
+        docFragments[cle] = fragment;
+        if (document.documentElement.lang === lang) docAppliquer(doc, docParties(doc), lang, fragment);
+      })
+      .catch(function(){})
+      .then(function(){ if (document.documentElement.lang === lang) doc.removeAttribute("aria-busy"); });
+  }
+
   function applyLang(lang){
     if (!DICT[lang]) lang = "fr";
     var dict = DICT[lang];
@@ -1535,6 +1602,8 @@
     });
 
     try { localStorage.setItem(STORAGE_KEY, lang); } catch(e){}
+
+    docLangue(lang);
 
     // Expose la langue et le dictionnaire courants pour les scripts de page qui ont
     // besoin de traduire du contenu généré dynamiquement (ex : messages de validation

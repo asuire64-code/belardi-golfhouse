@@ -49,11 +49,18 @@ Chaque dossier ci-dessous contient un `index.html` = une page du site.
 |---|---|
 | `_outils/construire.py` | Script à lancer depuis la racine du dépôt (`python3 _outils/construire.py`) : il **génère** les pages légales et le plan du site à partir des modèles ci-dessous, et recopie le pied de page sur toutes les pages |
 | `_outils/footer.html` | Le pied de page unique, recopié partout par le script |
-| `_outils/pages/*.html` | Le texte de chaque page légale (un fichier par page) |
+| `_outils/pages/<page>.html` | Le texte français de chaque page légale (un fichier par page) |
+| `_outils/pages/<page>.en.html`, `<page>.es.html` | Les traductions anglaise et espagnole du même texte. Les titres `<h2 id="…">` doivent rester identiques au français (le script s'arrête s'ils diffèrent) |
+| `assets/legal/*.json` | **Générés** par le script : un fichier par page et par langue, chargé par `i18n.js` quand le visiteur change de langue. Ne pas modifier à la main |
 
 **Règle** : pour changer un texte légal ou le pied de page, modifiez ces
 fichiers puis relancez le script. Ne modifiez pas `cgv/index.html` etc. à la
 main : ils seraient réécrits au prochain lancement.
+
+**Texte légal modifié = trois fichiers à changer** : le français, l'anglais et
+l'espagnol. Les titres, surtitres, descriptions et la date de mise à jour de
+chaque langue sont dans `TRADUCTIONS` et `MAJ` en haut de `construire.py`.
+La version française reste la seule qui fait foi (rappel affiché sous le titre).
 
 ## 4. Modifier un texte : le piège des traductions
 

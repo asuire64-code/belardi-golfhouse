@@ -72,3 +72,5 @@ arches conservées avec des coins bas arrondis, boutons et étiquettes en pilule
 Seules les photos plein écran (ouvertures, grandes bandes) restent à angle droit.
 Les chiffres clés s'accompagnent d'une icône au trait (`icones.svg`) posée dans
 une pastille verte.
+Les pages légales suivent le même langage : texte dans une grande carte blanche à
+coins de 36 px, menu latéral en pastilles, sommaire, encadrés et tableaux arrondis.
