@@ -225,13 +225,9 @@ body.accueil .pv-specs dt{display:flex;align-items:center;gap:10px}
 body.accueil .pv-specs dt .chiffre-ico{width:32px}
 body.accueil .pv-specs dd{font-size:clamp(30px,2.6vw,40px)}
 body.accueil .pv-specs-coord{padding-left:4px}
-/* Galerie du Phare : photos verticales, plusieurs visibles à la fois */
-body.accueil .pv-galerie--portrait .pv-galerie-item{flex:0 0 clamp(240px,26vw,380px)}
-body.accueil .pv-galerie--portrait .pv-galerie-ouvrir{aspect-ratio:4 / 5}
 
 /* ---------------- Contact ---------------- */
 body.accueil .contact-capsule .carte{border-radius:var(--r-l)}
-body.accueil .contact-capsule .carte-avant{width:46%;height:46%;bottom:4%}
 body.accueil .champ input,
 body.accueil .champ textarea,
 body.accueil .champ select,

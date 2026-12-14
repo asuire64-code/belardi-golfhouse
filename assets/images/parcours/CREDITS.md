@@ -55,22 +55,3 @@ survol sans galerie. Les photos des sites des clubs ne sont pas reprises sans le
 
 `links-dune-*`, `pinede-verte-*`, `collines-basques-*` et `vallee-boisee-*` (Unsplash),
 inutilisées depuis la refonte de novembre 2026, ont été retirées en décembre 2026.
-
-## Photos du golf du Phare (`photos/phare-club/`) — décembre 2026
-
-Banque d'images du golf de Biarritz Le Phare fournie par Antoine (captures d'écran
-du 19 octobre 2026), converties en WebP sans retouche. Elles remplacent les photos
-Wikimedia sur la fiche /parcours/phare/ (galerie et club-house) et illustrent la page
-Contact. **Droits à confirmer auprès de leur auteur (le club) avant usage commercial.**
-La photo des housses de clubs au logo du club n'est pas publiée (marque d'un tiers).
-
-| Fichier | Sujet |
-|---|---|
-| `phare-golfeurs.webp` | Le phare de Biarritz au-dessus du parcours |
-| `fairway-pins.webp` | Fairway et pins en fin de journée |
-| `golfeurs-marche.webp` | Deux golfeurs vers le green |
-| `greens-ocean.webp` | Les greens, l'océan à l'horizon |
-| `villa-bunker.webp` | Villa basque au bord d'un bunker |
-| `phare-crepuscule.webp` | Le phare au crépuscule |
-| `phare-heure-bleue.webp` | Le phare à l'heure bleue (page Contact) |
-| `statue-club-house.webp` | Le club-house et sa statue de golfeur |
