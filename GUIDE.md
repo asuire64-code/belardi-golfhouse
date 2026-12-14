@@ -33,13 +33,14 @@ Chaque dossier ci-dessous contient un `index.html` = une page du site.
 | `assets/css/belardi.css` | Le socle : en-tête, menu, pied de page, boutons, variables |
 | `assets/css/style-maison.css` | L'univers visuel actuel (vert, greige, titres Italiana), appliqué à toute page dont le `<body>` a la classe `accueil` |
 | `assets/css/style-programme.css`, `style-tarifs.css`, `style-parcours.css` | Les styles propres à chaque page |
+| `assets/css/arrondis.css` | La couche finale, chargée en dernier sur toutes les pages : coins arrondis (cartes, cellules, photos, boutons en pilule), chiffres clés avec icônes, apparitions en fondu. Les fonds plein écran n'y sont pas concernés |
 | `assets/js/i18n.js` | Les traductions FR / EN / ES et le menu de langue (voir section 4) |
 | `assets/js/formulaires.js` | L'envoi de la liste d'attente « Être prévenu des dates » par FormSubmit (voir section 5) |
 | `assets/js/parcours.js` | Le rail des golfs, le survol vidéo des fiches et leur galerie de photos |
 | `assets/videos/parcours/` | Les vidéos de survol (bureau et mobile) et leurs images de début et de fin |
 | `assets/images/` | Les photos, rangées par page, chacune avec un `CREDITS.md` (source et licence) |
 | `assets/fonts/` | Les polices hébergées sur le site (Italiana, Jost, Playfair Display, Cormorant Garamond) et `fonts.css` qui les déclare |
-| `assets/brand/` | La charte graphique : `CHARTE.md` (règles écrites), `tokens.css` (couleurs et polices en variables), `motif-b.svg` |
+| `assets/brand/` | La charte graphique : `CHARTE.md` (règles écrites), `tokens.css` (couleurs et polices en variables), `motif-b.svg`, `icones.svg` (les icônes au trait, appelées par `<use href="/assets/brand/icones.svg#nom">`) |
 | `assets/logo/`, `assets/app-icon/` | Les logos et les icônes d'application, en plusieurs variantes |
 
 ## 3. `_outils/` — le générateur des pages légales (jamais publié)

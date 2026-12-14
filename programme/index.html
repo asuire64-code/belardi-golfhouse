@@ -64,6 +64,7 @@
 <link rel="stylesheet" href="/assets/css/style-maison.css">
 <link rel="stylesheet" href="/assets/css/style-programme.css">
 <script>document.documentElement.classList.add('js-revele');window.__secoursRevele=setTimeout(function(){document.documentElement.classList.remove('js-revele')},4000);</script>
+<link rel="stylesheet" href="/assets/css/arrondis.css">
 </head>
 <body class="accueil programme">
 
@@ -151,10 +152,10 @@
 
 <section class="pg-reperes-section" data-i18n-aria="pg.reperes.aria" aria-label="En bref">
   <div class="conteneur"><ul class="pg-reperes">
-    <li><strong>7</strong><span data-i18n="pg.r1">jours, 6 nuits</span></li>
-    <li><strong>6</strong><span data-i18n="pg.r2">golfeurs au plus</span></li>
-    <li><strong data-i18n="pg.r3.n">4 à 6</strong><span data-i18n="pg.r3">parcours, selon la formule</span></li>
-    <li><strong>1</strong><span data-i18n="pg.r4">pro, toute la semaine</span></li>
+    <li><span class="chiffre-ico" aria-hidden="true"><svg><use href="/assets/brand/icones.svg#semaine"/></svg></span><strong>7</strong><span data-i18n="pg.r1">jours, 6 nuits</span></li>
+    <li><span class="chiffre-ico" aria-hidden="true"><svg><use href="/assets/brand/icones.svg#golfeurs"/></svg></span><strong>6</strong><span data-i18n="pg.r2">golfeurs au plus</span></li>
+    <li><span class="chiffre-ico" aria-hidden="true"><svg><use href="/assets/brand/icones.svg#drapeau"/></svg></span><strong data-i18n="pg.r3.n">4 à 6</strong><span data-i18n="pg.r3">parcours, selon la formule</span></li>
+    <li><span class="chiffre-ico" aria-hidden="true"><svg><use href="/assets/brand/icones.svg#pro"/></svg></span><strong>1</strong><span data-i18n="pg.r4">pro, toute la semaine</span></li>
   </ul></div>
 </section>
 
@@ -189,6 +190,7 @@
           <img src="/assets/images/parcours/photos/chiberta-3-900.webp" srcset="/assets/images/parcours/photos/chiberta-3-900.webp 900w, /assets/images/parcours/photos/chiberta-3-1600.webp 1280w" sizes="(max-width: 760px) 100vw, 46vw"
                width="1280" height="960" loading="lazy" decoding="async" style="--pos:50% 55%"
                data-i18n-alt="pg.j2.alt" alt="Le golf de Chiberta entre les dunes, à Anglet">
+          <small class="pg-credit-photo">Thomon, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Vue_du_golf_de_Chiberta.jpg" rel="noopener" target="_blank">Wikimedia</a></small>
         </div>
         <div class="pg-carte-texte">
           <p class="pg-num"><span class="pg-num-mot" data-i18n="jour.label">Jour</span><span class="pg-num-chiffre">02</span></p>
@@ -209,6 +211,7 @@
           <img src="/assets/images/parcours/photos/ilbarritz-2-900.webp" srcset="/assets/images/parcours/photos/ilbarritz-2-900.webp 900w, /assets/images/parcours/photos/ilbarritz-2-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 46vw"
                width="1600" height="1200" loading="lazy" decoding="async" style="--pos:35% 60%"
                data-i18n-alt="pg.j3.alt" alt="Le golf d'Ilbarritz face à l'océan, Bidart au fond">
+          <small class="pg-credit-photo">Thomon, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Golf_d%27Ilbarritz_2018.jpg" rel="noopener" target="_blank">Wikimedia</a></small>
         </div>
         <div class="pg-carte-texte">
           <p class="pg-num"><span class="pg-num-mot" data-i18n="jour.label">Jour</span><span class="pg-num-chiffre">03</span></p>
@@ -303,9 +306,6 @@
       </article>
     </li>
   </ol>
-  <p class="pg-jours-note" data-i18n="pg.jours.note">Programme type : l'ordre des parcours et des activités s'adapte à la météo et au niveau du groupe.</p>
-  <p class="pg-jours-note" data-i18n="pg.jours.formules">Selon la formule, la semaine compte quatre, cinq ou six parcours. L'Essentiel comprend quatre dîners et laisse le jour 4 libre ; Signature et Prestige comprennent la pension complète et la journée découverte encadrée.</p>
-  <p class="pg-jours-note pg-credits"><span data-i18n="pg.credits">Photos des jours 2 et 3 :</span> Thomon, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Vue_du_golf_de_Chiberta.jpg" rel="noopener" target="_blank">Wikimedia Commons</a> · <a href="https://commons.wikimedia.org/wiki/File:Golf_d%27Ilbarritz_2018.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></p>
 </section>
 
 <section class="pg-inclus" aria-labelledby="pg-inclus-titre">
@@ -313,11 +313,11 @@
     <h2 id="pg-inclus-titre" class="titre" data-revele data-i18n="pg.inclus.h2">Compris dans la semaine.</h2>
     <div class="pg-inclus-liste" data-revele style="--d:140ms">
       <ul>
-        <li data-i18n="pg.inclus.1">Transferts depuis l'aéroport ou la gare de Biarritz, et vers les golfs</li>
-        <li data-i18n="pg.inclus.2">Six nuits à la maison</li>
-        <li data-i18n="pg.inclus.3">Petits-déjeuners et quatre dîners en Essentiel ; pension complète, vins compris, en Signature et Prestige</li>
-        <li data-i18n="pg.inclus.4">Green fees sur quatre, cinq ou six parcours, selon la formule</li>
-        <li data-i18n="pg.inclus.5">Coaching par un professionnel, analyse vidéo et plan de progression écrit</li>
+        <li><span class="coche" aria-hidden="true"><svg><use href="/assets/brand/icones.svg#coche"/></svg></span><span data-i18n="pg.inclus.1">Transferts depuis l'aéroport ou la gare de Biarritz, et vers les golfs</span></li>
+        <li><span class="coche" aria-hidden="true"><svg><use href="/assets/brand/icones.svg#coche"/></svg></span><span data-i18n="pg.inclus.2">Six nuits à la maison</span></li>
+        <li><span class="coche" aria-hidden="true"><svg><use href="/assets/brand/icones.svg#coche"/></svg></span><span data-i18n="pg.inclus.3">Petits-déjeuners et quatre dîners en Essentiel ; pension complète, vins compris, en Signature et Prestige</span></li>
+        <li><span class="coche" aria-hidden="true"><svg><use href="/assets/brand/icones.svg#coche"/></svg></span><span data-i18n="pg.inclus.4">Green fees sur quatre, cinq ou six parcours, selon la formule</span></li>
+        <li><span class="coche" aria-hidden="true"><svg><use href="/assets/brand/icones.svg#coche"/></svg></span><span data-i18n="pg.inclus.5">Coaching par un professionnel, analyse vidéo et plan de progression écrit</span></li>
       </ul>
       <p class="pg-precision"><span data-i18n="pg.prix">À partir de 2 490 € par personne.</span> <span data-i18n="pg.niveau">Pour golfeurs autonomes sur 18 trous, index 36 ou moins.</span></p>
       <a class="lien" href="/pricing/" data-i18n="pg.inclus.lien">Comparer les formules</a>
@@ -337,7 +337,7 @@
     </figure>
     <div class="pg-fin-texte" data-revele style="--d:140ms">
       <h2 id="pg-fin-titre" class="titre" data-i18n="attente.h2">Les premières semaines ouvrent en 2027.</h2>
-      <p class="texte" data-i18n="attente.p">Six places par semaine. Laissez votre e-mail : vous recevrez les dates avant leur publication.</p>
+      <p class="texte" data-i18n="attente.p">Laissez votre e-mail : vous recevrez les dates avant leur publication.</p>
       <form class="pg-fin-form" data-envoi="attente">
         <label class="sr-only" for="pg-attente-email" data-i18n="attente.label">Votre adresse e-mail</label>
         <div class="form-ligne">
