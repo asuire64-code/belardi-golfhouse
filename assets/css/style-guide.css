@@ -1,0 +1,22 @@
+/* Page guide « Quel golf jouer au Pays Basque selon votre niveau ? » */
+.guide .gd{padding-top:calc(var(--h-entete-reelle) + clamp(48px,7vw,104px));padding-bottom:var(--ecart)}
+.guide .gd .conteneur{max-width:880px}
+.guide .gd-fil{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--encre-douce)}
+.guide .gd-fil a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+.guide .gd h1{margin-top:18px;font-size:clamp(40px,5vw,68px);color:var(--encre);text-wrap:balance}
+.guide .gd-lead{margin-top:22px}
+.guide .gd-auteur{margin-top:16px;font-size:14px;color:var(--encre-douce)}
+.guide .gd > section{margin-top:clamp(48px,6vw,80px)}
+.guide .gd-h2{font-size:clamp(28px,3.2vw,40px);color:var(--encre);margin-bottom:16px}
+.guide .gd .texte a,.guide .gd-tableau a{color:var(--encre);text-decoration:underline;text-underline-offset:4px}
+.guide .gd-encadre{background:var(--blanc);border-radius:24px;padding:clamp(24px,4vw,44px)}
+.guide .gd-liste{padding-left:1.1em;display:grid;gap:10px;font-size:17px;line-height:1.6;color:var(--encre-douce)}
+.guide .gd-liste strong{font-weight:400;color:var(--encre)}
+.guide .gd-defile{overflow-x:auto;border-radius:20px;background:var(--blanc)}
+.guide .gd table{width:100%;min-width:640px;border-collapse:collapse;font-size:15px}
+.guide .gd th,.guide .gd td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--filet);font-weight:300;color:var(--encre-douce)}
+.guide .gd thead th{font-weight:400;color:var(--encre);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.guide .gd tbody th{font-weight:400}
+.guide .gd tbody tr:last-child>*{border-bottom:0}
+.guide .gd-note{margin-top:12px;font-size:13px;color:var(--encre-douce)}
+.guide .gd-sejour .actions{margin-top:28px}

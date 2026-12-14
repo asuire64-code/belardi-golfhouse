@@ -19,5 +19,6 @@
 - [Programme jour par jour](https://belardi-golfhouse.fr/programme/) : les sept jours du séjour.
 - [Prix et formules](https://belardi-golfhouse.fr/pricing/) : Essentiel, Signature, Prestige, ce que comprend chaque formule.
 - [Les dix golfs](https://belardi-golfhouse.fr/parcours/) : fiches des parcours (Seignosse, Hossegor, Chiberta, Biarritz Le Phare, Makila, Ilbarritz, Arcangues, Epherra, Chantaco, la Nivelle).
+- [Quel golf jouer au Pays Basque selon votre niveau](https://belardi-golfhouse.fr/quel-golf-pays-basque/) : les dix golfs classés par profil de joueur, avec longueurs et caractère.
 - [Contact et devis](https://belardi-golfhouse.fr/contact/)
 - [Conditions générales de vente](https://belardi-golfhouse.fr/cgv/)

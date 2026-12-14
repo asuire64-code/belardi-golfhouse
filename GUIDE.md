@@ -17,6 +17,7 @@ Chaque dossier ci-dessous contient un `index.html` = une page du site.
 | `programme/` | `/programme/` | La semaine jour par jour, ce qui est compris, la liste d'attente |
 | `parcours/` | `/parcours/` | Les dix golfs vus du ciel (rail défilant) |
 | `parcours/<golf>/` | `/parcours/chiberta/`, etc. | Une fiche par golf : survol vidéo de la côte au parcours, fiche technique, galerie de photos |
+| `quel-golf-pays-basque/` | `/quel-golf-pays-basque/` | Guide : quel golf choisir selon son jeu, tableau des dix parcours (styles : `assets/css/style-guide.css`) |
 | `pricing/` | `/pricing/` | Les trois formules et leurs prix, les groupes, la liste d'attente |
 | `contact/` | `/contact/` | Le formulaire de contact (il ouvre la messagerie du visiteur) |
 | `404.html` | toute adresse inconnue | Page « introuvable » avec des liens de retour |
