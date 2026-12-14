@@ -7,7 +7,7 @@ Orthophotographies de l'IGN, service WMTS de la Géoplateforme (couche
 libre, y compris commerciale, avec mention de la source.
 Mention affichée sur les pages : « © IGN – Géoplateforme, orthophotographies ».
 
-- `vues/<parcours>-carte-900.webp` : la carte de la page /parcours/ (niveau 17) ;
+- (Les anciennes cartes aériennes `vues/<parcours>-carte-900.webp` ont été remplacées en décembre 2026 par des photos, voir plus bas.)
 - `vues/cote-chiberta-*.webp` : l'ouverture de la page /parcours/ ;
 - `/assets/videos/parcours/<parcours>-bureau.mp4` (1920 × 1080) et `-mobile.mp4` (720 × 1280) :
   le survol de chaque fiche, zoom continu de la côte (largeur de vue 90 km, 50 km sur mobile)
@@ -55,3 +55,10 @@ survol sans galerie. Les photos des sites des clubs ne sont pas reprises sans le
 
 `links-dune-*`, `pinede-verte-*`, `collines-basques-*` et `vallee-boisee-*` (Unsplash),
 inutilisées depuis la refonte de novembre 2026, ont été retirées en décembre 2026.
+
+## Cartes de la page /parcours/ (`cartes/`)
+
+Recadrages 4:5 en monochrome chaud (décembre 2026), tirés des photos ci-dessus et donc sous la même licence (CC BY-SA 4.0, auteur Thomon ; Nivelle : domaine public). Crédit affiché en bas de la page /parcours/.
+
+- `seignosse-900` ← `seignosse-2` ; `chiberta-900` ← `chiberta-3` ; `phare-900` ← `phare-2` ; `ilbarritz-900` ← `ilbarritz-2` ; `arcangues-900` ← `arcangues-1` ; `nivelle-900` ← `nivelle-club-1925`.
+- Hossegor, Makila, Epherra, Chantaco : pas de photo libre ; carte typographique verte en attendant des photos de presse autorisées par les clubs.
