@@ -250,3 +250,6 @@ body.accueil .contact-coords .icone-coord{border-radius:50%}
   .js-revele body.accueil [data-revele].est-revele .cadre img,
   .js-revele body.accueil .pg-jour[data-revele].est-revele .pg-carte-photo img{clip-path:none;scale:1;opacity:1}
 }
+
+/* Accueil : la photo des golfs enchaîne directement sur la bande verte, sans bande vide entre les deux */
+body.accueil main > .golfs + .journee{margin-top:0}
